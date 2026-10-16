@@ -51,6 +51,8 @@ Bugfixes
   the form right after making it (:pr:`7942`, thanks :user:`moliholy, unconventionaldotdev`)
 - Do not allow managing receipt templates inherited from parent categories (:pr:`7982`)
 - Do not allow deleting blocked legacy API keys (:pr:`7989`)
+- Fix list rows still being edited getting lost when saving a form (:pr:`7702`, thanks
+  :user:`moliholy, unconventionaldotdev`)
 
 Accessibility
 ^^^^^^^^^^^^^
@@ -105,8 +107,6 @@ Improvements
   :pr:`7187`)
 - Add new regform setting to allow withdrawing a registration outside the modification
   period (enabled by default for new forms) (:pr:`7769`)
-- Block the submission of a form that has a list widget row still being edited, instead of
-  silently dropping the row (:pr:`7702`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
