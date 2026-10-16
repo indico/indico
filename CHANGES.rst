@@ -17,6 +17,8 @@ Improvements
   truncating them (:pr:`7925`, thanks :user:`mindouro, unconventionaldotdev`)
 - Allow referencing registration fields by internal name in document templates (:pr:`7907`,
   thanks :user:`duartegalvao, unconventionaldotdev`)
+- Ignore punctuation and whitespace in list filter searches, including the affiliation dashboard
+  (:pr:`7803`, thanks :user:`duartegalvao, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
