@@ -19,6 +19,8 @@ Improvements
   thanks :user:`duartegalvao, unconventionaldotdev`)
 - Provide a friendly calendar name in dashboard and category ical files (:pr:`7888`,
   thanks :user:`titcsl`)
+- Ignore punctuation and whitespace in list filter searches, including the affiliation dashboard
+  (:pr:`7803`, thanks :user:`duartegalvao, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
