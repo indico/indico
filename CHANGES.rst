@@ -26,7 +26,7 @@ Improvements
 - Add new :data:`PUBLIC_SUPPORT_URL` setting to point the "Contact" link to an external URL
   instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
 - Allow adding images to registration invitation and reminder emails
-  (:pr:`XXXX`, thanks :user:`moliholy, unconventionaldotdev`)
+  (:pr:`7864`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
