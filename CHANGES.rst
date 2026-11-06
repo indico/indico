@@ -30,7 +30,7 @@ Improvements
 - Log newly sent agreement signature requests in the event log (:pr:`7990`)
 - Add option to make event images restricted (:pr:`8008`)
 - Allow adding images to registration invitation and reminder emails
-  (:pr:`XXXX`, thanks :user:`moliholy, unconventionaldotdev`)
+  (:pr:`7864`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
