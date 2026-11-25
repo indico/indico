@@ -47,6 +47,8 @@ Bugfixes
 - Do not skip moderation when a registration is created or edited from the management
   area by someone without registration moderation permissions
   (:pr:`7900`, thanks :user:`moliholy, unconventionaldotdev`)
+- Fix rich-text editors losing the latest change when moving to another field right after
+  making it (:pr:`XXXX`, thanks :user:`moliholy`)
 
 Accessibility
 ^^^^^^^^^^^^^
