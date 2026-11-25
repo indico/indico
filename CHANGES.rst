@@ -48,7 +48,7 @@ Bugfixes
   area by someone without registration moderation permissions
   (:pr:`7900`, thanks :user:`moliholy, unconventionaldotdev`)
 - Fix rich-text editors losing the latest change when moving to another field right after
-  making it (:pr:`XXXX`, thanks :user:`moliholy`)
+  making it (:pr:`7942`, thanks :user:`moliholy`)
 
 Accessibility
 ^^^^^^^^^^^^^
