@@ -37,7 +37,7 @@ Bugfixes
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
 - Restrict access to soft-deleted attachments in legacy API (:pr:`7966`)
 - Fix rich-text editors losing the latest change when moving to another field right after
-  making it (:pr:`XXXX`, thanks :user:`moliholy`)
+  making it (:pr:`7942`, thanks :user:`moliholy`)
 
 Accessibility
 ^^^^^^^^^^^^^
