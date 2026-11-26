@@ -35,7 +35,7 @@ Bugfixes
 - Require cloned templates to belong to the same ancestry (:pr:`7896`)
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
-- Fix list rows still being edited getting lost when saving a form (:pr:`7702`, thanks
+- Require saving or canceling list row edits before submitting a form (:pr:`7702`, thanks
   :user:`moliholy, unconventionaldotdev`)
 
 Accessibility
