@@ -23,9 +23,8 @@ Improvements
   dashboard (:pr:`7803`, thanks :user:`duartegalvao, unconventionaldotdev`)
 - Enable the Content-Security-Policy by default (can be opted out by setting the
   :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
-- Add new :data:`PUBLIC_SUPPORT_URL` config option to link the "Contact" page to an
-  external URL instead of showing the :data:`PUBLIC_SUPPORT_EMAIL` address
-  (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
+- Let administrators point the Contact link to an external support page with
+  :data:`PUBLIC_SUPPORT_URL` (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
