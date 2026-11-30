@@ -51,7 +51,7 @@ class RHEditAbstract(RHAbstractBase):
         defaults = FormDefaults(self.abstract, attachments=self.abstract.files, **custom_field_values)
         form = abstract_form_class(obj=defaults, abstract=self.abstract, event=self.event, management=self.management,
                                    invited=(self.abstract.state == AbstractState.invited),
-                                   disallow_event_person_update=True)
+                                   disallow_event_person_update=not self.management)
         if form.validate_on_submit():
             fields, custom_fields = get_field_values(form.data)
             update_abstract(self.abstract, fields, custom_fields)
