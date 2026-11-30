@@ -5,9 +5,11 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
+import typing as t
 from collections.abc import Callable
 from functools import wraps
 from inspect import getcallargs
+from types import FunctionType
 
 from flask import current_app, g, has_request_context
 from werkzeug.exceptions import Conflict
@@ -40,6 +42,8 @@ def memoize[**P, R](f: Callable[P, R]) -> Callable[P, R]:
 
 def memoize_request[**P, R](f: Callable[P, R]) -> Callable[P, R]:
     """Memoize a function during the current request."""
+    f = t.cast(FunctionType, f)
+
     @wraps(f)
     def memoizer(*args, **kwargs):
         if not has_request_context() or current_app.config['TESTING'] or current_app.config.get('REPL'):
@@ -51,7 +55,7 @@ def memoize_request[**P, R](f: Callable[P, R]) -> Callable[P, R]:
         except AttributeError:
             g.memoize_cache = cache = {}
 
-        key = (f.__module__, f.__name__, make_hashable(getcallargs(f, *args, **kwargs)))  # ty: ignore[missing-attribute]
+        key = (f.__module__, f.__name__, make_hashable(getcallargs(f, *args, **kwargs)))
         if key not in cache:
             cache[key] = f(*args, **kwargs)
         return cache[key]
