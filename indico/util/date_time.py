@@ -413,12 +413,10 @@ def format_pretty_datetime(dt, locale=None, tzinfo=None, *, capitalize=True):
         })
 
 
-def format_decimal(number, format=None, locale=None, *, decimal_quantization=True,
-                   group_separator=True, numbering_system='latn'):
+def format_decimal(number, locale=None):
     if not locale:
         locale = get_current_locale()
-    return _format_decimal(number, format=format, locale=locale, decimal_quantization=decimal_quantization,
-                           group_separator=group_separator, numbering_system=numbering_system)
+    return _format_decimal(number, locale=locale)
 
 
 def format_currency(number, currency, locale=None):
