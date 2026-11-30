@@ -331,6 +331,11 @@ class RH:
             # flask doesn't accept None but we might be returning it in some places...
             res = ''
 
+        # extra defense against something redirecting to an external url when we handle a request from JS code
+        # that needs to preserve the CSP nonce
+        if isinstance(res, Response) and 300 <= res.status_code <= 399 and request.headers.get('X-Indico-CSP-Nonce'):
+            raise BadRequest('Cannot redirect this request')
+
         response = current_app.make_response(res)
         if self.noindex:
             response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
