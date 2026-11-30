@@ -5,6 +5,7 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
+from collections.abc import Callable
 from functools import wraps
 from inspect import getcallargs
 
@@ -25,19 +26,19 @@ def make_hashable(obj):
 
 # http://wiki.python.org/moin/PythonDecoratorLibrary#Alternate_memoize_as_nested_functions
 # Not thread-safe. Don't use it in places where thread-safety is important!
-def memoize(obj):
+def memoize[**P, R](f: Callable[P, R]) -> Callable[P, R]:
     cache = {}
 
-    @wraps(obj)
+    @wraps(f)
     def memoizer(*args, **kwargs):
         key = (make_hashable(args), make_hashable(kwargs))
         if key not in cache:
-            cache[key] = obj(*args, **kwargs)
+            cache[key] = f(*args, **kwargs)
         return cache[key]
     return memoizer
 
 
-def memoize_request(f):
+def memoize_request[**P, R](f: Callable[P, R]) -> Callable[P, R]:
     """Memoize a function during the current request."""
     @wraps(f)
     def memoizer(*args, **kwargs):
@@ -50,7 +51,7 @@ def memoize_request(f):
         except AttributeError:
             g.memoize_cache = cache = {}
 
-        key = (f.__module__, f.__name__, make_hashable(getcallargs(f, *args, **kwargs)))
+        key = (f.__module__, f.__name__, make_hashable(getcallargs(f, *args, **kwargs)))  # ty: ignore[missing-attribute]
         if key not in cache:
             cache[key] = f(*args, **kwargs)
         return cache[key]
@@ -73,7 +74,8 @@ def memoize_redis(ttl, *, versioned=False):
     from indico.core.cache import make_scoped_cache
     cache = make_scoped_cache('memoize')
 
-    def decorator(f):
+    def decorator[**P, R](f: Callable[P, R]) -> Callable[P, R]:
+        f = t.cast(FunctionType, f)
         version_key = '_version_', f.__module__, f.__name__
 
         def _get_key(args, kwargs):
