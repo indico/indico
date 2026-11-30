@@ -18,7 +18,7 @@ from babel.dates import format_time as _format_time
 from babel.dates import format_timedelta as _format_timedelta
 from babel.dates import get_timezone, match_skeleton, tokenize_pattern, untokenize_pattern
 from babel.numbers import format_currency as _format_currency
-from babel.numbers import format_number as _format_number
+from babel.numbers import format_decimal as _format_decimal
 from dateutil.relativedelta import relativedelta as _relativedelta
 from dateutil.rrule import DAILY, FR, MO, TH, TU, WE, rrule
 from flask import has_request_context, session
@@ -413,10 +413,12 @@ def format_pretty_datetime(dt, locale=None, tzinfo=None, *, capitalize=True):
         })
 
 
-def format_number(number, locale=None):
+def format_decimal(number, format=None, locale=None, *, decimal_quantization=True,
+                   group_separator=True, numbering_system='latn'):
     if not locale:
         locale = get_current_locale()
-    return _format_number(number, locale=locale)
+    return _format_decimal(number, format=format, locale=locale, decimal_quantization=decimal_quantization,
+                           group_separator=group_separator, numbering_system=numbering_system)
 
 
 def format_currency(number, currency, locale=None):
