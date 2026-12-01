@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import typing as t
 from collections.abc import Callable
 from functools import wraps
 from inspect import getcallargs
@@ -42,7 +41,7 @@ def memoize[**P, R](f: Callable[P, R]) -> Callable[P, R]:
 
 def memoize_request[**P, R](f: Callable[P, R]) -> Callable[P, R]:
     """Memoize a function during the current request."""
-    f = t.cast(FunctionType, f)
+    assert isinstance(f, FunctionType)
 
     @wraps(f)
     def memoizer(*args, **kwargs):
@@ -79,7 +78,8 @@ def memoize_redis(ttl, *, versioned=False):
     cache = make_scoped_cache('memoize')
 
     def decorator[**P, R](f: Callable[P, R]) -> Callable[P, R]:
-        f = t.cast(FunctionType, f)
+        assert isinstance(f, FunctionType)
+
         version_key = '_version_', f.__module__, f.__name__
 
         def _get_key(args, kwargs):
