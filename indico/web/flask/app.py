@@ -446,6 +446,8 @@ def inject_csp(response):
     sources = ' '.join(itertools.chain((f"'{x}'" for x in sources), plugin_sources, config.CSP_SCRIPT_SOURCES))
     csp_directives = [
         f'script-src {sources}',
+        # monaco-editor needs blob: (which is on par with unsafe-eval, but we currently allow that anyway)
+        "worker-src 'self' blob:",
         # TODO: change base-uri back to 'none' after upgrading jQuery to 4.0 which no longer uses
         # <base> internally in its $.parseHTML function (to test: open event creation dialog in Chrome)
         "base-uri 'self'",
