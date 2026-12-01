@@ -6,6 +6,7 @@
 // LICENSE file for more details.
 
 import {IndicoPaletteColor, LegacyColor} from 'indico/NGUI/tokens';
+import type {MaterialContentType} from 'indico/NGUI/utils';
 
 export interface Category {
   id: number;
@@ -15,6 +16,22 @@ export interface Category {
   isFlat: boolean;
   isRoot: boolean;
   hasChildren: boolean;
+}
+
+export interface CategoryManager {
+  id: number;
+  fullName: string;
+  avatarURL: string;
+}
+
+export interface CategoryMaterial {
+  id: number;
+  title: string;
+  url: string | null;
+  type: 'link' | 'file' | null;
+  contentType: MaterialContentType | null;
+  isProtected: boolean;
+  attachments?: CategoryMaterial[];
 }
 
 export interface CategoryChildMetadata {
