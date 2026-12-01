@@ -33,6 +33,8 @@ Bugfixes
 - Disallow invalid number of extra slots in registration form choice fields (:pr:`7936`)
 - Require backside templates to belong to the same ancestry (:pr:`7896`, thanks :user:`p-w`)
 - Require cloned templates to belong to the same ancestry (:pr:`7896`)
+- Fix images with a fixed size being stretched in event descriptions, minutes, conference
+  pages and news (:issue:`7889`, :pr:`7904`, thanks :user:`zuhairkhalid229`)
 
 Accessibility
 ^^^^^^^^^^^^^
