@@ -13,19 +13,13 @@ import React from 'react';
 import './CategorySidebar.module.scss';
 import {Card, List} from 'indico/NGUI';
 import {CategoryManager, CategoryMaterial} from 'indico/NGUI/types';
+import {getMaterialIcon} from 'indico/NGUI/utils';
 import {useIndicoAxios} from 'indico/react/hooks/hooks';
 import {Translate} from 'indico/react/i18n';
 
 interface CategorySidebarProps {
   categoryId: number;
 }
-
-const sidebarContentStyle: React.CSSProperties = {
-  flexDirection: 'row',
-  flexWrap: 'nowrap',
-  alignItems: 'center',
-  minWidth: 0,
-};
 
 export function CategorySidebar({categoryId}: CategorySidebarProps) {
   const {data: managersData, loading: managersLoading} = useIndicoAxios(
@@ -63,7 +57,7 @@ export function CategorySidebar({categoryId}: CategorySidebarProps) {
           </Card.Header>
           <List styleName="sidebar-list">
             {managerList.map(manager => (
-              <List.Item key={manager.id} contentProps={{style: sidebarContentStyle}}>
+              <List.Item key={manager.id}>
                 <img styleName="manager-avatar" src={manager.avatarURL} alt="" />
                 <List.Item.Details className="category-sidebar-item-details">
                   {manager.fullName}
@@ -114,64 +108,6 @@ interface MaterialItemProps {
   nested?: boolean;
 }
 
-const MATERIAL_EXACT_ICONS: Record<string, string> = {
-  'text/calendar': 'fas:calendar',
-  'application/msword': 'fas:file-word',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'fas:file-word',
-  'application/pdf': 'fas:file-pdf',
-  'application/vnd.ms-excel': 'fas:file-excel',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'fas:file-excel',
-  'application/vnd.ms-powerpoint': 'fas:file-powerpoint',
-  'application/vnd.openxmlformats-officedocument.presentationml.presentation':
-    'fas:file-powerpoint',
-  'application/x-7z-compressed': 'fas:file-zipper',
-  'application/x-ace-compressed': 'fas:file-zipper',
-  'application/x-rar-compressed': 'fas:file-zipper',
-  'application/x-tar': 'fas:file-zipper',
-  'application/zip': 'fas:file-zipper',
-  'application/json': 'fas:file-code',
-  'text/css': 'fas:file-code',
-  'application/xml': 'fas:file-code',
-  'text/xml': 'fas:file-code',
-  'text/n3': 'fas:file-code',
-  'text/html': 'fas:file-code',
-  'text/sgml': 'fas:file-code',
-  'text/csv': 'fas:table',
-  'text/tab-separated-values': 'fas:table',
-};
-
-function getMaterialIcon(material: CategoryMaterial): string {
-  if (material.type === 'link') {
-    return 'fas:link';
-  }
-
-  const mimeType = material.contentType?.toLowerCase() ?? '';
-  if (MATERIAL_EXACT_ICONS[mimeType]) {
-    return MATERIAL_EXACT_ICONS[mimeType];
-  }
-  if (mimeType.startsWith('application/x-bzip')) {
-    return 'fas:file-zipper';
-  }
-  if (mimeType.includes('vnd.oasis.opendocument')) {
-    return 'fas:file-lines';
-  }
-  if (/(?:[+/](?:xml|json)$)/.test(mimeType)) {
-    return 'fas:file-code';
-  }
-
-  const prefixIcons: Record<string, string> = {
-    'audio/': 'fas:file-audio',
-    'image/': 'fas:file-image',
-    'text/': 'fas:file-lines',
-    'video/': 'fas:file-video',
-  };
-  const prefix = Object.keys(prefixIcons).find(value => mimeType.startsWith(value));
-  if (prefix) {
-    return prefixIcons[prefix];
-  }
-  return 'fas:file';
-}
-
 function MaterialItem({material, isFolder = false, nested = false}: MaterialItemProps) {
   const inaccessible = !isFolder && material.isProtected && !material.url;
   const protectionTitle = isFolder
@@ -185,9 +121,8 @@ function MaterialItem({material, isFolder = false, nested = false}: MaterialItem
           href: material.url,
           target: '_blank',
           rel: 'noopener noreferrer',
-          style: sidebarContentStyle,
         }
-      : {style: sidebarContentStyle};
+      : {};
   const styleName = [
     'material',
     isFolder && 'material-folder',

@@ -112,7 +112,10 @@ const ListItemRoot = forwardRef<HTMLLIElement, ListItemProps>((props, ref) => {
       className={sharedClassName(rest.className)}
     >
       {marker}
-      <div {...divProps} className={sharedClassName(`${divProps.className} list-item-content`)}>
+      <div
+        {...divProps}
+        className={sharedClassName(`${divProps?.className ?? ''} list-item-content`)}
+      >
         {children}
       </div>
     </li>

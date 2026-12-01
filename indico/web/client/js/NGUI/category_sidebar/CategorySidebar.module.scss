@@ -25,6 +25,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    :global(.list-item-content) {
+      flex-direction: row;
+    }
   }
 
   .manager-avatar {
