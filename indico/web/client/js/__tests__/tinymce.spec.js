@@ -32,9 +32,11 @@ describe('legacy field', () => {
   it('emits a single change event when leaving the editor', async () => {
     const field = document.createElement('textarea');
     document.body.appendChild(field);
+    const [editor] = await tinymce.init(getConfig(field));
+    // let the save triggered by the initial content run before listening
+    await new Promise(resolve => setTimeout(resolve, 300));
     const onFieldChange = jest.fn();
     field.addEventListener('change', onFieldChange);
-    const [editor] = await tinymce.init(getConfig(field));
 
     editor.getBody().innerHTML = '<p>new</p>';
     editor.dispatch('input');
