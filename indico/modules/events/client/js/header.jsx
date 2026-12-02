@@ -11,6 +11,12 @@ import ReactDOM from 'react-dom';
 import {IButton, ICSCalendarLink} from 'indico/react/components';
 import {Translate} from 'indico/react/i18n';
 
+import {setupTimetableNowButton} from './util/timetable_now';
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupTimetableNowButton();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const calendarContainer = document.querySelector('#event-calendar-link');
 
