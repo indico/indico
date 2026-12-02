@@ -76,3 +76,18 @@ def init_reportlab_fonts():
         addMapping('LinuxLibertine', 1, 1, 'LinuxLibertine-Bold-Italic')
         pdfmetrics.registerFont(TTFont('Kochi-Mincho', os.path.join(font_dir, 'kochi-mincho-subst.ttf')))
         pdfmetrics.registerFont(TTFont('Kochi-Gothic', os.path.join(font_dir, 'kochi-gothic-subst.ttf')))
+        pdfmetrics.registerFont(TTFont('Uming-CN', os.path.join(font_dir, 'uming.ttc')))
+        pdfmetrics.registerFont(TTFont('Noto Sans CJK jp', os.path.join(font_dir, 'NotoSansCJKjp-Regular.ttf')))
+        pdfmetrics.registerFont(TTFont('Noto Sans CJK jp Bold', os.path.join(font_dir, 'NotoSansCJKjp-Bold.ttf')))
+        addMapping('Noto Sans CJK jp', 0, 0, 'Noto Sans CJK jp')
+        addMapping('Noto Sans CJK jp', 1, 0, 'Noto Sans CJK jp Bold')
+        pdfmetrics.registerFont(
+            TTFont('Noto Sans Mono CJK jp', os.path.join(font_dir, 'NotoSansMonoCJKjp-Regular.ttf')))
+        pdfmetrics.registerFont(
+            TTFont('Noto Sans Mono CJK jp Bold', os.path.join(font_dir, 'NotoSansMonoCJKjp-Bold.ttf')))
+        addMapping('Noto Sans Mono CJK jp', 0, 0, 'Noto Sans Mono CJK jp')
+        addMapping('Noto Sans Mono CJK jp', 1, 0, 'Noto Sans Mono CJK jp Bold')
+        pdfmetrics.registerFont(TTFont('Noto Serif CJK jp', os.path.join(font_dir, 'NotoSerifCJKjp-Regular.ttf')))
+        pdfmetrics.registerFont(TTFont('Noto Serif CJK jp Bold', os.path.join(font_dir, 'NotoSerifCJKjp-Bold.ttf')))
+        addMapping('Noto Serif CJK jp', 0, 0, 'Noto Serif CJK jp')
+        addMapping('Noto Serif CJK jp', 1, 0, 'Noto Serif CJK jp Bold')
