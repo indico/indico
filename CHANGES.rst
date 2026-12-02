@@ -38,7 +38,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Keep the visual required-field asterisk without repeating it to screen readers
+  (:pr:`7957`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
