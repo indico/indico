@@ -40,6 +40,8 @@ Accessibility
 
 - Make time fields in registration forms keyboard accessible and show inline
   guidance for invalid times (:pr:`7958`, thanks :user:`foxbunny`)
+- Improve booking type selection, date and time controls, recurrence, and room search
+  in the room-booking form (:pr:`7947`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
