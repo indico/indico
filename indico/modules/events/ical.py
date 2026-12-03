@@ -211,7 +211,7 @@ def events_to_ical(
         calendar.add('method', method)
 
     for event in events:
-        if not skip_access_check and not event.can_access(user):
+        if not skip_access_check and (not event.can_access(user) or not event.can_display(user)):
             continue
 
         if scope == CalendarScope.contribution and event.contributions_count > 0:

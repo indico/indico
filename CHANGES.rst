@@ -34,6 +34,7 @@ Bugfixes
 - Require backside templates to belong to the same ancestry (:pr:`7896`, thanks :user:`p-w`)
 - Require cloned templates to belong to the same ancestry (:pr:`7896`)
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
+- Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
 
 Accessibility
 ^^^^^^^^^^^^^

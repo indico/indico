@@ -489,7 +489,13 @@ class CategoryEventFetcher(IteratedDataFetcher, SerializerBase):
                              Event.happens_between(self._fromDT, self._toDT))
                      .options(*self._get_query_options(self._detail_level)))
         query = self._update_query(query)
-        return self.serialize_events(x for x in query if self._filter_event(x) and x.can_access(self.user))
+        # XXX We do not take Event.is_visible_in into account for the filtering, because this would likely
+        # be a performance issue when multiple category IDs are provided, and since we do access checks anyway,
+        # it might not be what people expect. We already return visibility information in the API so someone who
+        # wants to apply visibility horizons themselves can already do that.
+        return self.serialize_events(
+            x for x in query if self._filter_event(x) and x.can_access(self.user) and x.can_display(self.user)
+        )
 
     def category_extra(self, ids):
         if self._toDT is None:
