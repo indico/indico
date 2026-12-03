@@ -66,7 +66,7 @@ from indico.util.date_time import now_utc
 from indico.util.i18n import _, force_locale
 from indico.util.images import square
 from indico.util.marshmallow import HumanizedDate, ModelField, Principal, validate_with_message
-from indico.util.signals import values_from_signal
+from indico.util.signals import make_interceptable, values_from_signal
 from indico.util.signing import static_secure_serializer
 from indico.util.string import make_unique_token, remove_accents
 from indico.util.user import make_user_search_token, validate_search_token
@@ -670,8 +670,13 @@ class RHUserEmails(RHUserBase):
                                        user=self.user, email=email, token=token))
             send_email(email_to_send)
 
+    @property
+    @make_interceptable
+    def _allow_skip_validation(self):
+        return session.user.is_admin and session.user != self.user
+
     def _process(self):
-        form = UserEmailsForm(allow_skip_validation=(session.user.is_admin and session.user != self.user))
+        form = UserEmailsForm(allow_skip_validation=self._allow_skip_validation)
         if form.validate_on_submit():
             email = form.email.data
             # Admin flow: skip validation, since the only time an admin needs to add an email to an existing user
