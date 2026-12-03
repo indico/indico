@@ -146,6 +146,24 @@ def test_interceptable_method_decorated():
         assert Foo(1).bar(2) == "self.x=1 a='x'"
 
 
+def test_interceptable_property():
+    class Foo:
+        def __init__(self, x):
+            self.x = x
+
+        @property
+        @make_interceptable
+        def bar(self):
+            return f'{self.x=}'
+
+    def _handler(sender, func, args, ctx, **kwargs):
+        orig = func(*args.args, **args.kwargs)
+        return f'XXX {orig}'
+
+    with signals.plugin.interceptable_function.connected_to(_handler, interceptable_sender(Foo.bar)):
+        assert Foo(1).bar == 'XXX self.x=1'
+
+
 def test_interceptable_starargs():
     def foo(a, *va, **kw):
         return f'{a=} {va=} {kw=}'
