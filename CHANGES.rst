@@ -38,7 +38,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Make the booking editor's person chooser keyboard accessible and return focus
+  to the search button when it closes (:pr:`7963`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
