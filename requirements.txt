@@ -45,7 +45,6 @@ celery==5.6.3
     #   sentry-sdk
 certifi==2026.10.19
     # via
-    #   -r requirements.in
     #   requests
     #   sentry-sdk
 cffi==2.1.1
