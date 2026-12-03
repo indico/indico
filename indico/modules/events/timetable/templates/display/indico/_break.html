@@ -1,9 +1,10 @@
 {% from 'events/display/indico/_common.html' import render_location %}
-{% from 'events/timetable/display/indico/_common.html' import render_description, render_time %}
+{% from 'events/timetable/display/indico/_common.html' import render_description, render_time,
+                                                              render_entry_times_data %}
 
 {% macro render_break(item, event, theme_settings, theme_context, parent=none, timezone=none,
                       show_notes=true, hide_end_time=false, nested=false, show_location=false) %}
-    <li class="timetable-item timetable-break">
+    <li class="timetable-item timetable-break" {{ render_entry_times_data(item) }}>
         <span class="timetable-time break {{ 'nested' if nested else 'top-level' }}">
             {{ render_time(item, timezone=timezone, hide_end_time=hide_end_time) }}
         </span>
