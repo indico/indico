@@ -38,7 +38,9 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Screen readers now announce form validation errors and tie each error to the
+  field it belongs to, so the error is read out whenever that field is focused
+  (:pr:`7743`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
