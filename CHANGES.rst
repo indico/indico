@@ -40,7 +40,9 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Make the room-booking carousel and upcoming booking cards keyboard accessible,
+  keep the selected pane stable, and show full dates and pending status as text
+  (:pr:`7814`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
