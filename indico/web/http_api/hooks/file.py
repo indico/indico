@@ -7,6 +7,8 @@
 
 from indico.modules.attachments.models.attachments import Attachment, AttachmentType
 from indico.modules.events.api import EventBaseHook
+from indico.modules.events.contributions.models.subcontributions import SubContribution
+from indico.modules.events.models.events import Event
 from indico.web.http_api.hooks.base import HTTPAPIHook
 from indico.web.http_api.metadata.serializer import Serializer
 from indico.web.http_api.responses import HTTPAPIError
@@ -28,10 +30,18 @@ class FileHook(EventBaseHook):
     def _getParams(self):
         super()._getParams()
 
-        self._attachment = Attachment.get(int(self._pathParams['res']))
-
+        self._attachment = Attachment.get(int(self._pathParams['res']), is_deleted=False)
         if not self._attachment:
             raise HTTPAPIError('File not found', 404)
+
+        obj = self._attachment
+        while obj:
+            if obj.is_deleted:
+                raise HTTPAPIError('File not found', 404)
+            if isinstance(obj, Event):
+                # events cannot exist in deleted categories, so no need to check those
+                break
+            obj = obj.contribution if isinstance(obj, SubContribution) else obj.protection_parent
 
     def export_file(self, user):
         if self._attachment.type != AttachmentType.file:
