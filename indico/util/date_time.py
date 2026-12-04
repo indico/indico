@@ -6,7 +6,7 @@
 # LICENSE file for more details.
 
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime
 from datetime import time as dt_time
 from datetime import timedelta
 
@@ -282,17 +282,24 @@ def format_human_timedelta(delta, granularity='seconds', narrow=False, *, weeks=
         return ' '.join(parts)
 
 
-def format_human_date(dt, format='medium', locale=None):
+def format_human_date(dt: date | datetime, format: str = 'medium', locale=None, timezone=None) -> str:
     """
     Return the date in a human-like format for yesterday, today and tomorrow.
 
     Format the date otherwise.
     """
-    today = now_utc().date()
-    oneday = timedelta(days=1)
-
     if not locale:
         locale = get_current_locale()
+    if isinstance(timezone, str):
+        timezone = pytz.timezone(timezone)
+    if isinstance(dt, datetime):
+        if dt.tzinfo:
+            timezone = timezone or session.tzinfo
+            dt = dt.astimezone(timezone)
+        dt = dt.date()
+
+    today = (now_utc().astimezone(timezone) if timezone else now_utc()).date()
+    oneday = timedelta(days=1)
 
     if dt == today - oneday:
         return _('yesterday')

@@ -5,13 +5,16 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
+from flask import session
+from freezegun import freeze_time
 from pytz import timezone
 
-from indico.util.date_time import (_adjust_skeleton, as_utc, convert_py_weekdays_to_js, format_human_timedelta,
-                                   format_interval, format_skeleton, iterdays, strftime_all_years)
+from indico.util.date_time import (_adjust_skeleton, as_utc, convert_py_weekdays_to_js, format_human_date,
+                                   format_human_timedelta, format_interval, format_skeleton, iterdays,
+                                   strftime_all_years)
 
 
 @pytest.mark.parametrize(('delta', 'granularity', 'expected'), (
@@ -49,6 +52,35 @@ def test_format_human_timedelta(delta, granularity, expected):
 ))
 def test_format_human_timedelta_weeks(delta, granularity, expected):
     assert format_human_timedelta(delta, granularity, weeks=True) == expected
+
+
+@freeze_time(datetime(2026, 11, 30, 23, 30))  # Dec 1st in Europe/Zurich
+@pytest.mark.parametrize(('dt', 'tz', 'expected'), (
+    # dates and naive datetimes are compared with today in UTC unless a timezone is given
+    (date(2026, 11, 29), None, 'yesterday'),
+    (date(2026, 11, 30), None, 'today'),
+    (date(2026, 12, 1), None, 'tomorrow'),
+    (date(2026, 12, 2), None, '2 Dec 2026'),
+    (date(2026, 11, 30), 'Europe/Zurich', 'yesterday'),
+    (datetime(2026, 11, 30, 10, 0), None, 'today'),
+    (datetime(2026, 11, 30, 10, 0), 'Europe/Zurich', 'yesterday'),
+    # aware datetimes are converted to the given timezone first
+    (as_utc(datetime(2026, 11, 30, 10, 0)), 'UTC', 'today'),
+    (as_utc(datetime(2026, 11, 30, 10, 0)), 'Europe/Zurich', 'yesterday'),
+    (as_utc(datetime(2026, 11, 30, 23, 30)), 'Europe/Zurich', 'today'),
+    (as_utc(datetime(2026, 12, 2, 10, 0)), 'UTC', '2 Dec 2026'),
+    (as_utc(datetime(2026, 12, 2, 10, 0)), 'Europe/Zurich', 'tomorrow'),
+    (as_utc(datetime(2026, 12, 2, 23, 30)), 'Europe/Zurich', '3 Dec 2026'),
+))
+def test_format_human_date(dt, tz, expected):
+    assert format_human_date(dt, locale='en_GB', timezone=tz) == expected
+
+
+@freeze_time(datetime(2026, 11, 30, 12, 0))  # Dec 1st in Europe/Zurich
+@pytest.mark.usefixtures('request_context')
+def test_format_human_date_session_tzinfo():
+    session.timezone = 'Europe/Zurich'
+    assert format_human_date(as_utc(datetime(2026, 11, 30, 23, 30)), locale='en_GB') == 'tomorrow'
 
 
 @pytest.mark.parametrize(('dt', 'fmt', 'expected'), (

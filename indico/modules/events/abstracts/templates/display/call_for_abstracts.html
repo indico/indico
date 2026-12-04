@@ -52,7 +52,9 @@
                     <div class="contrib-time icon-time">
                         {% set dt = abstract.modified_dt or abstract.submitted_dt %}
                         <span>{% trans %}Last modified:{% endtrans %}</span>
-                        <time datetime="{{ dt.isoformat() }}">{{ dt | format_human_date }}</time>
+                        <time datetime="{{ dt.isoformat() }}" title="{{ dt|format_datetime(timezone=event.display_tzinfo) }}">
+                            {{ dt | format_human_date(timezone=event.display_tzinfo) }}
+                        </time>
                     </div>
                     <div>
                         <div class="contrib-state small i-tag {{ abstract.public_state.css_class }}">

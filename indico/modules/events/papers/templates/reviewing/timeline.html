@@ -66,19 +66,19 @@
             {% if contribution_page %}
                 {% if paper.can_manage(session.user) %}
                     <a class="paper-metadata-dt" href="{{ url_for('papers.paper_timeline', paper) }}">
-                        <time datetime="{{ paper.last_revision.judgment_dt.isoformat() }}">
-                            {{- paper.last_revision.judgment_dt|format_human_date -}}
+                        <time datetime="{{ paper.last_revision.judgment_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=paper.event.display_tzinfo) }}">
+                            {{- paper.last_revision.judgment_dt|format_human_date(timezone=paper.event.display_tzinfo) -}}
                         </time>
                     </a>
                 {% else %}
-                    <time datetime="{{ paper.last_revision.judgment_dt.isoformat() }}">
-                        {{- paper.last_revision.judgment_dt|format_human_date -}}
+                    <time datetime="{{ paper.last_revision.judgment_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=paper.event.display_tzinfo) }}">
+                        {{- paper.last_revision.judgment_dt|format_human_date(timezone=paper.event.display_tzinfo) -}}
                     </time>
                 {% endif %}
             {% else %}
                 <a class="paper-metadata-dt" href="#revision-info-{{ paper.last_revision.id }}">
-                    <time datetime="{{ paper.last_revision.submitted_dt.isoformat() }}">
-                        {{- paper.last_revision.submitted_dt|format_human_date -}}
+                    <time datetime="{{ paper.last_revision.submitted_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=paper.event.display_tzinfo) }}">
+                        {{- paper.last_revision.submitted_dt|format_human_date(timezone=paper.event.display_tzinfo) -}}
                     </time>
                 </a>
             {% endif %}

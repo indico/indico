@@ -2,14 +2,14 @@
 {% from 'message_box.html' import message_box %}
 {% from 'steps.html' import render_steps, render_step %}
 
-{% macro render_edited_hint(dt, user=None) %}
+{% macro render_edited_hint(dt, user=None, tz=None) %}
     {% if user %}
         <span class="review-comment-edited"
-            title="{% trans dt=dt|format_human_date, name=user.name %}On {{ dt }} by {{ name }}{% endtrans %}">
+            title="{% trans dt=dt|format_datetime(timezone=tz), name=user.name %}On {{ dt }} by {{ name }}{% endtrans %}">
             · {% trans 'Review comment' %}edited{% endtrans %}
         </span>
     {% else %}
-        <span class="review-comment-edited" title="{{ dt|format_human_date }}">
+        <span class="review-comment-edited" title="{{ dt|format_datetime(timezone=tz) }}">
             · {% trans 'Review comment' %}edited{% endtrans %}
         </span>
     {% endif %}

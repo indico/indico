@@ -196,11 +196,11 @@
                                 <strong>{{ name }}</strong> submitted this abstract
                             {%- endtrans %}
                         {% endif %}
-                        <time datetime="{{ abstract.submitted_dt.isoformat() }}">
-                            {{- abstract.submitted_dt|format_human_date -}}
+                        <time datetime="{{ abstract.submitted_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=abstract.event.display_tzinfo) }}">
+                            {{- abstract.submitted_dt|format_human_date(timezone=abstract.event.display_tzinfo) -}}
                         </time>
                         {% if abstract.modified_dt %}
-                            {{ render_edited_hint(abstract.modified_dt, abstract.modified_by) }}
+                            {{ render_edited_hint(abstract.modified_dt, abstract.modified_by, tz=abstract.event.display_tzinfo) }}
                         {% endif %}
                     </div>
                 </div>
@@ -225,8 +225,8 @@
             <div class="i-box-header flexrow">
                 <div class="f-self-stretch">
                     {{ _render_abstract_judgment_action(abstract) }}
-                    <time datetime="{{ abstract.judgment_dt.isoformat() }}">
-                        {{- abstract.judgment_dt|format_human_date -}}
+                    <time datetime="{{ abstract.judgment_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=abstract.event.display_tzinfo) }}">
+                        {{- abstract.judgment_dt|format_human_date(timezone=abstract.event.display_tzinfo) -}}
                     </time>
                 </div>
                 {% if abstract.event.can_manage(session.user, permission='abstracts') %}

@@ -59,6 +59,7 @@
 
 
 {% macro render_comment(comment, proposal) %}
+    {% set tz = proposal.event.display_tzinfo %}
     <div id="review-comment-{{ comment.id }}" class="i-timeline-item">
         {{ render_user_avatar(comment.user) }}
         <div class="flexrow i-timeline-item-content">
@@ -69,11 +70,11 @@
                             <strong>{{ name }}</strong> left a comment
                         {%- endtrans %}
                         {{ render_visibility_hint(comment.visibility) }}
-                        <time datetime="{{ comment.created_dt.isoformat() }}">
-                            {{- comment.created_dt|format_human_date -}}
+                        <time datetime="{{ comment.created_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=tz) }}">
+                            {{- comment.created_dt|format_human_date(timezone=tz) -}}
                         </time>
                         {% if comment.modified_dt %}
-                            {{ render_edited_hint(comment.modified_dt, comment.modified_by) }}
+                            {{ render_edited_hint(comment.modified_dt, comment.modified_by, tz=tz) }}
                         {% endif %}
                     </div>
                     {% if comment.can_edit(session.user) %}
@@ -112,6 +113,7 @@
     {% set no_content = not review.comment and not review.ratings %}
     {% set ratings = review.ratings|rejectattr('question.is_deleted')|sort(attribute='question.position') %}
     {% set proposal = review.revision.proposal %}
+    {% set tz = proposal.event.display_tzinfo %}
     <div id="proposal-review-{{ review.id }}" class="i-timeline-item">
         {{ render_user_avatar(review.user) }}
         <div class="flexrow i-timeline-item-content">
@@ -121,11 +123,11 @@
                         <strong>{{ name }}</strong> left a review
                     {%- endtrans %}
                     {{ render_visibility_hint(review.visibility) }}
-                    <time datetime="{{ review.created_dt.isoformat() }}">
-                        {{- review.created_dt|format_human_date -}}
+                    <time datetime="{{ review.created_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=tz) }}">
+                        {{- review.created_dt|format_human_date(timezone=tz) -}}
                     </time>
                     {% if review.modified_dt %}
-                        {{ render_edited_hint(review.modified_dt) }}
+                        {{ render_edited_hint(review.modified_dt, tz=tz) }}
                     {% endif %}
                 </div>
                 {% if proposal.proposal_type == 'abstract' %}

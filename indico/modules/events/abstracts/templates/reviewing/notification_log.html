@@ -11,8 +11,8 @@
                     {{- entry.subject -}}
                 {% endif %}
             </div>
-            <time datetime="{{ entry.sent_dt.isoformat() }}">
-                {{- entry.sent_dt|format_human_date -}}
+            <time datetime="{{ entry.sent_dt.isoformat() }}" title="{{ dt|format_datetime(timezone=entry.abstract.event.display_tzinfo) }}">
+                {{- entry.sent_dt|format_human_date(timezone=entry.abstract.event.display_tzinfo) -}}
             </time>
         </div>
         {% if not legacy %}
