@@ -1,16 +1,3 @@
-{% macro render_contribution_section(contributions, title) %}
-    {% if contributions %}
-        <section>
-            <div class="header">
-                <div class="header-row">
-                    <h3>{{ title }}</h3>
-                </div>
-            </div>
-            {{ render_contribution_list(contributions) }}
-        </section>
-    {%- endif %}
-{% endmacro %}
-
 {% macro render_contribution_list(contributions, enable_actions=true) %}
     <div class="i-box no-padding">
         <div class="i-box-content">
