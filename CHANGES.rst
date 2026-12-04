@@ -35,6 +35,9 @@ Bugfixes
 - Require cloned templates to belong to the same ancestry (:pr:`7896`)
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
+- Do not skip moderation when a registration is created or edited from the management
+  area by someone without registration moderation permissions
+  (:pr:`7900`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Accessibility
 ^^^^^^^^^^^^^
