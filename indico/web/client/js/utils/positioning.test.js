@@ -80,6 +80,33 @@ describe('positioning', () => {
     global.requestAnimationFrame = originalRAF;
   });
 
+  it('positions a fixed tooltip inside a translated ancestor and keeps it aligned on scroll', () => {
+    const container = document.createElement('div');
+    container.style.transform = 'translate(130px, 80px)';
+    container.append(anchor, target);
+    document.body.append(container);
+    Object.defineProperties(container, {
+      clientTop: {value: 3},
+      clientLeft: {value: 2},
+    });
+    mockRect(container, {top: 80, left: 130, width: 300, height: 300});
+    mockRect(anchor, {top: 150, left: 190, width: 100, height: 24});
+    mockRect(target, {top: 0, left: 0, width: 120, height: 30});
+
+    const viewport = makeViewport();
+    abort = position(target, anchor, verticalTooltipPositionStrategy, undefined, viewport);
+    expect(parsePx(target.style.getPropertyValue('--target-top'))).toBe(37);
+    expect(parsePx(target.style.getPropertyValue('--target-left'))).toBe(48);
+
+    viewport.windowObj.scrollY = 44;
+    mockRect(container, {top: 36, left: 130, width: 300, height: 300});
+    const scrollHandler = viewport.windowObj.addEventListener.mock.calls.find(
+      ([eventName]) => eventName === 'scroll'
+    )[1];
+    scrollHandler();
+    expect(parsePx(target.style.getPropertyValue('--target-top'))).toBe(37);
+  });
+
   describe('dropdownPositionStrategy — desktop happy paths', () => {
     it('places the target below the anchor when there is room', () => {
       mockRect(anchor, {top: 100, left: 50, width: 200, height: 30});
