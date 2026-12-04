@@ -35,6 +35,8 @@ Bugfixes
 - Require cloned templates to belong to the same ancestry (:pr:`7896`)
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
+- Fix rich-text editors losing the latest change when moving to another field or submitting
+  the form right after making it (:pr:`7942`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Accessibility
 ^^^^^^^^^^^^^
