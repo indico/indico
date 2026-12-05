@@ -14,6 +14,7 @@ import {connect} from 'react-redux';
 import {Button, Form, Select} from 'semantic-ui-react';
 
 import {DatePicker, DateRangePicker} from 'indico/react/components';
+import {INVALID} from 'indico/react/components/DatePicker';
 import {PluralTranslate, Translate} from 'indico/react/i18n';
 import {
   serializeDate,
@@ -30,7 +31,7 @@ import {selectors as configSelectors} from '../common/config';
 import {selectors as userSelectors} from '../common/user';
 import {sanitizeRecurrence} from '../util';
 
-import TimeRangePicker from './TimeRangePicker';
+import TimeRangePicker, {reportTimeRangeValidity} from './TimeRangePicker';
 import WeekdayRecurrencePicker from './WeekdayRecurrencePicker';
 
 import './BookingBootstrapForm.module.scss';
@@ -66,6 +67,7 @@ class BookingBootstrapForm extends React.Component {
   constructor(props) {
     super(props);
 
+    this.bookingTypeId = _.uniqueId('booking-type-');
     const startTime = moment().startOf('hour').add(1, 'h');
     const endTime = moment().startOf('hour').add(2, 'h');
     const startsNextDay = startTime > moment().endOf('day');
@@ -83,6 +85,7 @@ class BookingBootstrapForm extends React.Component {
           startDate: startsNextDay ? moment().add(1, 'd') : moment(),
           endDate: null,
         },
+        invalidDates: {start: false, end: false},
         timeSlot: {
           startTime,
           endTime: startsNextDay ? endTime : initialEndTime(endTime),
@@ -107,6 +110,8 @@ class BookingBootstrapForm extends React.Component {
     }
   }
 
+  recurrenceCountId = _.uniqueId('rb-recurrence-count-');
+
   updateIntervalOptions = () => {
     const {hideOptions} = this.props;
     const {recurrence} = this.state;
@@ -126,16 +131,18 @@ class BookingBootstrapForm extends React.Component {
 
   triggerChange() {
     const {onChange} = this.props;
-    onChange(this.serializedState);
+    const {startError, endError} = this.dateErrors;
+    onChange(this.serializedState, Boolean(startError || endError));
   }
 
   updateDates = (startDate, endDate) => {
     this.setState(
       {
         dates: {
-          startDate,
-          endDate,
+          startDate: startDate === INVALID ? null : toMoment(startDate, 'YYYY-MM-DD'),
+          endDate: endDate === INVALID ? null : toMoment(endDate, 'YYYY-MM-DD'),
         },
+        invalidDates: {start: startDate === INVALID, end: endDate === INVALID},
       },
       () => {
         this.triggerChange();
@@ -145,9 +152,12 @@ class BookingBootstrapForm extends React.Component {
 
   updateBookingType = newType => {
     const {
-      recurrence: {number, interval, weekdays},
+      recurrence: {type, number, interval, weekdays},
     } = this.state;
     const newState = {...this.state, recurrence: {type: newType, number, interval, weekdays}};
+    if (type === 'single' || newType === 'single') {
+      newState.invalidDates = {start: false, end: false};
+    }
     sanitizeRecurrence(newState);
     this.setState(newState, () => {
       this.triggerChange();
@@ -241,10 +251,51 @@ class BookingBootstrapForm extends React.Component {
     return state;
   }
 
+  get dateErrors() {
+    const {isAdminOverrideEnabled, bookingGracePeriod} = this.props;
+    const {
+      dates: {startDate, endDate},
+      recurrence: {type},
+      invalidDates,
+    } = this.state;
+    const format = moment.localeData().longDateFormat('L');
+    const min = getBookingRangeMinDate(isAdminOverrideEnabled, bookingGracePeriod);
+    let startError = '';
+    let endError = '';
+    if (invalidDates.start) {
+      startError =
+        type === 'single'
+          ? Translate.string('Enter a valid date in the format {format}.', {format})
+          : Translate.string('Enter a valid start date in the format {format}.', {format});
+    } else if (!startDate) {
+      startError =
+        type === 'single'
+          ? Translate.string('Enter a booking date.')
+          : Translate.string('Please provide the start date');
+    } else if (min && serializeDate(startDate) < min) {
+      startError = Translate.string('The entered date cannot be earlier than {min}.', {
+        min: moment(min).format(format),
+      });
+    }
+    if (type !== 'single') {
+      if (invalidDates.end) {
+        endError = Translate.string('Enter a valid end date in the format {format}.', {format});
+      } else if (!endDate) {
+        endError = Translate.string('Please provide the end date');
+      } else if (startDate && endDate.isBefore(startDate, 'day')) {
+        endError = Translate.string('The end date cannot be earlier than the start date.');
+      }
+    }
+    return {startError, endError};
+  }
+
   onSearch = e => {
+    e.preventDefault();
+    if (!reportTimeRangeValidity(e.currentTarget.form)) {
+      return;
+    }
     const {onSearch} = this.props;
     onSearch(this.serializedState);
-    e.preventDefault();
   };
 
   preselectWeekday = () => {
@@ -312,44 +363,57 @@ class BookingBootstrapForm extends React.Component {
       bookingGracePeriod
     );
     const recurrenceHidden = hideOptions.recurringWeekly && hideOptions.recurringMonthly;
+    const {startError, endError} = this.dateErrors;
+    const recurrenceOptions = type === 'every' ? this.getRecurrenceOptions() : [];
 
     return (
       <Form>
         {showRecurrenceOptions && (
-          <Form.Group inline styleName="booking-type-field">
-            {!hideOptions.single && (
-              <Form.Radio
-                label={Translate.string('Single booking')}
-                name="type"
-                value="single"
-                checked={type === 'single'}
-                onChange={(e, {value}) => this.updateBookingType(value)}
-              />
-            )}
-            {!hideOptions.daily && (
-              <Form.Radio
-                label={Translate.string('Daily booking')}
-                name="type"
-                value="daily"
-                checked={type === 'daily'}
-                onChange={(e, {value}) => this.updateBookingType(value)}
-              />
-            )}
-            {!recurrenceHidden && (
-              <Form.Radio
-                label={Translate.string('Recurring booking')}
-                name="type"
-                value="every"
-                checked={type === 'every'}
-                onChange={(e, {value}) => this.updateBookingType(value)}
-              />
-            )}
-          </Form.Group>
+          <fieldset styleName="booking-type">
+            <legend styleName="booking-type-legend">
+              <Translate>Booking type</Translate>
+            </legend>
+            <Form.Group inline styleName="booking-type-field">
+              {!hideOptions.single && (
+                <Form.Radio
+                  id={`${this.bookingTypeId}-single`}
+                  label={Translate.string('Single booking')}
+                  name="type"
+                  value="single"
+                  checked={type === 'single'}
+                  onChange={(e, {value}) => this.updateBookingType(value)}
+                />
+              )}
+              {!hideOptions.daily && (
+                <Form.Radio
+                  id={`${this.bookingTypeId}-daily`}
+                  label={Translate.string('Daily booking')}
+                  name="type"
+                  value="daily"
+                  checked={type === 'daily'}
+                  onChange={(e, {value}) => this.updateBookingType(value)}
+                />
+              )}
+              {!recurrenceHidden && (
+                <Form.Radio
+                  id={`${this.bookingTypeId}-recurring`}
+                  label={Translate.string('Recurring booking')}
+                  name="type"
+                  value="every"
+                  checked={type === 'every'}
+                  onChange={(e, {value}) => this.updateBookingType(value)}
+                />
+              )}
+            </Form.Group>
+          </fieldset>
         )}
         {type === 'every' && (
           <Form.Group inline styleName="recurrence-field">
-            <label>{Translate.string('Every', 'Repetition')}</label>
+            <label htmlFor={this.recurrenceCountId}>
+              {Translate.string('Every', 'Repetition')}
+            </label>
             <Form.Input
+              id={this.recurrenceCountId}
               type="number"
               value={number}
               min="1"
@@ -358,11 +422,17 @@ class BookingBootstrapForm extends React.Component {
               onChange={(event, data) => this.updateNumber(data.value)}
             />
             {hideOptions.recurringWeekly || hideOptions.recurringMonthly ? (
-              <label>{this.getRecurrenceOptions().map(x => x.text)}</label>
+              <label>{recurrenceOptions.map(x => x.text)}</label>
             ) : (
               <Select
+                aria-label={Translate.string('Repeat interval')}
                 value={interval}
-                options={this.getRecurrenceOptions()}
+                options={recurrenceOptions}
+                trigger={
+                  <div className="divider text">
+                    {recurrenceOptions.find(option => option.value === interval)?.text}
+                  </div>
+                }
                 disabled={recurrenceHidden}
                 onChange={(event, data) => this.updateInterval(data.value)}
               />
@@ -370,29 +440,33 @@ class BookingBootstrapForm extends React.Component {
             {this.updateIntervalOptions()}
           </Form.Group>
         )}
-        {['every', 'daily'].includes(type) && (
-          <Form.Group inline>
-            <DateRangePicker
-              required
-              min={getBookingRangeMinDate(isAdminOverrideEnabled, bookingGracePeriod)}
-              value={{startDate: serializeDate(startDate), endDate: serializeDate(endDate)}}
-              onChange={({startDate: sd, endDate: ed}) =>
-                this.updateDates(toMoment(sd), toMoment(ed))
-              }
-            />
-          </Form.Group>
-        )}
-        {type === 'single' && (
-          <Form.Group inline>
+        <Form.Group inline>
+          {type === 'single' ? (
             <DatePicker
               required
+              label={Translate.string('Booking date')}
+              calendarLabel={Translate.string('Booking calendar')}
               min={getBookingRangeMinDate(isAdminOverrideEnabled, bookingGracePeriod)}
               value={serializeDate(startDate)}
-              invalidValue={null}
-              onChange={date => this.updateDates(toMoment(date), null)}
+              error={startError}
+              onChange={date => this.updateDates(date, null)}
             />
-          </Form.Group>
-        )}
+          ) : (
+            <DateRangePicker
+              required
+              calendarLabel={Translate.string('Booking date range calendar')}
+              min={getBookingRangeMinDate(isAdminOverrideEnabled, bookingGracePeriod)}
+              value={{startDate: serializeDate(startDate), endDate: serializeDate(endDate)}}
+              startError={startError}
+              endError={endError}
+              onChange={({startDate: sd, endDate: ed}) => this.updateDates(sd, ed)}
+            />
+          )}
+        </Form.Group>
+        <output styleName="date-errors">
+          {startError && <span>{startError}</span>}
+          {endError && <span>{endError}</span>}
+        </output>
         {!dayBased && (
           <Form.Group inline>
             <TimeRangePicker
@@ -400,6 +474,7 @@ class BookingBootstrapForm extends React.Component {
               endTime={endTime}
               onChange={this.updateTimes}
               minTime={minTime}
+              showLegend
             />
           </Form.Group>
         )}
@@ -410,7 +485,11 @@ class BookingBootstrapForm extends React.Component {
           </Form.Group>
         )}
         {children}
-        <Button primary disabled={buttonDisabled || !isStartDtValid} onClick={this.onSearch}>
+        <Button
+          primary
+          disabled={buttonDisabled || !isStartDtValid || !!startError || !!endError}
+          onClick={this.onSearch}
+        >
           {buttonCaption}
         </Button>
       </Form>
