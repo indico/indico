@@ -65,8 +65,6 @@ WeekdayRecurrencePicker.defaultProps = {
   requireOneSelected: false,
 };
 
-export default WeekdayRecurrencePicker;
-
 export function FinalWeekdayRecurrencePicker({name, ...rest}) {
   return (
     <FinalField
