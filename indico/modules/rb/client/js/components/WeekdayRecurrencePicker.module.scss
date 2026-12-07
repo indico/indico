@@ -1,0 +1,42 @@
+// This file is part of Indico.
+// Copyright (C) 2002 - 2026 CERN
+//
+// Indico is free software; you can redistribute it and/or
+// modify it under the terms of the MIT License; see the
+// LICENSE file for more details.
+
+$compact-picker-width: 40em;
+
+.picker {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.days:global(.ui.buttons) {
+  > :global(.button[aria-pressed='true']) {
+    background-color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:is(:hover, :focus) {
+      background-color: var(--accent-highlight-color);
+    }
+  }
+
+  > :global(.button:focus-visible) {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--accent-border-color);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: $compact-picker-width) {
+    flex-wrap: wrap;
+    gap: 2px;
+    max-inline-size: min(100%, calc(100vw - 7rem));
+
+    > :global(.button.button) {
+      border-radius: var(--control-border-radius);
+    }
+  }
+}

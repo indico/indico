@@ -82,6 +82,7 @@ class BookingFilterBar extends React.Component {
           <Overridable id="BookingFilterBar.recurrence">
             <FilterDropdownFactory
               name="recurrence"
+              popupMaxWidth="calc(100vw - 5rem)"
               title={<Translate>Recurrence</Translate>}
               form={(fieldValues, setParentField) => (
                 <RecurrenceForm setParentField={setParentField} {...fieldValues} />

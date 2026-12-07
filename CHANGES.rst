@@ -40,7 +40,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Make selected weekdays identifiable without relying on color or sight when setting weekly
+  room bookings (:pr:`7968`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^

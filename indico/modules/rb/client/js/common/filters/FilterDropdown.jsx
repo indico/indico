@@ -52,6 +52,7 @@ export default class FilterDropdown extends React.Component {
     onOpen: PropTypes.func.isRequired,
     onClose: PropTypes.func.isRequired,
     disabled: PropTypes.bool,
+    popupMaxWidth: PropTypes.string,
   };
 
   static defaultProps = {
@@ -61,6 +62,7 @@ export default class FilterDropdown extends React.Component {
     counter: false,
     open: false,
     disabled: false,
+    popupMaxWidth: 'unset',
   };
 
   state = {};
@@ -145,14 +147,15 @@ export default class FilterDropdown extends React.Component {
   };
 
   render() {
-    const {title, form, renderTrigger, counter, open, onClose, disabled} = this.props;
+    const {title, form, renderTrigger, counter, open, onClose, disabled, popupMaxWidth} =
+      this.props;
     const {renderedValue, fieldValues} = this.state;
 
     return (
       <Popup
         position="bottom left"
         styleName="filter-dropdown"
-        style={{maxWidth: 'unset'}}
+        style={{maxWidth: popupMaxWidth}}
         trigger={renderTrigger(title, renderedValue, counter, disabled)}
         on="click"
         open={open}
