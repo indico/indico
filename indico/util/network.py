@@ -55,8 +55,9 @@ def _check_url_consistency(url: str):
         return False
     if u3_data.authority != std_data.netloc.lower():  # urllib3 lowercases this
         return False
-    if u3_data.path != (std_data.path or None):
-        return False
+    # we don't compare the path, because e.g. spaces are not consistently handled between
+    # urllib3 and stdlib, and for SSRF protection the path segment is not relevant anyway.
+
     # also check for hostname encoding inconsistencies when requests prepares a URL
     req = PreparedRequest()
     req.prepare_url(url, None)
