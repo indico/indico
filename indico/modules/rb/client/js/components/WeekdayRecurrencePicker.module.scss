@@ -36,11 +36,20 @@ $compact-picker-width: 40em;
 
   @media (max-width: $compact-picker-width) {
     flex-direction: column;
-    gap: 2px;
     inline-size: 100%;
 
     > :global(.button.button) {
-      border-radius: var(--control-border-radius);
+      border-radius: 0;
+
+      &:first-child {
+        border-start-start-radius: var(--control-border-radius);
+        border-start-end-radius: var(--control-border-radius);
+      }
+
+      &:last-child {
+        border-end-start-radius: var(--control-border-radius);
+        border-end-end-radius: var(--control-border-radius);
+      }
     }
   }
 }
