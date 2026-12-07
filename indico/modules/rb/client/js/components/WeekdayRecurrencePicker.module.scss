@@ -10,6 +10,10 @@ $compact-picker-width: 40em;
 .picker {
   min-inline-size: 0;
   max-inline-size: 100%;
+
+  @media (max-width: $compact-picker-width) {
+    inline-size: min(100%, calc(100vw - 7rem));
+  }
 }
 
 .days:global(.ui.buttons) {
@@ -31,9 +35,9 @@ $compact-picker-width: 40em;
   }
 
   @media (max-width: $compact-picker-width) {
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 2px;
-    max-inline-size: min(100%, calc(100vw - 7rem));
+    inline-size: 100%;
 
     > :global(.button.button) {
       border-radius: var(--control-border-radius);
