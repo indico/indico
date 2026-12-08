@@ -22,25 +22,6 @@
                 {% endfor %}
             </tr>
         </thead>
-      % endfor %}
-                    {% else %}
-                        {{ row[header] }}
-                    {% endif %}
-                </td>
-    {% if header == 'tags_present' %}
-        {% for tag in row[header] %}
-            <span class="registration-tag" 
-            style="--tag-color: {{ tag.color }};">
-                {{ tag.title }}
-            </span>
-        {% endfor %}
-    {% else %}
-        {{ row[header] }}
-    {% endif %}
-</td>
-                    {% endfor %}
-                </tr>
-            {% endfor %}
         <tbody>
             {% for (__, row) in rows %}
                 <tr>
