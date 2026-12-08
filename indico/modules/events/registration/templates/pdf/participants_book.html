@@ -42,19 +42,10 @@
             </div>
             <div class="sub-section">
                 <h2>{%- trans %}Personal details{% endtrans -%}</h2>
-                <div class="personal-details">
-                  {% for header in headers if header is string and row[header] %}
-    <p>
-        <strong>{{ header }}:</strong>
-        {% if header == 'tags_present' %}
-            {% for tag in row[header] %}
-                <span class="registration-tag" style="--tag-color: {{ tag.color }};">{{ tag.title }}  </span>
-            {% endfor %}
-        {% else %}
-            {{ row[header] }}
-        {% endif %}
-    </p>
-{% endfor %}
+               <div class="personal-details">
+                    {% for header in headers if header is not string and row[header] %}
+                        <p><strong>{{ header[0] }}:</strong> {{ row[header] }}</p>
+                    {% endfor %}
                 </div>
             </div>
             <footer>

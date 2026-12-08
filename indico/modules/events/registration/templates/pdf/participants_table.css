@@ -94,9 +94,9 @@ tr {
 }
 
 .registration-tag {
-    background-color: var(--tag-color);
-    color: white;
-    padding: 3px 8px;
-    border-radius: 4px;
-    display: inline-block;
+  background-color: var(--tag-color);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
 }
