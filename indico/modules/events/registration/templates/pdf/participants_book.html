@@ -36,7 +36,19 @@
                 <h2>{%- trans %}Registration details{% endtrans -%}</h2>
                 <div class="registration-details">
                     {% for header in headers if header is string and row[header] %}
-                        <p><strong>{{ header }}:</strong> {{ row[header] }}</p>
+                        <p>
+                            <strong>{{ header }}:</strong>
+                            {% if header == _('Tags') %}
+                                {% for tag in row[header] %}
+                                    <span class="registration-tag"
+                                          style="--tag-color: {{ tag.color }};">
+                                        {{ tag.title }}
+                                    </span>
+                                {% endfor %}
+                            {% else %}
+                                {{ row[header] }}
+                            {% endif %}
+                        </p>
                     {% endfor %}
                 </div>
             </div>
