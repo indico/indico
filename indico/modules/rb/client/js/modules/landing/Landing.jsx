@@ -137,14 +137,14 @@ export class Landing extends React.Component {
               </Card.Content>
               <Card.Content styleName="landing-page-card-content">
                 <BookingBootstrapForm onSearch={this.doSearch} defaults={defaults}>
-                  <Form.Group inline>
-                    <Form.Input
-                      placeholder="e.g. IT Amphitheatre"
-                      styleName="search-input"
-                      onChange={(event, data) => this.updateText(data.value)}
-                      value={text || ''}
-                    />
-                  </Form.Group>
+                  <Form.Input
+                    id="rb-landing-room-name"
+                    label={Translate.string('Room name')}
+                    placeholder={Translate.string('e.g. IT Amphitheatre')}
+                    styleName="search-input"
+                    onChange={(_, {value}) => this.updateText(value)}
+                    value={text || ''}
+                  />
                   <Overridable
                     id="Landing.bootstrapOptions"
                     setOptions={this.setExtraState}
@@ -153,8 +153,10 @@ export class Landing extends React.Component {
                     {userHasFavorites && (
                       <Form.Field>
                         <Checkbox
+                          id="rb-landing-favorites"
                           label={Translate.string('Search only my favorites')}
-                          onClick={this.toggleFavorites}
+                          checked={extraState.onlyFavorites}
+                          onChange={this.toggleFavorites}
                         />
                       </Form.Field>
                     )}
