@@ -15,7 +15,7 @@ from indico.modules.categories import Category
 from indico.modules.events import Event
 from indico.modules.events.ical import events_to_ical
 from indico.modules.events.settings import event_contact_settings
-from indico.util.string import sanitize_html
+from indico.util.string import make_links_absolute, sanitize_html
 
 
 def serialize_categories_ical(category_ids, user, event_filter=True, event_filter_fn=None, update_query=None):
@@ -96,7 +96,7 @@ def serialize_category_atom(category, url, user, event_filter):
         entry = feed.add_entry(order='append')
         entry.id(event.external_url)
         entry.title(event.title)
-        entry.summary(sanitize_html(str(event.description)) or None, type='html')
+        entry.summary(make_links_absolute(sanitize_html(str(event.description))) or None, type='html')
         entry.link(href=event.external_url)
         entry.updated(event.start_dt)
     return BytesIO(feed.atom_str(pretty=True))

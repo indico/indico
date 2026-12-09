@@ -36,6 +36,8 @@ Bugfixes
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
 - Restrict access to soft-deleted attachments in legacy API (:pr:`7966`)
+- Use absolute URLs for links and images in Atom feeds (:issue:`7940`,
+  thanks :user:`jmichelsen`)
 
 Accessibility
 ^^^^^^^^^^^^^
