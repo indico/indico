@@ -54,7 +54,7 @@
             </div>
             <div class="sub-section">
                 <h2>{%- trans %}Personal details{% endtrans -%}</h2>
-               <div class="personal-details">
+                <div class="personal-details">
                     {% for header in headers if header is not string and row[header] %}
                         <p><strong>{{ header[0] }}:</strong> {{ row[header] }}</p>
                     {% endfor %}
