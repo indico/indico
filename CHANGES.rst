@@ -40,7 +40,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Make time fields in registration forms keyboard accessible and show inline
+  guidance for invalid times (:pr:`7958`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
