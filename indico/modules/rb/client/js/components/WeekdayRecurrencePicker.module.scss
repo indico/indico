@@ -19,8 +19,16 @@ $compact-picker-width: 40em;
 .days:global(.ui.buttons) {
   > :global(.button[aria-pressed='true']) {
     background-color: var(--accent-color);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    position: relative;
+
+    &::after {
+      position: absolute;
+      inset: 3px;
+      border: 2px solid currentcolor;
+      border-radius: inherit;
+      pointer-events: none;
+      content: '';
+    }
 
     &:is(:hover, :focus) {
       background-color: var(--accent-highlight-color);
