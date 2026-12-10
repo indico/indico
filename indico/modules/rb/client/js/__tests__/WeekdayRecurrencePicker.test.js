@@ -5,8 +5,11 @@
 // modify it under the terms of the MIT License; see the
 // LICENSE file for more details.
 
+import {mount} from 'enzyme';
 import moment from 'moment';
+import React from 'react';
 
+import {WeekdayRecurrencePicker} from '../components/WeekdayRecurrencePicker';
 import {getWeekdaysMapping} from '../util';
 
 describe('can localize shorthand weekday names, but can keep the values in English', () => {
@@ -97,5 +100,25 @@ describe('can localize shorthand weekday names, but can keep the values in Engli
       expect(texts).toEqual(expectedTexts);
       expect(values).toEqual(expectedValues);
     });
+  });
+});
+
+describe('weekday selection semantics', () => {
+  it.each([false, true])('reports pressed state even when disabled is %s', disabled => {
+    const picker = mount(
+      React.createElement(WeekdayRecurrencePicker, {
+        onChange: jest.fn(),
+        value: ['mon', 'wed'],
+        disabled,
+      })
+    );
+    const days = picker.find('button').map(day => day.getDOMNode());
+    expect(days).toHaveLength(7);
+    expect(
+      days.filter(day => day.getAttribute('aria-pressed') === 'true').map(day => day.value)
+    ).toEqual(expect.arrayContaining(['mon', 'wed']));
+    expect(days.filter(day => day.getAttribute('aria-pressed') === 'false')).toHaveLength(5);
+    expect(days.every(day => day.disabled === disabled)).toBe(true);
+    picker.unmount();
   });
 });
