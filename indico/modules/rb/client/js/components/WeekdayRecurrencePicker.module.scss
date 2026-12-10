@@ -38,8 +38,8 @@ $compact-picker-width: 40em;
   > :global(.button:focus-visible) {
     position: relative;
     z-index: 1;
-    outline: 2px solid var(--accent-border-color);
-    outline-offset: 2px;
+    outline: revert;
+    outline-offset: revert;
   }
 
   @media (max-width: $compact-picker-width) {
