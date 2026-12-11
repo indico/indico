@@ -53,6 +53,8 @@ Internal Changes
   (:pr:`7928`)
 - Allow adding custom entries to the formats menu of the rich-text editor using the
   ``extraStyleFormats`` config option (:pr:`7946`, thanks :user:`moliholy, unconventionaldotdev`)
+- Add ``conference-header-before-subtitle`` template hook (:pr:`7973`, thanks
+  :user:`mindouro, unconventionaldotdev`)
 
 
 Version 3.3.14

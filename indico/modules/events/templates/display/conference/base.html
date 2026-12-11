@@ -23,6 +23,7 @@
                     </h1>
                </div>
             </div>
+            {{ template_hook('conference-header-before-subtitle', event=event) }}
             <div class="confSubTitleBox" style="{{ conf_layout_params.bg_color_css }}">
                 <div class="confSubTitleContent flexrow">
                     <div class="confSubTitle f-self-stretch" style="{{ conf_layout_params.text_color_css }}">
