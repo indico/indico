@@ -36,6 +36,8 @@ Bugfixes
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
 - Restrict access to soft-deleted attachments in legacy API (:pr:`7966`)
+- Keep list items, headings and table cells apart in the plain text version of the event
+  description in reminder emails (:pr:`7975`, thanks :user:`SamparkBhol`)
 
 Accessibility
 ^^^^^^^^^^^^^

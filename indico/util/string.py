@@ -670,13 +670,20 @@ def html_to_plaintext(string):
 
     :param string: The HTML source string
 
-    <p> and <br> elements are converted into newline characters.
-    Any literal '\n' characters in the HTML source are removed.
+    <br> and block elements such as <p>, <li>, <div>, headings and table
+    rows are converted into newline characters, and the cells of a table
+    row are separated by a space.
+    Literal '\n' characters in the HTML source are treated as whitespace:
+    between two tags they are removed, anywhere else they become a space.
     """
-    string = string.replace('\n', '')
+    string = re.sub(r'>\s*?[\r\n]\s*<', '><', string)
+    string = re.sub(r'\s*[\r\n]\s*', ' ', string)
     doc = etree.HTML(string)
-    for elem in doc.xpath('//p | //br'):
+    for elem in doc.xpath('//p | //br | //li | //div | //h1 | //h2 | //h3 | //h4 | //h5 | //h6 | //tr'
+                          ' | //blockquote | //pre'):
         elem.tail = '\n' + elem.tail if elem.tail else '\n'
+    for elem in doc.xpath('//td[following-sibling::*] | //th[following-sibling::*]'):
+        elem.tail = ' ' + elem.tail if elem.tail else ' '
     return doc.xpath('string()').strip()
 
 
