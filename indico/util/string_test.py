@@ -227,6 +227,13 @@ def test_sanitize_email(input, output):
     ('<p>hello</p> <p>world</p>', 'hello\n world'),
     ('Text <br> with <br> linebreaks', 'Text \n with \n linebreaks'),
     ('<p>Combining paragraphs with <br> linebreaks </p>', 'Combining paragraphs with \n linebreaks'),
+    ('<ul><li>one</li><li>two</li></ul>', 'one\ntwo'),
+    ('<ul>\n<li>one</li>\n<li>two</li>\n</ul>', 'one\ntwo'),
+    ('<h2>Agenda</h2><div>Intro</div><div>Talks</div>', 'Agenda\nIntro\nTalks'),
+    ('<table><tr><th>Room</th><th>Time</th></tr><tr><td>A1</td><td>10:00</td></tr></table>', 'Room Time\nA1 10:00'),
+    ('<p>first</p>\n\n<p>second</p>', 'first\nsecond'),
+    ('<p>wrapped\nline and\r\n another</p>', 'wrapped line and another'),
+    ('before\n<strong>bold</strong>', 'before bold'),
 ))
 def test_html_to_plaintext(input, output):
     assert html_to_plaintext(input) == output
