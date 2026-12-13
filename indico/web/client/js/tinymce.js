@@ -52,6 +52,28 @@ body {
 }
 `;
 
+// Rendered images keep their aspect ratio (`height: auto` in editor-output.scss), so the
+// image height only follows the width. TinyMCE has no option to disable just the height, and
+// the dialog re-renders its fields on tab changes, hence the observer.
+const disableImageHeight = editor => {
+  const dialogElem = _.last(document.querySelectorAll('.tox-dialog'));
+  if (!dialogElem) {
+    return;
+  }
+  const disableFields = () => {
+    const lock = dialogElem.querySelector('.tox-lock');
+    if (lock) {
+      const [, heightInput] = lock.closest('.tox-form__controls-h-stack').querySelectorAll('input');
+      heightInput.disabled = true;
+      lock.disabled = true;
+    }
+  };
+  disableFields();
+  const observer = new MutationObserver(disableFields);
+  observer.observe(dialogElem, {childList: true, subtree: true});
+  editor.once('CloseWindow', () => observer.disconnect());
+};
+
 export const getConfig = (
   field,
   {
@@ -291,6 +313,12 @@ export const getConfig = (
         {maxWait: 1000}
       )
     );
+
+    editor.on('OpenWindow', ({dialog}) => {
+      if ('dimensions' in dialog.getData()) {
+        disableImageHeight(editor);
+      }
+    });
 
     if (field) {
       editor.on('init', () => {
