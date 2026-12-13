@@ -340,6 +340,21 @@ ul.day-list {
   }
 }
 
+// Highlight for the entry the "Now" button in the event header jumps to
+@keyframes timetable-now-highlight {
+  from {
+    background-color: $pastel-blue;
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+.timetable-item.timetable-now-highlight {
+  animation: timetable-now-highlight 2s ease-out;
+}
+
 .timetable-item-body {
   flex: auto;
   padding-bottom: 0.5rem;

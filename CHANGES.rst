@@ -17,6 +17,8 @@ Improvements
   truncating them (:pr:`7925`, thanks :user:`mindouro, unconventionaldotdev`)
 - Allow referencing registration fields by internal name in document templates (:pr:`7907`,
   thanks :user:`duartegalvao, unconventionaldotdev`)
+- Add a "Now" button to the header of meeting-style timetables to jump to the entry that
+  is currently taking place (:issue:`7960`, :pr:`7961`, thanks :user:`leoredi`)
 
 Bugfixes
 ^^^^^^^^

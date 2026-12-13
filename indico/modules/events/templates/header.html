@@ -203,6 +203,7 @@
 {%- set filters_active = show_filter_button and (request.args.get('showDate', 'all') != 'all' or
                                                  request.args.get('showSession', 'all') != 'all' or
                                                  request.args.get('detailLevel', 'contribution') != 'contribution') -%}
+{%- set show_now_button = theme and event.type != 'lecture' -%}
 
 {{ render_impersonation(legacy=true) }}
 {{ render_announcements(legacy=true) }}
@@ -223,6 +224,16 @@
 
                 {% if show_filter_button %}
                     {{ _render_filters() }}
+                {% endif %}
+
+                {% if show_now_button %}
+                    {# Only shown by JS while one of the timetable entries on the page is running or upcoming #}
+                    <ind-with-tooltip class="js-timetable-now hidden">
+                        <button type="button" class="i-button text-color subtle icon-time">
+                            {%- trans %}Now{% endtrans -%}
+                        </button>
+                        <span data-tip-content>{% trans %}Go to the current timetable entry{% endtrans %}</span>
+                    </ind-with-tooltip>
                 {% endif %}
 
                 <div id="event-calendar-link" data-event-id="{{ event.id }}"

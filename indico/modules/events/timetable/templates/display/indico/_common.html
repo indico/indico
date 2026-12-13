@@ -25,6 +25,11 @@
     </ul>
 {%- endmacro %}
 
+{% macro render_entry_times_data(item) -%}
+    {%- set entry = item.timetable_entry -%}
+    data-start-dt="{{ entry.start_dt.isoformat() }}" data-end-dt="{{ entry.end_dt.isoformat() }}"
+{%- endmacro %}
+
 {% macro render_time(item, timezone=none, hide_end_time=false) -%}
     <span class="start-time">
         {{ item.timetable_entry.start_dt | format_time(timezone=timezone) }}

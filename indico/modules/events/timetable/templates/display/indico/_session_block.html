@@ -1,7 +1,7 @@
 {% from 'events/display/common/_manage_button.html' import render_manage_button %}
 {% from 'events/display/indico/_common.html' import render_location, render_users %}
 {% from 'events/timetable/display/indico/_common.html' import render_attachments, render_notes, render_description,
-                                                              render_time %}
+                                                              render_time, render_entry_times_data %}
 {% from 'events/timetable/display/indico/_contribution.html' import render_contribution %}
 {% from 'events/timetable/display/indico/_break.html' import render_break %}
 
@@ -10,7 +10,7 @@
                               show_children_location=false) %}
     {% set session_ = block.session %}
     {% set entries = block.timetable_entry.children %}
-    <li class="timetable-item timetable-block" id="{{ block.slug }}">
+    <li class="timetable-item timetable-block" id="{{ block.slug }}" {{ render_entry_times_data(block) }}>
         <span class="timetable-time top-level">
             {% if not theme_settings.hide_session_block_time %}
                 {{ render_time(block, timezone=timezone) }}

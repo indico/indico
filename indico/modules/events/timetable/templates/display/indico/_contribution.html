@@ -2,11 +2,12 @@
 {% from 'events/display/indico/_common.html' import render_location %}
 {% from 'events/timetable/display/indico/_subcontribution.html' import render_subcontribution %}
 {% from 'events/timetable/display/indico/_common.html' import render_speakers, render_references, render_attachments,
-                                                              render_notes, render_description, render_time %}
+                                                              render_notes, render_description, render_time,
+                                                              render_entry_times_data %}
 
 {% macro render_contribution(contrib, event, theme_settings, theme_context, parent=none, nested=false, hide_end_time=false,
                              timezone=none, show_notes=false, show_location=false) -%}
-    <li class="timetable-item timetable-contrib" id="{{ contrib.slug }}">
+    <li class="timetable-item timetable-contrib" id="{{ contrib.slug }}" {{ render_entry_times_data(contrib) }}>
         <span class="timetable-time {{ 'nested' if nested else 'top-level' }}">
             {% if theme_settings.number_contributions %}
                 <span class="start-time">
