@@ -17,6 +17,8 @@ Improvements
   truncating them (:pr:`7925`, thanks :user:`mindouro, unconventionaldotdev`)
 - Allow referencing registration fields by internal name in document templates (:pr:`7907`,
   thanks :user:`duartegalvao, unconventionaldotdev`)
+- Provide a friendly calendar name in dashboard and category ical files (:pr:`7888`,
+  thanks :user:`titcsl`)
 
 Bugfixes
 ^^^^^^^^
