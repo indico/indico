@@ -346,7 +346,7 @@ def dataless_field_type():
 
     with signals.core.get_fields.connected_to(lambda sender, **kwargs: DatalessField,
                                               sender=RegistrationFormFieldBase):
-        yield DatalessField
+        yield
 
 
 class TestConditionsRetentionPeriod:

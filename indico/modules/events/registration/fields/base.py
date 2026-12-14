@@ -72,7 +72,7 @@ class RegistrationFormFieldBase:
     allow_condition = False
     #: whether this field has a retention period; fields that do not store any data
     #: should set this to `False` so they are ignored when validating the retention
-    #: periods of conditional fields. on the frontend, set ``noRetentionPeriod`` in
+    #: periods of conditional fields. On the frontend, set ``noRetentionPeriod`` in
     #: the field registry to hide the setting.
     has_retention_period = True
 
