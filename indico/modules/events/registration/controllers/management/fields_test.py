@@ -338,13 +338,14 @@ class TestTextDataSchema:
         assert new_label_field.internal_name is None
 
 
+class _DatalessField(RegistrationFormFieldBase):
+    name = 'dataless'
+    has_retention_period = False
+
+
 @pytest.fixture
 def dataless_field_type():
-    class DatalessField(RegistrationFormFieldBase):
-        name = 'dataless'
-        has_retention_period = False
-
-    with signals.core.get_fields.connected_to(lambda sender, **kwargs: DatalessField,
+    with signals.core.get_fields.connected_to(lambda sender, **kwargs: _DatalessField,
                                               sender=RegistrationFormFieldBase):
         yield
 
