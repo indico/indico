@@ -125,7 +125,9 @@ def generate_event_component(
 
     if event.category and not event.category.is_root:
         separator = ' \N{RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK} '
-        component.add('categories', [separator.join(event.category.chain_titles[1:])])
+        # Outlook chokes on escaped commas, so we use a unicode lookalike (that does not need escaping)
+        fake_comma = '\N{FULLWIDTH COMMA}'
+        component.add('categories', [separator.join(event.category.chain_titles[1:]).replace(',', fake_comma)])
 
     # add contact information
     contact_info = event.contact_emails + event.contact_phones
