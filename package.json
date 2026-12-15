@@ -165,7 +165,7 @@
     "sass": "^1.64.1",
     "sass-loader": "^14.1.1",
     "script-loader": "^0.7.2",
-    "semver": "^7.3.7",
+    "semver": "^7.8.6",
     "stylelint": "^15.11.0",
     "stylelint-config-prettier": "^9.0.5",
     "stylelint-config-recommended-scss": "^13.1.0",
