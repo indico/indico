@@ -44,6 +44,9 @@ Bugfixes
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
 - Restrict access to soft-deleted attachments in legacy API (:pr:`7966`)
+- Fix images with a custom size being distorted in rich-text content and disable the height
+  field in the image dialog of the editor since it now follows the width (:issue:`7889`,
+  :pr:`7904`, thanks :user:`zuhairkhalid229`)
 
 Accessibility
 ^^^^^^^^^^^^^
