@@ -402,13 +402,12 @@ class BookingDetails extends React.Component {
         </List.Item>
       );
     });
+    const heading = Translate.string('Booking history');
     return (
       !!items.length && (
         <div styleName="booking-logs">
-          <Header>
-            <Translate>Booking history</Translate>
-          </Header>
-          <List divided styleName="log-list">
+          <Header>{heading}</Header>
+          <List divided styleName="log-list" tabIndex={0} aria-label={heading}>
             {items}
           </List>
         </div>
