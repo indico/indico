@@ -298,6 +298,10 @@ export const getConfig = (
     }
 
     if (field) {
+      // jquery-form reads the field before TinyMCE gets to save it on `submit`, since the
+      // form is ajaxified before the editor is created
+      $(field.form).on('form-pre-serialize', saveChanges.flush);
+
       editor.on('init', () => {
         // Re-position the dialog if we have one since the initial position is
         // wrong due to the editor being loaded after the dialog has been opened.

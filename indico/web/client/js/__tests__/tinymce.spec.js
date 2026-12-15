@@ -6,6 +6,7 @@
 // LICENSE file for more details.
 
 import $ from 'jquery';
+import setupJQueryForm from 'jquery-form';
 import tinymce from 'tinymce/tinymce';
 
 import {getConfig} from '../tinymce';
@@ -27,6 +28,7 @@ describe('getConfig', () => {
 describe('legacy field', () => {
   beforeAll(() => {
     global.$ = $;
+    setupJQueryForm(window, $);
   });
 
   it('emits a single change event when leaving the editor', async () => {
@@ -46,5 +48,22 @@ describe('legacy field', () => {
 
     expect(onFieldChange).toHaveBeenCalledTimes(1);
     expect(field.value).toBe('<p>new</p>');
+  });
+
+  it('includes an edit made right before submitting an ajax form', async () => {
+    const form = document.createElement('form');
+    form.innerHTML = '<textarea name="text"></textarea><button type="submit">Save</button>';
+    document.body.appendChild(form);
+    const beforeSubmit = jest.fn(() => false);
+    // the form is ajaxified before the editor is created, so its submit handler runs first
+    $(form).ajaxForm({beforeSubmit});
+    const [editor] = await tinymce.init(getConfig(form.elements.text));
+
+    editor.getBody().innerHTML = '<p>new</p>';
+    editor.dispatch('input');
+    form.querySelector('[type=submit]').click();
+
+    const [data] = beforeSubmit.mock.calls[0];
+    expect(data).toContainEqual(expect.objectContaining({name: 'text', value: '<p>new</p>'}));
   });
 });
