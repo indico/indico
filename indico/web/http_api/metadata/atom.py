@@ -11,7 +11,7 @@ import dateutil.parser
 from feedgen.feed import FeedGenerator
 from pytz import timezone, utc
 
-from indico.util.string import sanitize_html
+from indico.util.string import make_links_absolute, sanitize_html
 from indico.web.http_api.metadata.serializer import Serializer
 
 
@@ -41,7 +41,7 @@ class AtomSerializer(Serializer):
             entry = feed.add_entry(order='append')
             entry.id(fossil['url'])
             entry.title(fossil['title'] or None)
-            entry.summary(sanitize_html(fossil['description']) or None, type='html')
+            entry.summary(make_links_absolute(sanitize_html(fossil['description'])) or None, type='html')
             entry.link(href=fossil['url'])
             entry.updated(_deserialize_date(fossil['startDate']))
         return feed.atom_str(pretty=True)

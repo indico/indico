@@ -339,6 +339,16 @@ def sanitize_for_platypus(text):
     return etree.tostring(doc).decode()
 
 
+def make_links_absolute(html_text):
+    """Make relative links in an HTML snippet absolute."""
+    from indico.core.config import config
+    if not html_text:
+        return html_text
+    doc = html.fragment_fromstring(html_text, create_parent='div')
+    doc.make_links_absolute(config.BASE_URL, resolve_base_href=False)
+    return html.tostring(doc, encoding='unicode').removeprefix('<div>').removesuffix('</div>')
+
+
 def has_relative_links(html_text):
     doc = html.fromstring(html_text)
     return any(

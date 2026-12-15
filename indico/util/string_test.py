@@ -13,9 +13,9 @@ import pytest
 
 from indico.util.string import (AutoLinkExtension, HTMLLinker, camelize, camelize_keys, crc32, extract_link_hrefs,
                                 format_email_with_name, format_repr, has_endpoint_links, has_relative_links,
-                                html_to_plaintext, make_unique_token, normalize_linebreaks, normalize_phone_number,
-                                render_markdown, sanitize_email, sanitize_for_platypus, sanitize_html, seems_html,
-                                slugify, snakify, snakify_keys, strip_tags, text_to_repr)
+                                html_to_plaintext, make_links_absolute, make_unique_token, normalize_linebreaks,
+                                normalize_phone_number, render_markdown, sanitize_email, sanitize_for_platypus,
+                                sanitize_html, seems_html, slugify, snakify, snakify_keys, strip_tags, text_to_repr)
 
 
 def test_seems_html():
@@ -286,6 +286,17 @@ def test_sanitize_for_platypus_relative_urls():
         </p>
     ''').strip()
     assert sanitize_for_platypus(html) == expected
+
+
+@pytest.mark.parametrize(('input', 'output'), (
+    ('', ''),
+    ('&lt;foo&gt; <a href="/foo">bar</a> <img src="https://example.com/x.png">',
+     '&lt;foo&gt; <a href="http://localhost/foo">bar</a> <img src="https://example.com/x.png">'),
+    ('<p><img src="/event/1/test.png"></p>\n<p><a href="mailto:foo@example.com">x</a></p>',
+     '<p><img src="http://localhost/event/1/test.png"></p>\n<p><a href="mailto:foo@example.com">x</a></p>'),
+))
+def test_make_links_absolute(input, output):
+    assert make_links_absolute(input) == output
 
 
 @pytest.mark.parametrize(('input', 'output'), (
