@@ -10,7 +10,7 @@ import locationsURL from 'indico-url:event_management.api_locations';
 import _ from 'lodash';
 import PropTypes from 'prop-types';
 import React from 'react';
-import {Dropdown, Form, Icon, Popup} from 'semantic-ui-react';
+import {Dropdown, Form, Icon, Message, Popup} from 'semantic-ui-react';
 
 import {FinalField} from 'indico/react/forms';
 import {useIndicoAxios} from 'indico/react/hooks';
@@ -18,18 +18,7 @@ import {Translate} from 'indico/react/i18n';
 
 import './LocationField.module.scss';
 
-const EMPTY_LOCATION_VALUE = {
-  venue_id: null,
-  venue_name: '',
-  room_id: null,
-  room_name: '',
-  address: '',
-};
-
 const processLocations = (locations, value) => {
-  if (!locations.length) {
-    return [[], []];
-  }
   const venues = locations.map(({id, name}) => ({key: id, text: name, value: id}));
   const rooms = locations.flatMap(location => [
     {
@@ -49,7 +38,6 @@ const processLocations = (locations, value) => {
       key: 'custom',
       text: value.venue_name,
       value: value.venue_name,
-      content: Translate.string('Custom venue: "{venue}"', {venue: value.venue_name}),
     });
   }
   if (value.room_name && !value.room_id) {
@@ -57,10 +45,24 @@ const processLocations = (locations, value) => {
       key: 'custom',
       text: value.room_name,
       value: value.room_name,
-      content: Translate.string('Custom room: "{room}"', {room: value.room_name}),
     });
   }
   return [venues, rooms];
+};
+
+const LOCATION_KEYS = ['venue_id', 'venue_name', 'room_id', 'room_name', 'address'];
+
+const isSameLocation = (a, b) => LOCATION_KEYS.every(key => (a[key] || null) === (b[key] || null));
+
+const getSameAsDefaultError = (value, locationParent) => {
+  if (
+    locationParent &&
+    value &&
+    !value.inheriting &&
+    isSameLocation(value, locationParent.location_data || {})
+  ) {
+    return Translate.string("Same as the default location. Change a value, or tick 'Use default'.");
+  }
 };
 
 export default function LocationField({
@@ -75,6 +77,7 @@ export default function LocationField({
   const locationsEnabled = data?.enabled || false;
   const locations = data?.locations || [];
   const [venues, rooms] = processLocations(locations, value);
+  const sameAsDefaultError = getSameAsDefaultError(value, locationParent);
 
   const handleChangeVenue = (evt, {value: locationId}) => {
     if (typeof locationId === 'string') {
@@ -122,6 +125,35 @@ export default function LocationField({
 
   return (
     <>
+      {locationParent && (
+        <Form.Group>
+          <Form.Checkbox
+            label={Translate.string('Use default')}
+            checked={value.inheriting}
+            onChange={(evt, {checked}) =>
+              onChange(
+                checked
+                  ? {...locationParent.location_data, inheriting: true}
+                  : {...value, inheriting: false}
+              )
+            }
+            disabled={disabled}
+          />
+          <Popup
+            inverted
+            trigger={<Icon color="grey" name="info circle" />}
+            content={
+              value.inheriting
+                ? Translate.string("Using default location from '{title}' ({type})", {
+                    title: locationParent.title,
+                    type: locationParent.type,
+                  })
+                : Translate.string('Using custom location')
+            }
+          />
+        </Form.Group>
+      )}
+      {sameAsDefaultError && <Message info size="tiny" content={sameAsDefaultError} />}
       {locationsEnabled || loading ? (
         <Form.Group widths="equal">
           <Form.Select
@@ -184,33 +216,6 @@ export default function LocationField({
           required={required}
         />
       )}
-      {locationParent && (
-        <Form.Group>
-          <Form.Checkbox
-            label={Translate.string('Use default')}
-            checked={value.inheriting}
-            onChange={(evt, {checked}) =>
-              onChange(
-                checked
-                  ? {...locationParent.location_data, inheriting: true}
-                  : {...EMPTY_LOCATION_VALUE, inheriting: false}
-              )
-            }
-            disabled={disabled}
-          />
-          <Popup
-            trigger={<Icon color="grey" name="info circle" />}
-            content={
-              value.inheriting
-                ? Translate.string("Using default location from '{title}' ({type})", {
-                    title: locationParent.title,
-                    type: locationParent.type,
-                  })
-                : Translate.string('Using custom location')
-            }
-          />
-        </Form.Group>
-      )}
     </>
   );
 }
@@ -248,10 +253,27 @@ LocationField.defaultProps = {
   locationParent: null,
 };
 
-export function FinalLocationField({name, ...rest}) {
-  return <FinalField name={name} component={LocationField} isEqual={_.isEqual} {...rest} />;
+export function FinalLocationField({name, locationParent, ...rest}) {
+  const validate = value => getSameAsDefaultError(value, locationParent);
+
+  return (
+    <FinalField
+      name={name}
+      component={LocationField}
+      isEqual={_.isEqual}
+      locationParent={locationParent}
+      validate={validate}
+      hideValidationError
+      {...rest}
+    />
+  );
 }
 
 FinalLocationField.propTypes = {
   name: PropTypes.string.isRequired,
+  locationParent: LocationField.propTypes.locationParent,
+};
+
+FinalLocationField.defaultProps = {
+  locationParent: null,
 };
