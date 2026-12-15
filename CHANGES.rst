@@ -23,6 +23,8 @@ Improvements
   dashboard (:pr:`7803`, thanks :user:`duartegalvao, unconventionaldotdev`)
 - Enable the Content-Security-Policy by default (can be opted out by setting the
   :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
+- Add new :data:`PUBLIC_SUPPORT_URL` setting to point the "Contact" link to an external URL
+  instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
