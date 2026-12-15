@@ -876,7 +876,11 @@ Security
     instead (only useful when a :data:`CSP_REPORT_URI` is set or when using your
     browser's dev tools console to look for errors).
 
-    Default: ``False`` (may change in a future release)
+    If the CSP breaks any customizations you did to Indico, you should rather fix
+    that (e.g. by configuring :data:`CSP_SCRIPT_SOURCES`) instead of disabling this
+    setting!
+
+    Default: ``True``
 
 .. data:: CSP_REPORT_URI
 

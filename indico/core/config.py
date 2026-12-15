@@ -47,7 +47,7 @@ DEFAULTS = {
     'CHECK_ACTION_PERMISSIONS': False,
     'CHECKIN_APP_URL': 'https://checkin.getindico.io',
     'COMMUNITY_HUB_URL': 'https://hub.getindico.io',
-    'CSP_ENABLED': False,
+    'CSP_ENABLED': True,
     'CSP_REPORT_URI': None,
     'CSP_SCRIPT_SOURCES': set(),
     'CSP_DIRECTIVES': set(),

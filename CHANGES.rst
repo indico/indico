@@ -21,6 +21,8 @@ Improvements
   thanks :user:`titcsl`)
 - Ignore punctuation, whitespace and accents when searching in editing lists and the affiliation
   dashboard (:pr:`7803`, thanks :user:`duartegalvao, unconventionaldotdev`)
+- Enable the Content-Security-Policy by default (can be opted out by setting the
+  :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
 
 Bugfixes
 ^^^^^^^^
