@@ -10,7 +10,7 @@ import locationsURL from 'indico-url:event_management.api_locations';
 import _ from 'lodash';
 import PropTypes from 'prop-types';
 import React from 'react';
-import {Dropdown, Form, Icon, Popup} from 'semantic-ui-react';
+import {Dropdown, Form, Icon, Message, Popup} from 'semantic-ui-react';
 
 import {FinalField} from 'indico/react/forms';
 import {useIndicoAxios} from 'indico/react/hooks';
@@ -50,6 +50,21 @@ const processLocations = (locations, value) => {
   return [venues, rooms];
 };
 
+const LOCATION_KEYS = ['venue_id', 'venue_name', 'room_id', 'room_name', 'address'];
+
+const isSameLocation = (a, b) => LOCATION_KEYS.every(key => (a[key] || null) === (b[key] || null));
+
+const getSameAsDefaultError = (value, locationParent) => {
+  if (
+    locationParent &&
+    value &&
+    !value.inheriting &&
+    isSameLocation(value, locationParent.location_data || {})
+  ) {
+    return Translate.string("Same as the default location. Change a value, or tick 'Use default'.");
+  }
+};
+
 export default function LocationField({
   value,
   onChange,
@@ -62,6 +77,7 @@ export default function LocationField({
   const locationsEnabled = data?.enabled || false;
   const locations = data?.locations || [];
   const [venues, rooms] = processLocations(locations, value);
+  const sameAsDefaultError = getSameAsDefaultError(value, locationParent);
 
   const handleChangeVenue = (evt, {value: locationId}) => {
     if (typeof locationId === 'string') {
@@ -137,6 +153,7 @@ export default function LocationField({
           />
         </Form.Group>
       )}
+      {sameAsDefaultError && <Message info size="tiny" content={sameAsDefaultError} />}
       {locationsEnabled || loading ? (
         <Form.Group widths="equal">
           <Form.Select
@@ -236,10 +253,27 @@ LocationField.defaultProps = {
   locationParent: null,
 };
 
-export function FinalLocationField({name, ...rest}) {
-  return <FinalField name={name} component={LocationField} isEqual={_.isEqual} {...rest} />;
+export function FinalLocationField({name, locationParent, ...rest}) {
+  const validate = value => getSameAsDefaultError(value, locationParent);
+
+  return (
+    <FinalField
+      name={name}
+      component={LocationField}
+      isEqual={_.isEqual}
+      locationParent={locationParent}
+      validate={validate}
+      hideValidationError
+      {...rest}
+    />
+  );
 }
 
 FinalLocationField.propTypes = {
   name: PropTypes.string.isRequired,
+  locationParent: LocationField.propTypes.locationParent,
+};
+
+FinalLocationField.defaultProps = {
+  locationParent: null,
 };
