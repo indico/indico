@@ -61,6 +61,9 @@ Internal Changes
   ``extraStyleFormats`` config option (:pr:`7946`, thanks :user:`moliholy, unconventionaldotdev`)
 - Add ``conference-header-before-subtitle`` template hook (:pr:`7973`, thanks
   :user:`mindouro, unconventionaldotdev`)
+- Allow custom registration form field types that store no data to skip retention period
+  checks between conditional fields by setting ``has_retention_period = False`` (:pr:`7945`,
+  thanks :user:`moliholy, unconventionaldotdev`)
 
 
 Version 3.3.14
