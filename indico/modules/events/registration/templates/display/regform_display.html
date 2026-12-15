@@ -13,7 +13,7 @@
 
 
 {% set moderated = (regform.moderation_enabled and
-                    not management and
+                    not (management and skip_moderation) and
                     (not invitation or not invitation.skip_moderation)) %}
 
 
@@ -116,9 +116,15 @@
                     {% trans %}Participation in this event is moderated{% endtrans %}
                 </div>
                 {% block moderated_warning_explanation %}
-                    {% trans -%}
-                        The organizers will have to approve your application.
-                    {%- endtrans %}
+                    {% if management  %}
+                        {% trans -%}
+                            The organizers will have to approve this registration.
+                        {%- endtrans %}
+                    {% else  %}
+                        {% trans -%}
+                            The organizers will have to approve your application.
+                        {%- endtrans %}
+                    {% endif %}
                 {% endblock %}
             {% endcall %}
         {% endif %}
