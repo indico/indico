@@ -34,14 +34,21 @@ def generate_target_font_types(source_path, overwrite):
     return all_generated
 
 
-@click.command(help='Generate .woff and .woff2 files for every .ttf and .otf font file in '
-    'indico/web/static/fonts and its subdirectories.')
+@click.command(
+    help=(
+        'Generate .woff and .woff2 files for every .ttf and .otf font file in '
+        'indico/web/static/fonts and its subdirectories.'
+    )
+)
 @click.option(
     '--delete-source',
     default=False,
     is_flag=True,
-    help='Delete the original .ttf/.otf files after its .woff and .woff2 were generated. '
-    'Sources whose conversion was skipped (see --overwrite) or failed are kept. False by default. ',
+    help=(
+        'Delete the original .ttf/.otf files after its .woff and .woff2 were generated. '
+        'Sources whose conversion was skipped (see --overwrite) or failed are kept. '
+        'False by default.'
+    ),
 )
 @click.option(
     '--overwrite',
