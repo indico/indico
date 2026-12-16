@@ -410,7 +410,12 @@ class BookingBootstrapForm extends React.Component {
           </Form.Group>
         )}
         {children}
-        <Button primary disabled={buttonDisabled || !isStartDtValid} onClick={this.onSearch}>
+        <Button
+          primary
+          styleName="submit"
+          disabled={buttonDisabled || !isStartDtValid}
+          onClick={this.onSearch}
+        >
           {buttonCaption}
         </Button>
       </Form>
