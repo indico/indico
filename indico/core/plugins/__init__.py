@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import errno
 import json
 import os
 from pathlib import Path
@@ -179,9 +178,7 @@ class IndicoPlugin(Plugin):
         try:
             loader = IndicoManifestLoader(custom=False)
             return loader.load(os.path.join(self.root_path, 'static', 'dist', 'manifest.json'))
-        except OSError as exc:
-            if exc.errno != errno.ENOENT:
-                raise
+        except FileNotFoundError:
             return None
 
     @property

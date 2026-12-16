@@ -6,7 +6,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import errno
 import json
 import os
 import re
@@ -63,20 +62,16 @@ def _get_plugin_bundle_config(plugin_dir):
     try:
         with open(os.path.join(plugin_dir, 'webpack-bundles.json')) as f:
             return json.load(f)
-    except OSError as e:
-        if e.errno == errno.ENOENT:
-            return {}
-        raise
+    except FileNotFoundError:
+        return {}
 
 
 def _get_plugin_build_deps(plugin_dir):
     try:
         with open(os.path.join(plugin_dir, 'required-build-plugins.json')) as f:
             return json.load(f)
-    except OSError as e:
-        if e.errno == errno.ENOENT:
-            return []
-        raise
+    except FileNotFoundError:
+        return []
 
 
 def _parse_plugin_theme_yaml(plugin_yaml):
