@@ -48,26 +48,7 @@ import './favorite';
       );
     });
 
-    $('.js-go-to-day')
-      .dropdown({
-        always_listen: true,
-      })
-      .find('li a')
-      .on('menu_select', function() {
-        const anchor = $(this).attr('href');
-        $('body, html').animate(
-          {
-            scrollTop: $(anchor).offset().top,
-          },
-          {
-            duration: 700,
-            complete() {
-              location.href = anchor;
-            },
-          }
-        );
-        return false;
-      });
+    $('.js-go-to-day').parent().dropdown();
 
     const selectors = [
       '.notes-compile',
