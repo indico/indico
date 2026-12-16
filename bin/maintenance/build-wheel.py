@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import chdir, contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -116,16 +116,6 @@ def patch_plugin_version(add_version_suffix):
     return _patch_version(add_version_suffix, 'pyproject.toml', r"^version = '(.+)'$", r"version = '\1{}'")
 
 
-@contextmanager
-def _chdir(path):
-    cwd = os.getcwd()
-    os.chdir(path)
-    try:
-        yield
-    finally:
-        os.chdir(cwd)
-
-
 def _get_build_time():
     timestamp = int(os.environ.get('SOURCE_DATE_EPOCH', time.time()))
     return datetime.fromtimestamp(timestamp)
@@ -219,7 +209,7 @@ def build_plugin(obj, assets, plugin_dir, add_version_suffix, ignore_unclean, no
     PLUGIN_DIR is the path to the folder containing the plugin's pyproject.toml
     """
     target_dir = obj['target_dir']
-    with _chdir(plugin_dir):
+    with chdir(plugin_dir):
         if no_git:
             clean, output = True, None
             warn('Assuming clean non-git working tree')
@@ -238,7 +228,7 @@ def build_plugin(obj, assets, plugin_dir, add_version_suffix, ignore_unclean, no
             build_assets_plugin(plugin_dir)
     else:
         warn('building assets disabled')
-    with _chdir(plugin_dir):
+    with chdir(plugin_dir):
         clean_build_dirs()
         with patch_plugin_version(add_version_suffix):
             build_wheel(target_dir)

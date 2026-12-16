@@ -13,7 +13,7 @@ import re
 import shutil
 import subprocess
 import sys
-from contextlib import contextmanager
+from contextlib import chdir
 from pathlib import Path
 
 import click
@@ -202,16 +202,6 @@ def _is_plugin_dir(path):
         return True
 
 
-@contextmanager
-def _chdir(path):
-    cwd = os.getcwd()
-    os.chdir(path)
-    try:
-        yield
-    finally:
-        os.chdir(cwd)
-
-
 @cli.command('plugin', short_help='Builds assets of a plugin.')
 @click.argument('plugin_dir', type=click.Path(exists=True, file_okay=False, resolve_path=True, path_type=Path),
                 callback=_validate_plugin_dir)
@@ -235,7 +225,7 @@ def build_plugin(plugin_dir: Path, dev, clean, watch, url_root):
     if not webpack_config_file.exists():
         webpack_config_file = 'plugin.webpack.config.mjs'
     if (plugin_dir / 'package.json').exists():
-        with _chdir(plugin_dir):
+        with chdir(plugin_dir):
             try:
                 subprocess.check_call(['npm', 'install', '--quiet'])
             except subprocess.CalledProcessError:
