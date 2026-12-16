@@ -2,6 +2,7 @@
 docker
 flask-url-map-serializer
 freezegun
+fonttools
 furo
 hatchling
 hatch-requirements-txt
