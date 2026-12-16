@@ -219,7 +219,8 @@ class PersonLinkListFieldBase(PrincipalListField):
         if email != person_link.email:
             if not self.event or not self.event.persons.filter_by(email=email).first():
                 if self.disallow_event_person_update:
-                    raise UserValueError(_('There is already a person with the email {email}').format(email=email))
+                    msg = _('There is already a person with the email {email}').format(email=person_link.person.email)
+                    raise UserValueError(msg)
                 person_link.person.email = email
                 person_link.person.user = get_user_by_email(email)
                 if inspect(person).persistent:
