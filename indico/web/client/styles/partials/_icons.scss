@@ -92,7 +92,7 @@ i[class^='icon-']::before {
  *      - icomoon.zip/fonts/icommon.{svg,ttf,woff} to indico/web/static/fonts/icomoon/
  *      - icomoon.zip/selection.json to indico/web/static/fonts/icomoon/
  * 16. Run the update script: `./bin/maintenance/generate_icons.py`
- * 17. Run script to generate .woff2 `./bin/maintenance/generate_woff_woff2_fonts.py`
+ * 17. Run script to generate .woff2 `./bin/maintenance/generate_woff_woff2_fonts.py --overwrite`
  */
 
 // BEGIN GENERATED ICON RULES
