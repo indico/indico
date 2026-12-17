@@ -109,6 +109,10 @@ class RHAPIDeleteKey(RHUserAPIBase):
 
     def _process(self):
         key = self.user.api_key
+        if not key:
+            return redirect(url_for('api.user_profile'))
+        if key.is_blocked and not session.user.is_admin:
+            raise Forbidden
         key.is_active = False
         self.user.log(UserLogRealm.user, LogKind.negative, 'API Keys', 'API key revoked', session.user,
                       meta={'api_key_id': key.id})

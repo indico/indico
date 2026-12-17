@@ -204,6 +204,12 @@
                             {% for old_key in old_keys -%}
                                 <li>
                                     <code>{{ old_key.token }}</code>
+                                    {% if old_key.is_blocked %}
+                                        <i class="icon-warning warningText"
+                                           title="{% trans %}This API key has been blocked..{% endtrans %}">
+                                        </i>
+                                    {% endif %}
+
                                     <span class="right">
                                         {%- if not old_key.use_count -%}
                                             {%- trans %}never used{% endtrans -%}

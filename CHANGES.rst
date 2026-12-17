@@ -50,6 +50,7 @@ Bugfixes
 - Fix rich-text editors losing the latest change when moving to another field or submitting
   the form right after making it (:pr:`7942`, thanks :user:`moliholy, unconventionaldotdev`)
 - Do not allow managing receipt templates inherited from parent categories (:pr:`7982`)
+- Do not allow deleting blocked legacy API keys (:pr:`7989`)
 
 Accessibility
 ^^^^^^^^^^^^^
