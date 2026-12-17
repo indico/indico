@@ -75,6 +75,7 @@ class ContributionsPlaceholder(ParametrizedPlaceholder):
 class RegisterLinkPlaceholder(Placeholder):
     name = 'register_link'
     description = _('The link for the registration page')
+    required = True
 
     @classmethod
     def render(cls, person, event, **kwargs):

@@ -55,6 +55,7 @@ Bugfixes
 - Do not allow deleting blocked legacy API keys (:pr:`7989`)
 - Fix rendering markdown content containing weird unicode chars (:pr:`7991`)
 - Fix the button to send signup invitations to users not invited yet (:pr:`7990`)
+- Do not allow sending signup invitations without the signup link placeholder (:pr:`7990`)
 
 Accessibility
 ^^^^^^^^^^^^^

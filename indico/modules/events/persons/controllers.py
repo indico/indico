@@ -48,7 +48,7 @@ from indico.modules.users.models.affiliations import Affiliation
 from indico.util.date_time import now_utc
 from indico.util.i18n import _, ngettext
 from indico.util.marshmallow import FilesField, LowercaseString, no_relative_urls, not_empty, validate_with_message
-from indico.util.placeholders import get_sorted_placeholders, replace_placeholders
+from indico.util.placeholders import get_missing_placeholders, get_sorted_placeholders, replace_placeholders
 from indico.util.user import principal_from_identifier, validate_search_token
 from indico.web.args import use_args, use_kwargs
 from indico.web.flask.templating import get_template_module
@@ -359,6 +359,10 @@ class RHAPIEmailEventPersonsSend(RHEmailEventPersonsBase):
     def _process(self, sender_address, body, subject, bcc_addresses, copy_for_sender, attachments):
         if not (sender_address := self.event.get_verbose_email_sender(sender_address)):
             abort(422, messages={'sender_address': ['Invalid sender address']})
+        if missing := get_missing_placeholders(
+            'event-persons-email', body, person=None, event=self.event, register_link=self.no_account
+        ):
+            abort(422, messages={'body': [_('Missing placeholders: {}').format(', '.join(missing))]})
         email_attachments = [f.as_attachment() for f in attachments]
         for recipient in self.recipients:
             if self.no_account and isinstance(recipient, EventPerson):
