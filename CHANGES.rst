@@ -25,6 +25,8 @@ Improvements
   :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
 - Add new :data:`PUBLIC_SUPPORT_URL` setting to point the "Contact" link to an external URL
   instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
+- Use the site title in the search field and the category search messages
+  (:pr:`7984`, thanks :user:`mindouro, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
@@ -74,6 +76,8 @@ Internal Changes
   thanks :user:`moliholy, unconventionaldotdev`)
 - Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
 - Normalize all query params to lowercase in the legacy API (:pr:`7985`)
+- Allow plugins to replace the search field placeholder using the ``search-placeholder`` plugin
+  object (:pr:`7984`, thanks :user:`mindouro, unconventionaldotdev`)
 
 
 Version 3.3.14

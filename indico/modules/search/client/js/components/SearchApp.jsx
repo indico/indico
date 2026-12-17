@@ -26,6 +26,7 @@ import Event from './results/Event';
 import EventNote from './results/EventNote';
 import SearchBar from './SearchBar';
 import SideBar from './SideBar';
+import SiteName from './SiteName';
 
 import './SearchApp.module.scss';
 
@@ -130,11 +131,9 @@ function ResultHeader({query, hasResults, categoryTitle}) {
           <Translate>
             Enter a term above to begin searching inside the{' '}
             <Param name="categoryTitle" value={categoryTitle} wrapper={<strong />} /> category. You
-            can{' '}
-            <Param name="link" wrapper={<a href={searchPageURL()} />}>
-              search all of Indico instead
-            </Param>
-            .
+            can search all of{' '}
+            <Param name="siteName" value={<SiteName />} wrapper={<a href={searchPageURL()} />} />{' '}
+            instead.
           </Translate>
         )}
       </Message>
@@ -155,11 +154,13 @@ function ResultHeader({query, hasResults, categoryTitle}) {
         ) : (
           <Translate>
             Your search - <Param name="query" value={query} /> - did not match any results. You
-            could try{' '}
-            <Param name="link" wrapper={<a href={searchPageURL({q: query})} />}>
-              searching all of Indico instead
-            </Param>
-            .
+            could try searching all of{' '}
+            <Param
+              name="siteName"
+              value={<SiteName />}
+              wrapper={<a href={searchPageURL({q: query})} />}
+            />{' '}
+            instead.
           </Translate>
         )}
       </Message>
@@ -170,12 +171,17 @@ function ResultHeader({query, hasResults, categoryTitle}) {
   if (hasResults && !isGlobal) {
     return (
       <Message>
-        Showing results inside{' '}
-        <Param name="categoryTitle" value={categoryTitle} wrapper={<strong />} /> category. You can{' '}
-        <Param name="link" wrapper={<a href={searchPageURL({q: query})} />}>
-          search all of Indico instead
-        </Param>
-        .
+        <Translate>
+          Showing results inside{' '}
+          <Param name="categoryTitle" value={categoryTitle} wrapper={<strong />} /> category. You
+          can search all of{' '}
+          <Param
+            name="siteName"
+            value={<SiteName />}
+            wrapper={<a href={searchPageURL({q: query})} />}
+          />{' '}
+          instead.
+        </Translate>
       </Message>
     );
   }

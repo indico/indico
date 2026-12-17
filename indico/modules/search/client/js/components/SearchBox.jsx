@@ -9,11 +9,14 @@ import PropTypes from 'prop-types';
 import React, {useState} from 'react';
 import {Checkbox, Form, Icon, Label, Search} from 'semantic-ui-react';
 
-import {Translate} from 'indico/react/i18n';
+import {Param, Translate} from 'indico/react/i18n';
+import {getPluginObjects} from 'indico/utils/plugins';
+
+import SiteName from './SiteName';
 
 import './SearchBox.module.scss';
 
-const renderResult = ({label}, keyword) => (
+const renderResult = (label, keyword) => (
   <div styleName="search-type-option">
     <span>
       <Icon name="search" />
@@ -26,20 +29,25 @@ const renderResult = ({label}, keyword) => (
 export default function SearchBox({onSearch, category, isAdmin}) {
   const [keyword, setKeyword] = useState('');
   const [adminOverrideEnabled, setAdminOverrideEnabled] = useState(false);
+  const [pluginPlaceholder] = getPluginObjects('search-placeholder');
   const options =
     category && !category.isRoot
       ? [
           {
             value: 'category',
-            label: Translate.string('In this category ↵'),
             title: category.title,
-            renderer: props => renderResult(props, keyword),
+            renderer: () => renderResult(Translate.string('In this category ↵'), keyword),
           },
           {
             value: 'global',
-            label: Translate.string('All Indico ↵'),
             title: 'Global',
-            renderer: props => renderResult(props, keyword),
+            renderer: () =>
+              renderResult(
+                <Translate>
+                  All <Param name="siteName" value={<SiteName />} /> ↵
+                </Translate>,
+                keyword
+              ),
           },
         ]
       : [];
@@ -89,10 +97,12 @@ export default function SearchBox({onSearch, category, isAdmin}) {
   return (
     <Form onSubmit={handleSubmit}>
       <label styleName="search-field">
-        <Translate as="span">Search Indico</Translate>
+        <Translate as="span">
+          Search <Param name="siteName" value={<SiteName />} />
+        </Translate>
         <Search
           input={{fluid: true}}
-          placeholder={Translate.string('Enter your search term')}
+          placeholder={pluginPlaceholder || Translate.string('Enter your search term')}
           results={options}
           value={keyword}
           showNoResults={false}
