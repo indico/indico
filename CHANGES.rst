@@ -51,7 +51,6 @@ Bugfixes
   the form right after making it (:pr:`7942`, thanks :user:`moliholy, unconventionaldotdev`)
 - Do not allow managing receipt templates inherited from parent categories (:pr:`7982`)
 - Do not allow deleting blocked legacy API keys (:pr:`7989`)
-- Fix list rows still being edited getting lost when saving a form (:pr:`7702`, thanks
 - Require saving or canceling list row edits before submitting a form (:pr:`7702`, thanks
   :user:`moliholy, unconventionaldotdev`)
 
