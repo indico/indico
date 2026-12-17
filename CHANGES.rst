@@ -40,7 +40,7 @@ Bugfixes
 - Fix generating PDFs for abstracts containing multi-choice field values (:pr:`7927`)
 - Disallow invalid number of extra slots in registration form choice fields (:pr:`7936`)
 - Require backside templates to belong to the same ancestry (:pr:`7896`, thanks :user:`p-w`)
-- Require cloned templates to belong to the same ancestry (:pr:`7896`)
+- Require cloned templates to belong to the same ancestry (:pr:`7896`, :pr:`7988`)
 - Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
 - Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
 - Restrict access to soft-deleted attachments in legacy API (:pr:`7966`)
