@@ -468,6 +468,16 @@ class ServiceInfoSchema(mm.Schema):
     version = fields.String(required=True)
 
 
+class ServiceStatusSchema(mm.Schema):
+    class Meta:
+        unknown = RAISE
+
+    title = fields.String(required=True)
+    url = fields.String(required=True)
+    can_disconnect = fields.Boolean(required=True)
+    service = fields.Nested(ServiceInfoSchema, required=True)
+
+
 class ServiceUserSchema(mm.SQLAlchemyAutoSchema):
     class Meta:
         model = User
