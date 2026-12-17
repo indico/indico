@@ -89,6 +89,7 @@ def _log_email(email, obj, module, user, meta=None, summary=None):
             a.get_filename('unnamed') if isinstance(a, MIMEBase) else a[0]
             for a in email['attachments']
         ),
+        'sensitive_values': sorted(g.get('sensitive_placeholder_values', []))
     }
     # Optionally persist email attachments
     if config.EMAIL_LOG_STORAGE and (attachments := email['attachments']):

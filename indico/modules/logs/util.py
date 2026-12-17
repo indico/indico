@@ -170,7 +170,21 @@ def _diff_list(a, b):
     return Markup(', ').join(output)
 
 
+def _sanitize(value, sensitive):
+    if isinstance(value, str):
+        for x in sensitive:
+            value = value.replace(x, '&lt;redacted&gt;')
+    elif isinstance(value, dict):
+        return {k: _sanitize(v, sensitive) for k, v in value.items()}
+    elif isinstance(value, list):
+        return [_sanitize(v, sensitive) for v in value]
+    return value
+
+
 def serialize_log_entry(entry, tzinfo):
+    payload = entry.data
+    if isinstance(payload, dict) and (sensitive := payload.get('sensitive_values')):
+        payload = {k: _sanitize(v, sensitive) for k, v in payload.items() if k != 'sensitive_values'}
     return {
         'id': entry.id,
         'type': entry.type,
@@ -180,7 +194,7 @@ def serialize_log_entry(entry, tzinfo):
         'description': entry.summary,
         'meta': entry.meta,
         'time': entry.logged_dt.astimezone(tzinfo).isoformat(),
-        'payload': entry.data,
+        'payload': payload,
         'user': {
             'fullName': entry.user.full_name if entry.user else None,
             'avatarURL': entry.user.avatar_url if entry.user else None
