@@ -88,7 +88,7 @@ class ReceiptTemplateMixin(ReceiptAreaMixin):
         if self.template.owner.can_manage(session.user):
             return
         # Ensure that the template is coming from the ancestry (if allowed)
-        if not self._allow_inherited_templates:
+        if not self._allow_inherited_templates or isinstance(self.template.owner, Event):
             raise Forbidden
         category_chain = self.target.chain_ids if isinstance(self.target, Category) else self.target.category_chain
         valid_category_ids = category_chain or [Category.get_root().id]
