@@ -45,6 +45,7 @@ extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.coverage',
               'sphinx.ext.imgmath',
               'sphinx.ext.intersphinx',
+              'sphinx.ext.extlinks',
               'sphinx_copybutton',
               'sphinx_inline_tabs',
               'sphinx_issues',
@@ -125,6 +126,10 @@ autodoc_default_flags = ['show-inheritance']
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3.12/', None),
     'celery': ('http://docs.celeryproject.org/en/stable/', None),
+}
+
+extlinks = {
+    'ghsa': ('https://github.com/indico/indico/security/advisories/GHSA-%s', 'GHSA %s')
 }
 
 # -- Options for HTML output ---------------------------------------------------
