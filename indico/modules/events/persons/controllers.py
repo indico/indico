@@ -370,7 +370,7 @@ class RHAPIEmailEventPersonsSend(RHEmailEventPersonsBase):
             email_body = replace_placeholders('event-persons-email', body, person=recipient,
                                               event=self.event, register_link=self.no_account)
             email_subject = replace_placeholders('event-persons-email', subject, person=recipient,
-                                                 event=self.event, register_link=self.no_account)
+                                                 event=self.event)
             bcc = {session.user.email} if copy_for_sender else set()
             bcc.update(bcc_addresses)
             with self.event.force_event_locale():
