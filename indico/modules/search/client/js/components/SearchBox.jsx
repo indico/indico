@@ -10,6 +10,7 @@ import React, {useState} from 'react';
 import {Checkbox, Form, Icon, Label, Search} from 'semantic-ui-react';
 
 import {Param, Translate} from 'indico/react/i18n';
+import {getPluginObjects} from 'indico/utils/plugins';
 
 import SiteName from './SiteName';
 
@@ -28,6 +29,7 @@ const renderResult = (label, keyword) => (
 export default function SearchBox({onSearch, category, isAdmin}) {
   const [keyword, setKeyword] = useState('');
   const [adminOverrideEnabled, setAdminOverrideEnabled] = useState(false);
+  const [pluginPlaceholder] = getPluginObjects('search-placeholder');
   const options =
     category && !category.isRoot
       ? [
@@ -100,7 +102,7 @@ export default function SearchBox({onSearch, category, isAdmin}) {
         </Translate>
         <Search
           input={{fluid: true}}
-          placeholder={Translate.string('Enter your search term')}
+          placeholder={pluginPlaceholder || Translate.string('Enter your search term')}
           results={options}
           value={keyword}
           showNoResults={false}

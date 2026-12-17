@@ -76,6 +76,8 @@ Internal Changes
   thanks :user:`moliholy, unconventionaldotdev`)
 - Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
 - Normalize all query params to lowercase in the legacy API (:pr:`7985`)
+- Allow plugins to replace the search field placeholder using the ``search-placeholder`` plugin
+  object (:pr:`7984`, thanks :user:`mindouro, unconventionaldotdev`)
 
 
 Version 3.3.14

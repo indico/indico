@@ -10,6 +10,7 @@ import React, {useState, useEffect} from 'react';
 import {Form, Label, Search} from 'semantic-ui-react';
 
 import {Param, Translate} from 'indico/react/i18n';
+import {getPluginObjects} from 'indico/utils/plugins';
 
 import SiteName from './SiteName';
 
@@ -25,6 +26,7 @@ export default function SearchBar({onSearch, searchTerm, placeholders}) {
   const [keyword, setKeyword] = useState(searchTerm);
   const [results, setResults] = useState(null);
   const [isSearchOpen, setSearchOpen] = useState(false);
+  const [pluginPlaceholder] = getPluginObjects('search-placeholder');
 
   const handleSubmit = event => {
     event.preventDefault();
@@ -64,7 +66,7 @@ export default function SearchBar({onSearch, searchTerm, placeholders}) {
         </Translate>
         <Search
           input={{fluid: true}}
-          placeholder={Translate.string('Enter your search term')}
+          placeholder={pluginPlaceholder || Translate.string('Enter your search term')}
           results={results?.map(x => ({title: x.key, label: x.label}))}
           value={keyword}
           open={isSearchOpen}
