@@ -48,7 +48,8 @@ from indico.modules.users.models.affiliations import Affiliation
 from indico.util.date_time import now_utc
 from indico.util.i18n import _, ngettext
 from indico.util.marshmallow import FilesField, LowercaseString, no_relative_urls, not_empty, validate_with_message
-from indico.util.placeholders import get_missing_placeholders, get_sorted_placeholders, replace_placeholders
+from indico.util.placeholders import (clear_sensitive_placeholders, get_missing_placeholders, get_sorted_placeholders,
+                                      replace_placeholders)
 from indico.util.user import principal_from_identifier, validate_search_token
 from indico.web.args import use_args, use_kwargs
 from indico.web.flask.templating import get_template_module
@@ -318,10 +319,10 @@ class RHEmailEventPersonsPreview(RHEmailEventPersonsBase):
     })
     def _process(self, body, subject):
         person = next(iter(self.recipients)) if self.recipients else session.user
-        email_body = replace_placeholders('event-persons-email', body, event=self.event, person=person,
-                                          register_link=self.no_account)
-        email_subject = replace_placeholders('event-persons-email', subject, event=self.event, person=person,
-                                             register_link=self.no_account)
+        email_body = replace_placeholders('event-persons-email', body, for_preview=True, event=self.event,
+                                          person=person, register_link=self.no_account)
+        email_subject = replace_placeholders('event-persons-email', subject, for_preview=True, event=self.event,
+                                             person=person, register_link=self.no_account)
         tpl = get_template_module('events/persons/emails/custom_email.html', email_subject=email_subject,
                                   email_body=email_body)
         return jsonify(subject=tpl.get_subject(), body=tpl.get_body())
@@ -381,6 +382,7 @@ class RHAPIEmailEventPersonsSend(RHEmailEventPersonsBase):
                 except ValueError as e:
                     abort(422, messages={'attachments': [str(e)]})
             send_email(email, self.event, 'Event Persons')
+            clear_sensitive_placeholders()
         return jsonify(count=len(self.recipients))
 
 
