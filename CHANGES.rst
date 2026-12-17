@@ -73,6 +73,7 @@ Internal Changes
   checks between conditional fields by setting ``has_retention_period = False`` (:pr:`7945`,
   thanks :user:`moliholy, unconventionaldotdev`)
 - Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
+- Normalize all query params to lowercase in the legacy API (:pr:`7985`)
 
 
 Version 3.3.14
