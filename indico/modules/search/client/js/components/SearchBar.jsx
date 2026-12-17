@@ -9,7 +9,9 @@ import PropTypes from 'prop-types';
 import React, {useState, useEffect} from 'react';
 import {Form, Label, Search} from 'semantic-ui-react';
 
-import {Translate} from 'indico/react/i18n';
+import {Param, Translate} from 'indico/react/i18n';
+
+import SiteName from './SiteName';
 
 import './SearchBar.module.scss';
 
@@ -57,7 +59,9 @@ export default function SearchBar({onSearch, searchTerm, placeholders}) {
   return (
     <Form onSubmit={handleSubmit}>
       <label styleName="search-field">
-        <Translate as="span">Search Indico</Translate>
+        <Translate as="span">
+          Search <Param name="siteName" value={<SiteName />} />
+        </Translate>
         <Search
           input={{fluid: true}}
           placeholder={Translate.string('Enter your search term')}
