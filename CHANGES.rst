@@ -54,6 +54,7 @@ Bugfixes
 - Do not allow managing receipt templates inherited from parent categories (:pr:`7982`)
 - Do not allow deleting blocked legacy API keys (:pr:`7989`)
 - Fix rendering markdown content containing weird unicode chars (:pr:`7991`)
+- Fix the button to send signup invitations to users not invited yet (:pr:`7990`)
 
 Accessibility
 ^^^^^^^^^^^^^
