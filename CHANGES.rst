@@ -74,6 +74,7 @@ Internal Changes
   thanks :user:`moliholy, unconventionaldotdev`)
 - Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
 - Normalize all query params to lowercase in the legacy API (:pr:`7985`)
+- Disallow same-origin JSONP requests and restrict callback names in legacy API (:pr:`7986`)
 
 
 Version 3.3.14
