@@ -7,6 +7,7 @@
 
 from copy import deepcopy
 
+from markupsafe import escape
 from wtforms.fields import BooleanField, StringField, TextAreaField
 from wtforms.validators import DataRequired, Optional
 
@@ -130,7 +131,7 @@ class BaseField:
             validators.append(self.required_validator())
         elif self.not_required_validator:
             validators.append(self.not_required_validator())
-        return field_cls(self.object.title, validators, description=self.object.description, **kwargs)
+        return field_cls(self.object.title, validators, description=escape(self.object.description), **kwargs)
 
     def create_sql_filter(self, db_field, data_list: set[str | None]):
         """
