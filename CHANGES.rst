@@ -25,6 +25,8 @@ Improvements
   :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
 - Add new :data:`PUBLIC_SUPPORT_URL` setting to point the "Contact" link to an external URL
   instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
+- Clone the material package download permission when cloning an event with "ACLs and
+  protection settings" enabled (:pr:`7992`)
 
 Bugfixes
 ^^^^^^^^
