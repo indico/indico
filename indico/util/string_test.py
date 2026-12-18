@@ -248,7 +248,8 @@ def test_html_to_plaintext(input, output):
     ('Escaping works just fine! $ *a* $', '<p>Escaping works just fine! $ *a* $</p>'),
     ('![Just a cat](http://myserver.example.com/cat.png)', '<p><img alt="Just a cat" '
      'src="http://myserver.example.com/cat.png"></p>'),
-    ('<https://getindico.io>', '<p><a href="https://getindico.io">https://getindico.io</a></p>')
+    ('<https://getindico.io>', '<p><a href="https://getindico.io">https://getindico.io</a></p>'),
+    ('hello\uE000 world', '<p>hello world</p>'),
 ))
 def test_markdown(input, output):
     assert render_markdown(input, extensions=('tables',)) == output

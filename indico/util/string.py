@@ -271,6 +271,9 @@ def render_markdown(text, *, escape_latex_math=True, md=None, extra_html=False, 
                    processor
     """
     if escape_latex_math:
+        # Get rid of unexpected placeholders that would break rendering; this char makes no sense in
+        # the original text anyway so we just discard it.
+        text = text.replace(LATEX_MATH_PLACEHOLDER, '')
         math_segments = deque()
 
         def _math_replace(m):
