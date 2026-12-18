@@ -12,6 +12,23 @@
   justify-content: center;
 }
 
+.submit:global(.ui.primary.button):enabled {
+  background-color: var(--accent-color);
+
+  &:is(:hover, :focus) {
+    background-color: var(--accent-highlight-color);
+  }
+
+  &:active {
+    background-color: var(--accent-border-color);
+  }
+
+  &:focus-visible {
+    outline: revert;
+    outline-offset: revert;
+  }
+}
+
 :global(.ui.form) .recurrence-field:global(.inline.fields) {
   display: flex;
 

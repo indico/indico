@@ -55,7 +55,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Improve text contrast and show a keyboard focus outline on room-booking form buttons
+  (:pr:`7981`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
