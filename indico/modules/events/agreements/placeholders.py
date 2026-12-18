@@ -25,8 +25,15 @@ class AgreementLinkPlaceholder(Placeholder):
     name = 'agreement_link'
     description = _('Link to the agreement page')
     required = True
+    sensitive = True
 
     @classmethod
     def render(cls, definition, agreement):
         return Markup('<a href="{0}">{0}</a>'.format(url_for('agreements.agreement_form', agreement,
                                                              uuid=agreement.uuid, _external=True)))
+
+    @classmethod
+    def render_preview(cls, definition, agreement):
+        dummy_uuid = '00000000-0000-0000-0000-000000000000'
+        return Markup('<a href="#">{}</a>'.format(url_for('agreements.agreement_form', agreement,
+                                                          uuid=dummy_uuid, _external=True)))

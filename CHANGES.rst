@@ -27,6 +27,7 @@ Improvements
   instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
 - Clone the material package download permission when cloning an event with "ACLs and
   protection settings" enabled (:pr:`7992`)
+- Log newly sent agreement signature requests in the event log (:pr:`7990`)
 
 Bugfixes
 ^^^^^^^^
