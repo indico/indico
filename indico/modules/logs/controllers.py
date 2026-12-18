@@ -28,7 +28,6 @@ from indico.modules.logs.util import replace_cid_links, serialize_log_entry
 from indico.modules.logs.views import WPAppLogs, WPCategoryLogs, WPEventLogs, WPUserLogs
 from indico.modules.users.controllers import RHUserBase
 from indico.util.i18n import _
-from indico.util.placeholders import clear_sensitive_placeholders
 from indico.util.string import html_to_markdown
 from indico.web.args import use_kwargs
 from indico.web.flask.util import url_for
@@ -248,7 +247,6 @@ class RHResendEmail(RHManageEventBase):
                 g.sensitive_placeholder_values = sensitive_values
             send_email(email, obj=self.event, module=self.entry.module, user=self.entry.user,
                        log_metadata=self.entry.meta, log_summary=f'Resent email: {original_subject}')
-            clear_sensitive_placeholders()
             flash(_('The email has been re-sent.'), 'success')
             return jsonify_data()
 

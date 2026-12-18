@@ -242,14 +242,12 @@ def replace_placeholders(context, text, escape_html=True, for_preview=False, **k
     return text
 
 
-def clear_sensitive_placeholders():
-    """Reset recorded sensitive placeholder values.
+def get_used_sensitive_placeholders(body: str) -> list[str]:
+    """Get the values of sensitive placeholders used in the message body.
 
-    This should be called after sending an email containing sensitive
-    placeholder values to avoid logging unrelated values with emails
-    sent later during the same request
+    :param body: the email body for which sensitive placeholders need to be logged
     """
-    g.pop('sensitive_placeholder_values', None)
+    return [x for x in g.get('sensitive_placeholder_values', ()) if x in body]
 
 
 def get_empty_placeholders(context, text, **kwargs):
