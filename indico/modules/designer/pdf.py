@@ -34,7 +34,15 @@ FONT_STYLES = {
     'LinuxLibertine': ['LinuxLibertine', 'LinuxLibertine-Bold', 'LinuxLibertine-Italic', 'LinuxLibertine-Bold-Italic'],
     'Kochi-Mincho': ['Kochi-Mincho', 'Kochi-Mincho', 'Kochi-Mincho', 'Kochi-Mincho'],
     'Kochi-Gothic': ['Kochi-Gothic', 'Kochi-Gothic', 'Kochi-Gothic', 'Kochi-Gothic'],
-    'Uming-CN': ['Uming-CN', 'Uming-CN', 'Uming-CN', 'Uming-CN']
+    'Uming-CN': ['Uming-CN', 'Uming-CN', 'Uming-CN', 'Uming-CN'],
+    'Noto Sans CJK jp': ['Noto Sans CJK jp', 'Noto Sans CJK jp Bold', 'Noto Sans CJK jp', 'Noto Sans CJK jp Bold'],
+    'Noto Sans Mono CJK jp': [
+        'Noto Sans Mono CJK jp',
+        'Noto Sans Mono CJK jp Bold',
+        'Noto Sans Mono CJK jp',
+        'Noto Sans Mono CJK jp Bold',
+    ],
+    'Noto Serif CJK jp': ['Noto Serif CJK jp', 'Noto Serif CJK jp Bold', 'Noto Serif CJK jp', 'Noto Serif CJK jp Bold'],
 }
 
 ALIGNMENTS = {
