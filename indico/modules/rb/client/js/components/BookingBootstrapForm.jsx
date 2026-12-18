@@ -31,7 +31,7 @@ import {selectors as userSelectors} from '../common/user';
 import {sanitizeRecurrence} from '../util';
 
 import TimeRangePicker from './TimeRangePicker';
-import WeekdayRecurrencePicker from './WeekdayRecurrencePicker';
+import {WeekdayRecurrencePicker} from './WeekdayRecurrencePicker';
 
 import './BookingBootstrapForm.module.scss';
 
