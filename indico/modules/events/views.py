@@ -62,9 +62,11 @@ def render_event_header(event, conference_layout=False, theme=None, theme_overri
         or (session.user and event.can_manage(session.user))
         or bool(values_from_signal(signals.event_management.management_url.send(event)))
     )
+    sessions = [x for x in event.sessions if x.can_access(session.user)]
     return render_template('events/header.html', event=event, print_url=print_url, show_nav_bar=show_nav_bar,
                            themes=themes, theme=theme, force_locale=forced_event_locale,
-                           force_locale_alts=forced_event_locale_alts, show_management_button=show_management_button)
+                           force_locale_alts=forced_event_locale_alts, show_management_button=show_management_button,
+                           visible_sessions=sessions)
 
 
 def render_event_footer(event, dark=False):

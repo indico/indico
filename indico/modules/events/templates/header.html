@@ -118,13 +118,13 @@
                 </select>
             {% endif %}
 
-            {% if event.sessions %}
+            {% if visible_sessions %}
                 <select id="showSessionSelect" name="showSession" style="font-size: 8pt;">
                     {% set selected_session = request.args.get('showSession', 'all') %}
                     <option value="all" {{ 'checked' if selected_session == 'all' }}>
                         {%- trans %}All sessions{% endtrans -%}
                     </option>
-                    {% for s in event.sessions|sort(attribute='title') %}
+                    {% for s in visible_sessions|sort(attribute='title') %}
                         <option value="{{ s.friendly_id }}" {{ 'selected' if selected_session == s.friendly_id|string }}>
                             {{- s.title|truncate(50) -}}
                         </option>
@@ -132,7 +132,7 @@
                 </select>
 
                 <span style="white-space: nowrap; margin-left: 65px;">
-                    {% set hide_contribs = event.sessions and request.args.detailLevel == 'session' %}
+                    {% set hide_contribs = visible_sessions and request.args.detailLevel == 'session' %}
                     <input id="hideContributionsCheckbox" type="checkbox" name="detailLevel" style="margin-right: 5px;"
                            value="session" {{ 'checked' if hide_contribs }}>
                     <strong id="hideContributionsLabel" style="cursor: pointer;">
@@ -199,7 +199,7 @@
 
 {%- set dates = event.iter_days(tzinfo=event.tzinfo)|list -%}
 {%- set show_filter_button = (event.type == 'meeting' or (event.type == 'conference' and theme))
-                             and (dates|length > 1 or event.sessions) -%}
+                             and (dates|length > 1 or visible_sessions) -%}
 {%- set filters_active = show_filter_button and (request.args.get('showDate', 'all') != 'all' or
                                                  request.args.get('showSession', 'all') != 'all' or
                                                  request.args.get('detailLevel', 'contribution') != 'contribution') -%}
