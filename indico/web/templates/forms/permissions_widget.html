@@ -12,7 +12,9 @@
                 </a>
                 <span id="js-add-user-group" style="white-space: nowrap;"></span>
                 {% if field.object_type in ('event', 'contribution', 'session') %}
-                    <button class="i-button arrow js-dropdown" data-toggle="dropdown">{% trans %}Event Role{% endtrans %}</button>
+                    <button type="button" class="i-button arrow js-dropdown" data-toggle="dropdown">
+                        {%- trans %}Event Role{% endtrans -%}
+                    </button>
                     <ul class="i-dropdown entry-role-dropdown" data-items='{{ field.event_roles|tojson|forceescape }}'>
                         <li class="separator default"></li>
                         <li class="entry-item new-role-btn default">
@@ -29,21 +31,21 @@
                 {% endif %}
                 {% set category_roles = field.category_roles %}
                 {% if category_roles %}
-                    <button class="i-button arrow js-dropdown" data-toggle="dropdown">
+                    <button type="button" class="i-button arrow js-dropdown" data-toggle="dropdown">
                         {% trans %}Category role{% endtrans %}
                     </button>
                     <ul class="i-dropdown entry-category-role-dropdown"
                         data-items='{{ category_roles|tojson|forceescape }}'></ul>
                 {% endif %}
                 {% if field.object_type in ('event', 'category') and field.ip_networks %}
-                    <button class="i-button arrow js-dropdown" data-toggle="dropdown">
+                    <button type="button" class="i-button arrow js-dropdown" data-toggle="dropdown">
                         {%- trans %}IP Network{% endtrans -%}
                     </button>
                     <ul class="i-dropdown entry-ip-network-dropdown"
                         data-items='{{ field.ip_networks|tojson|forceescape }}'></ul>
                 {% endif %}
                 {% if field.registration_forms %}
-                    <button class="i-button arrow js-dropdown" data-toggle="dropdown">
+                    <button type="button" class="i-button arrow js-dropdown" data-toggle="dropdown">
                         {%- trans %}Registrants{% endtrans -%}
                     </button>
                     <ul class="i-dropdown entry-reg-form-dropdown"
