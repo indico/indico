@@ -6,6 +6,7 @@
 # LICENSE file for more details.
 
 from datetime import datetime, timedelta
+from itertools import pairwise
 
 from flask import session
 from pytz import utc
@@ -21,7 +22,7 @@ from indico.modules.logs.models.entries import LogKind
 from indico.util.date_time import format_date, format_human_timedelta
 from indico.util.enum import RichEnum
 from indico.util.i18n import _
-from indico.util.iterables import materialize_iterable, window
+from indico.util.iterables import materialize_iterable
 
 
 class RescheduleMode(str, RichEnum):
@@ -96,7 +97,7 @@ class Rescheduler:
             start_dt = entry.end_dt + self.gap
 
     def _reschedule_duration(self):
-        for entry, successor in window(self._entries):
+        for entry, successor in pairwise(self._entries):
             duration = successor.start_dt - entry.start_dt - self.gap
             if duration <= timedelta(0):
                 raise UserValueError(_('The chosen time gap would result in an entry with a duration of less than a '
