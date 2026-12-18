@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
-from contextlib import contextmanager
+from contextlib import chdir
 from functools import wraps
 from pathlib import Path
 from pkgutil import walk_packages
@@ -186,16 +186,6 @@ def _get_plugin_options(cmd_name, plugin_dir: Path):
     }[cmd_name]
 
 
-@contextmanager
-def _chdir(path):
-    cwd = os.getcwd()
-    os.chdir(path)
-    try:
-        yield
-    finally:
-        os.chdir(cwd)
-
-
 def _validate_plugin_dir(check_tx=False):
     def _validate_dir(ctx, param, plugin_dir: Path):
         if check_tx:
@@ -315,7 +305,7 @@ def compile_catalog_react(directory: Path = INDICO_DIR, locale=''):
 
             if not po_file.exists():
                 continue
-            with _chdir(INDICO_DIR):
+            with chdir(INDICO_DIR):
                 output = subprocess.check_output(['npx', 'react-jsx-i18n', 'compile', po_file], encoding='utf-8')
 
             json.loads(output)  # just to be sure the JSON is valid
@@ -335,7 +325,7 @@ def extract_messages_react(directory: Path = INDICO_DIR):
         if not client_path.exists():
             return
         paths = [client_path]
-    with _chdir(INDICO_DIR):
+    with chdir(INDICO_DIR):
         output = subprocess.check_output([
             'npx', 'react-jsx-i18n', 'extract',
             '--ext', 'js,jsx,ts,tsx',
@@ -507,7 +497,7 @@ def _plugin_command(babel_cmd, python, javascript, react, locale, no_check, plug
         extra['locale'] = locale
     extra['plugin_dir'] = plugin_dir
 
-    with _chdir(plugin_dir):
+    with chdir(plugin_dir):
         click.secho(f'plugin: {plugin_dir}', fg='white', bold=True)
         if not no_check:
             translations_dir = _get_translations_dir(plugin_dir)
