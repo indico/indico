@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import errno
 import json
 import os
 import re
@@ -340,10 +339,8 @@ def po_file_empty(path: Path):
     try:
         with path.open('rb') as f:
             po_data = read_po(f)
-    except OSError as e:
-        if e.errno == errno.ENOENT:
-            return False
-        raise
+    except FileNotFoundError:
+        return False
     return not po_data
 
 
