@@ -55,7 +55,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Make room-booking history scrollable with the keyboard and improve timestamp and link contrast
+  (:pr:`7978`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
