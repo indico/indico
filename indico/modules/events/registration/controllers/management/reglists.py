@@ -238,6 +238,14 @@ class RHRegistrationDownloadAttachment(RHManageRegFormsBase):
     normalize_url_spec = {
         'locators': {
             lambda self: self.field_data.locator.file
+        },
+        'preserved_args': {'filename'},
+        'skipped_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
+        'locators': {
+            lambda self: self.field_data.locator.file
         }
     }
 
@@ -1220,6 +1228,13 @@ class RHDownloadReceipt(RHManageReceiptBase):
     """Download a receipt file from a registration."""
 
     normalize_url_spec = {
+        'locators': {
+            lambda self: self.receipt_file
+        },
+        'preserved_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
         'locators': {
             lambda self: self.receipt_file.locator.filename
         }

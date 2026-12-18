@@ -68,6 +68,14 @@ class RHAbstractsDownloadAttachment(RHAbstractBase):
     normalize_url_spec = {
         'locators': {
             lambda self: self.abstract_file
+        },
+        'preserved_args': {'filename'},
+        'skipped_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
+        'locators': {
+            lambda self: self.abstract_file
         }
     }
 

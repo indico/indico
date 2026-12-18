@@ -205,6 +205,14 @@ class RHAgreementManagerDetailsAgreementBase(RHAgreementManagerDetails):
         },
         'args': {
             'definition': lambda self: self.agreement.type,
+        },
+        'preserved_args': {'filename'}
+    }
+
+    normalize_url_spec_late = {
+        **normalize_url_spec,
+        'args': {
+            **normalize_url_spec['args'],
             'filename': lambda self: self.agreement.attachment_filename
         }
     }
