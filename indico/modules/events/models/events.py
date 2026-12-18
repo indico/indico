@@ -751,6 +751,24 @@ class Event(SearchableTitleMixin, DescriptionMixin, LocationMixin, ProtectionMan
         """Check whether the user can display the event in the category."""
         return self.visibility != 0 or self.can_manage(user, allow_admin=allow_admin)
 
+    def can_see_timetable_content(self, user, *, allow_admin=True):
+        """Check whether the user can see timetable content in the event.
+
+        Users can see this content if they can manage the event, the contributions are not
+        in draft mode or the event is not a conference.
+        """
+        from indico.modules.events.contributions import contribution_settings
+
+        # XXX we do not skip this check for non-conference events in other places, but other event
+        # types do not support draft mode so the only way to get this in such an event is when it
+        # was a conference before. for performance reasons (e.g. in category overviews) we short-circuit
+        # the check for non-conferences here
+        return (
+            self.type_ != EventType.conference
+            or contribution_settings.get(self, 'published')
+            or self.can_manage(user, allow_admin=allow_admin)
+        )
+
     def can_generate_attachment_package(self, user):
         """Check whether the user can generate an attachment package."""
         from indico.modules.attachments.util import can_generate_attachment_package
