@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Indico 3.3.15-dev\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 10:37+0100\n"
+"POT-Creation-Date: 2026-12-18 16:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -8846,6 +8846,10 @@ msgid "This is the list of old keys associated with this user."
 msgstr ""
 
 #: indico/modules/api/templates/user_profile.html
+msgid "This API key has been blocked.."
+msgstr ""
+
+#: indico/modules/api/templates/user_profile.html
 msgid "never used"
 msgstr ""
 
@@ -12733,6 +12737,7 @@ msgstr ""
 
 #: indico/modules/events/abstracts/notifications.py
 #: indico/modules/events/abstracts/templates/management/_notification_tpl_list.html
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "in"
 msgstr ""
 
@@ -14314,7 +14319,8 @@ msgstr ""
 msgid "Warning: this email address will be able to sign the agreement!"
 msgstr ""
 
-#: indico/modules/events/agreements/forms.py indico/modules/events/registration/forms.py indico/util/marshmallow.py
+#: indico/modules/events/agreements/forms.py indico/modules/events/persons/controllers.py
+#: indico/modules/events/registration/forms.py indico/util/marshmallow.py
 #, python-brace-format
 msgid "Missing placeholders: {}"
 msgstr ""
@@ -28494,6 +28500,10 @@ msgstr ""
 
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "There are no results."
+msgstr ""
+
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
+msgid "Make the search more specific for more accurate results"
 msgstr ""
 
 #: indico/web/client/js/jquery/widgets/categorynavigator.js

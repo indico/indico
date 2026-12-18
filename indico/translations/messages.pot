@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Indico 3.3.15-dev\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 10:36+0100\n"
+"POT-Creation-Date: 2026-12-18 16:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -864,6 +864,10 @@ msgstr ""
 
 #: indico/modules/api/templates/user_profile.html
 msgid "This is the list of old keys associated with this user."
+msgstr ""
+
+#: indico/modules/api/templates/user_profile.html
+msgid "This API key has been blocked.."
 msgstr ""
 
 #: indico/modules/api/templates/user_profile.html
@@ -6928,7 +6932,8 @@ msgstr ""
 msgid "Email body"
 msgstr ""
 
-#: indico/modules/events/agreements/forms.py indico/modules/events/registration/forms.py indico/util/marshmallow.py
+#: indico/modules/events/agreements/forms.py indico/modules/events/persons/controllers.py
+#: indico/modules/events/registration/forms.py indico/util/marshmallow.py
 #, python-brace-format
 msgid "Missing placeholders: {}"
 msgstr ""
