@@ -254,6 +254,7 @@ class RHContributionAuthor(RHContributionDisplayBase):
                            .filter(ContributionPersonLink.person_id == self.author.person_id,
                                    ContributionPersonLink.author_type != AuthorType.none)
                            .all())
+        author_contribs = [x for x in author_contribs if x.can_access(session.user)]
         return WPContributions.render_template('display/contribution_author.html', self.event,
                                                author=self.author, contribs=author_contribs)
 
