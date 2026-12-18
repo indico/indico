@@ -506,15 +506,6 @@ def get_day_end(day, tzinfo=None):
     return tzinfo.localize(end_dt) if tzinfo else end_dt
 
 
-def strftime_all_years(dt, fmt):
-    """Exactly like datetime.strftime but supports year<1900."""
-    assert '%%Y' not in fmt  # unlikely but just in case
-    if dt.year >= 1900:
-        return dt.strftime(fmt)
-    else:
-        return dt.replace(year=1900).strftime(fmt.replace('%Y', '%%Y')).replace('%Y', str(dt.year))
-
-
 @memoize_request
 def get_display_tz(obj=None):
     display_tz = session_tz = session.timezone if has_request_context() else 'LOCAL'

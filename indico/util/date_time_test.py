@@ -11,7 +11,7 @@ import pytest
 from pytz import timezone
 
 from indico.util.date_time import (_adjust_skeleton, as_utc, convert_py_weekdays_to_js, format_human_timedelta,
-                                   format_interval, format_skeleton, iterdays, strftime_all_years)
+                                   format_interval, format_skeleton, iterdays)
 
 
 @pytest.mark.parametrize(('delta', 'granularity', 'expected'), (
@@ -49,14 +49,6 @@ def test_format_human_timedelta(delta, granularity, expected):
 ))
 def test_format_human_timedelta_weeks(delta, granularity, expected):
     assert format_human_timedelta(delta, granularity, weeks=True) == expected
-
-
-@pytest.mark.parametrize(('dt', 'fmt', 'expected'), (
-    (datetime(2015, 11, 12, 17, 30), '%Y-%m-%d', '2015-11-12'),
-    (datetime(1015, 11, 12, 17, 30), '%Y-%m-%d %H:%M', '1015-11-12 17:30'),
-))
-def test_strftime_all_years(dt, fmt, expected):
-    assert strftime_all_years(dt, fmt) == expected
 
 
 dt = datetime
