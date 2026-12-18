@@ -27,6 +27,7 @@ Improvements
   instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
 - Clone the material package download permission when cloning an event with "ACLs and
   protection settings" enabled (:pr:`7992`)
+- Log newly sent agreement signature requests in the event log (:pr:`7990`)
 
 Bugfixes
 ^^^^^^^^
@@ -54,6 +55,8 @@ Bugfixes
 - Do not allow managing receipt templates inherited from parent categories (:pr:`7982`)
 - Do not allow deleting blocked legacy API keys (:pr:`7989`)
 - Fix rendering markdown content containing weird unicode chars (:pr:`7991`)
+- Fix the button to send signup invitations to users not invited yet (:pr:`7990`)
+- Do not allow sending signup invitations without the signup link placeholder (:pr:`7990`)
 
 Accessibility
 ^^^^^^^^^^^^^

@@ -21,6 +21,7 @@ from indico.core.logger import Logger
 from indico.core.storage.backend import StorageError, get_storage
 from indico.util.fs import secure_filename
 from indico.util.i18n import _
+from indico.util.placeholders import get_used_sensitive_placeholders
 from indico.util.signals import make_interceptable
 from indico.util.string import crc32, truncate
 
@@ -89,6 +90,7 @@ def _log_email(email, obj, module, user, meta=None, summary=None):
             a.get_filename('unnamed') if isinstance(a, MIMEBase) else a[0]
             for a in email['attachments']
         ),
+        'sensitive_values': get_used_sensitive_placeholders(email['body'])
     }
     # Optionally persist email attachments
     if config.EMAIL_LOG_STORAGE and (attachments := email['attachments']):

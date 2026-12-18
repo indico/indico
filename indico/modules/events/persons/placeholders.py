@@ -75,10 +75,17 @@ class ContributionsPlaceholder(ParametrizedPlaceholder):
 class RegisterLinkPlaceholder(Placeholder):
     name = 'register_link'
     description = _('The link for the registration page')
+    required = True
+    sensitive = True
 
     @classmethod
     def render(cls, person, event, **kwargs):
         url = url_for_register(event.url, email=person.email)
+        return Markup('<a href="{url}">{url}</a>').format(url=url)
+
+    @classmethod
+    def render_preview(cls, person, event, **kwargs):
+        url = url_for_register(event.url)  # omit prevalidated email token
         return Markup('<a href="{url}">{url}</a>').format(url=url)
 
 
