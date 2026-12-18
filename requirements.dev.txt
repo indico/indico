@@ -114,7 +114,6 @@ packaging==26.3
     #   hatchling
     #   pytest
     #   sphinx
-    #   wheel
 pathspec==1.1.1
     # via hatchling
 pglast==8.4
@@ -275,5 +274,3 @@ werkzeug==3.1.9
     #   -c requirements.txt
     #   flask
     #   pytest-localserver
-wheel==0.47.0
-    # via -r requirements.dev.in
