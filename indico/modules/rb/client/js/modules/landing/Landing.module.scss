@@ -24,7 +24,7 @@
 .landing-page:global(.ui.grid) {
   @include remaining-screen-height();
   align-content: space-between;
-  flex-direction: column;
+  flex-flow: column nowrap;
 
   &::before {
     @include rb-splash-background();
@@ -40,6 +40,9 @@
     flex-grow: 1;
 
     :global(.ui.form) {
+      --time-range-leading-space: minmax(0, 1fr);
+      --time-range-legend-alignment: 0.5;
+
       display: flex;
       align-items: center;
       flex-direction: column;
@@ -53,6 +56,11 @@
       background-color: rgba(255, 255, 255, 0.4);
     }
 
+    .search-input {
+      max-inline-size: 100%;
+      text-align: start;
+    }
+
     :global(.ui.checkbox.radio) {
       padding: 0.5em;
       border-radius: 0.4em;
@@ -64,15 +72,7 @@
 
       &:global(.checked) {
         background-color: $dark-highlight-color;
-
-        :global(label) {
-          color: #fff;
-        }
       }
-    }
-
-    .search-input {
-      padding: 0;
     }
   }
 
@@ -132,5 +132,16 @@
         }
       }
     }
+  }
+}
+
+// The lower row is only rendered when the viewport is at least 900px tall.
+// At shorter heights the form can grow past the viewport without wrapping.
+// stylelint-disable-next-line scss/media-feature-value-dollar-variable
+@media (height < 900px) {
+  .landing-page:global(.ui.grid) {
+    @include remaining-screen-height($property: min-height);
+    height: auto;
+    flex-wrap: nowrap;
   }
 }
