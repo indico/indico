@@ -55,7 +55,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Improve room-booking announcement contrast, text wrapping, and screen-reader labels
+  (:pr:`7983`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^

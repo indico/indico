@@ -22,16 +22,21 @@
     {% if type == 'html' %}
         {{ message | safe }}
     {% else %}
+        {% set icon, label = {
+            'highlight': ('info circle', _('Information')),
+            'error': ('exclamation circle', _('Error'))
+        }.get(type, ('warning sign', _('Warning'))) %}
         <div class="announcement-bar {{ type }}" hidden data-hash="{{ message | crc32 }}">
             <div class="content">
-                <i class="warning sign large icon"></i>
+                <i class="{{ icon }} large icon" aria-hidden="true"></i>
+                <span class="announcement-label">{{ label }}</span>
                 <div class="message">
                     {{ message | safe }}
                 </div>
             </div>
             {% if not persistent %}
                 <button class="close-button">
-                    <i class="icon close"></i>
+                    <i class="icon close" aria-hidden="true"></i>
                     <span class="close-button-label">
                         {% trans %}Dismiss{% endtrans %}
                     </span>
