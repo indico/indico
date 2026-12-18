@@ -370,6 +370,7 @@ class BookingEditForm extends React.Component {
                   favoriteUsersController={favoriteUsersController}
                   disabled={submitSucceeded}
                   withExternalUsers
+                  nativeModal
                   required
                 />
               )}

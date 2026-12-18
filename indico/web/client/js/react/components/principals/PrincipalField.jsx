@@ -15,6 +15,8 @@ import {indicoAxios, handleAxiosError} from 'indico/utils/axios';
 import {camelizeKeys} from 'indico/utils/case';
 
 import {FinalField} from '../../forms';
+import {Translate} from '../../i18n';
+import {usePopupMountNode} from '../PopupMountScope';
 
 import {EmptyPrincipalListItem, PendingPrincipalListItem, PrincipalListItem} from './items';
 import {UserSearch} from './Search';
@@ -34,9 +36,12 @@ const PrincipalField = props => {
     onBlur,
     favoriteUsersController,
     withExternalUsers,
+    nativeModal,
     className,
     searchToken,
   } = props;
+  const parentMountNode = usePopupMountNode();
+  const useNative = nativeModal || !!parentMountNode;
   const [favoriteUsers, [handleAddFavorite, handleDelFavorite]] = favoriteUsersController;
 
   const [details, setDetails] = useState(null);
@@ -88,9 +93,17 @@ const PrincipalField = props => {
     markTouched();
   };
 
-  const searchTrigger = triggerProps => (
-    <Icon styleName="button" name="search" size="large" {...triggerProps} />
-  );
+  const searchTrigger = triggerProps =>
+    useNative ? (
+      <button type="button" styleName="button search-trigger" {...triggerProps}>
+        <Icon name="search" size="large" />
+        <span styleName="visually-hidden">
+          <Translate>Search for a user</Translate>
+        </span>
+      </button>
+    ) : (
+      <Icon styleName="button" name="search" size="large" {...triggerProps} />
+    );
   const userSearch = (
     <UserSearch
       searchToken={searchToken}
@@ -102,6 +115,7 @@ const PrincipalField = props => {
       favoritesController={favoriteUsersController}
       disabled={disabled}
       withExternalUsers={withExternalUsers}
+      nativeModal={useNative}
       single
     />
   );
@@ -144,6 +158,7 @@ PrincipalField.propTypes = {
   onBlur: PropTypes.func.isRequired,
   favoriteUsersController: PropTypes.array.isRequired,
   withExternalUsers: PropTypes.bool,
+  nativeModal: PropTypes.bool,
   className: PropTypes.string,
   searchToken: PropTypes.string,
 };
@@ -152,6 +167,7 @@ PrincipalField.defaultProps = {
   value: null,
   required: false,
   withExternalUsers: false,
+  nativeModal: false,
   className: '',
   searchToken: null,
 };
@@ -168,9 +184,11 @@ export function FinalPrincipal({name, ...rest}) {
 FinalPrincipal.propTypes = {
   name: PropTypes.string.isRequired,
   withExternalUsers: PropTypes.bool,
+  nativeModal: PropTypes.bool,
   favoriteUsersController: PropTypes.array.isRequired,
 };
 
 FinalPrincipal.defaultProps = {
   withExternalUsers: false,
+  nativeModal: false,
 };
