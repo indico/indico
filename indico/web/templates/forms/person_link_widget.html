@@ -1,19 +1,5 @@
 {% extends 'forms/base_widget.html' %}
 
-{% macro render_section(id, title=none, placeholder=none) %}
-    {% if title is not none %}
-        <div id="{{ id }}-list-title-{{ field.id }}" class="titled-rule">
-            {{ title }}
-        </div>
-    {% endif %}
-    {% if placeholder is not none %}
-        <div id="no-{{ id }}-placeholder-{{ field.id }}" class="nobody-placeholder">
-            {{ placeholder }}
-        </div>
-    {% endif %}
-    <div id="{{ id }}-list-{{ field.id }}" class="person-list"></div>
-{% endmacro %}
-
 {% block html %}
     <div id="person-link-field-{{ field.id }}"></div>
     <input type="hidden" id="{{ field.id }}" name="{{ field.name }}" value="{{ field._value()|tojson|forceescape }}">
