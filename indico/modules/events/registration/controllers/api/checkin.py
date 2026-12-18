@@ -172,6 +172,14 @@ class RHCheckinAPIRegistrationPicture(RHCheckinAPIBase):
     normalize_url_spec = {
         'locators': {
             lambda self: self.field_data.locator.file
+        },
+        'preserved_args': {'filename'},
+        'skipped_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
+        'locators': {
+            lambda self: self.field_data.locator.file
         }
     }
 
