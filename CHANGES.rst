@@ -59,6 +59,8 @@ Bugfixes
 - Do not allow sending signup invitations without the signup link placeholder (:pr:`7990`)
 - Only normalize URLs with filename slugs after a successful access check (:pr:`7994`)
 - Reject regform field conditions with empty value lists (:pr:`8006`)
+- Keep list items, headings and table cells apart in the plain text version of the event
+  description in reminder emails (:pr:`7975`, thanks :user:`SamparkBhol`)
 
 Accessibility
 ^^^^^^^^^^^^^
