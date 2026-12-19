@@ -10,7 +10,10 @@ from datetime import timedelta
 from flask import g
 
 import indico.modules.events.contributions.models.contributions as contrib_module
+from indico.modules.events.contributions import contribution_settings
 from indico.modules.events.contributions.models.contributions import Contribution
+from indico.modules.events.contributions.models.persons import ContributionPersonLink
+from indico.modules.events.models.events import EventType
 
 
 class Incrementer:
@@ -49,3 +52,20 @@ def test_contrib_friendly_id(monkeypatch, dummy_event, create_contribution):
     # increment_and_get doesn't get called because the ids
     # have been pre-allocated
     assert counter == 10
+
+
+def test_contrib_access_deleted(dummy_contribution, dummy_user):
+    assert dummy_contribution.can_access(dummy_user)
+    dummy_contribution.is_deleted = True
+    assert not dummy_contribution.can_access(dummy_user)
+
+
+def test_contrib_access_unpublished(dummy_contribution, dummy_user, dummy_event_person):
+    assert dummy_contribution.can_access(dummy_user)
+    dummy_contribution.event.type_ = EventType.conference
+    assert dummy_contribution.can_access(dummy_user)
+    contribution_settings.set(dummy_contribution.event, 'published', False)
+    assert not dummy_contribution.can_access(dummy_user)
+    link = ContributionPersonLink(is_speaker=True, person=dummy_event_person)
+    dummy_contribution.person_links = [link]
+    assert dummy_contribution.can_access(dummy_user)
