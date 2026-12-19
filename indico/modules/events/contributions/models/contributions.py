@@ -573,6 +573,16 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
     def external_url(self):
         return url_for('contributions.display_contribution', self, _external=True)
 
+    def can_access(self, user, allow_admin=True, allow_unpublished=False):
+        if (
+            not allow_unpublished and
+            not self.event.can_see_timetable_content(user)
+            and not self.is_user_associated(user)
+            and not self.can_manage(user, allow_admin=allow_admin)
+        ):
+            return False
+        return super().can_access(user, allow_admin=allow_admin)
+
     def can_edit(self, user):
         # Submitters can edit their own contributions if configured
         from indico.modules.events.contributions import contribution_settings

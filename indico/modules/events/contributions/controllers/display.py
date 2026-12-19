@@ -83,9 +83,6 @@ class RHContributionDisplayBase(RHDisplayEventBase):
             # perform event access check since it may send the user to the access key or registration page
             RHDisplayEventBase._check_access(self)
             raise Forbidden
-        published = contribution_settings.get(self.event, 'published')
-        if not published and not self._can_view_unpublished():
-            raise NotFound(_('The contributions of this event have not been published yet.'))
 
     def _process_args(self):
         RHDisplayEventBase._process_args(self)
@@ -341,10 +338,6 @@ class RHSubcontributionDisplay(RHDisplayEventBase):
             # perform event access check since it may send the user to the access key or registration page
             RHDisplayEventBase._check_access(self)
             raise Forbidden
-        published = contribution_settings.get(self.event, 'published')
-        if (not published and not self.event.can_manage(session.user, permission='contributions')
-                and not self.subcontrib.is_user_associated(session.user)):
-            raise NotFound(_('The contributions of this event have not been published yet.'))
 
     def _process_args(self):
         RHDisplayEventBase._process_args(self)
