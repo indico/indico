@@ -15,7 +15,9 @@ from indico.core.db.sqlalchemy.protection import ProtectionMode
 from indico.modules.attachments.controllers.display.event import RHDownloadEventAttachment
 from indico.modules.attachments.models.attachments import Attachment, AttachmentFile, AttachmentType
 from indico.modules.attachments.models.folders import AttachmentFolder
+from indico.modules.events.contributions import contribution_settings
 from indico.modules.events.controllers.base import AccessKeyRequired, RegistrationRequired
+from indico.modules.events.models.events import EventType
 from indico.util.date_time import now_utc
 
 
@@ -93,6 +95,56 @@ def test_access_checks(db, attachment_access_test_env, event_prot, session_prot,
     env.assert_access_check(env.session_attachment, 'session' in accessible)
     env.assert_access_check(env.standalone_contrib_attachment, 'standalone_contrib' in accessible)
     env.assert_access_check(env.session_contrib_attachment, 'session_contrib' in accessible)
+
+
+@pytest.mark.parametrize('parent_deleted', ('event', 'session', 'standalone_contrib', 'session_contrib'))
+@pytest.mark.parametrize('attachment_deleted', (None, 'self', 'folder'))
+def test_access_checks_deleted(db, attachment_access_test_env, parent_deleted, attachment_deleted):
+    env = attachment_access_test_env
+    env.event.is_deleted = parent_deleted == 'event'
+    env.session.is_deleted = parent_deleted == 'session'
+    env.session_contrib.is_deleted = parent_deleted == 'session_contrib'
+    env.standalone_contrib.is_deleted = parent_deleted == 'standalone_contrib'
+    for attr in (
+        'event_attachment',
+        'session_attachment',
+        'session_contrib_attachment',
+        'standalone_contrib_attachment',
+    ):
+        getattr(env, attr).is_deleted = attachment_deleted == 'self'
+        getattr(env, attr).folder.is_deleted = attachment_deleted == 'folder'
+    db.session.flush()
+    env.assert_access_check(
+        env.event_attachment,
+        not attachment_deleted and not env.event.is_deleted,
+    )
+    env.assert_access_check(
+        env.session_attachment,
+        not attachment_deleted and not env.event.is_deleted and not env.session.is_deleted,
+    )
+    env.assert_access_check(
+        env.standalone_contrib_attachment,
+        not attachment_deleted and not env.event.is_deleted and not env.standalone_contrib.is_deleted,
+    )
+    env.assert_access_check(
+        env.session_contrib_attachment,
+        not attachment_deleted
+        and not env.event.is_deleted
+        and not env.session.is_deleted
+        and not env.session_contrib.is_deleted,
+    )
+
+
+@pytest.mark.parametrize('published', (True, False))
+def test_access_checks_unpublished(db, attachment_access_test_env, published):
+    env = attachment_access_test_env
+    contribution_settings.set(env.event, 'published', published)
+    env.event.type_ = EventType.conference
+    db.session.flush()
+    env.assert_access_check(env.event_attachment, True)
+    env.assert_access_check(env.session_attachment, published)
+    env.assert_access_check(env.standalone_contrib_attachment, published)
+    env.assert_access_check(env.session_contrib_attachment, published)
 
 
 def test_self_protected(db, attachment_access_test_env):
