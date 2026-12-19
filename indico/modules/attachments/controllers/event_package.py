@@ -84,13 +84,6 @@ class AttachmentPackageGeneratorMixin(ZipGeneratorMixin):
         return self._filter_protected(attachments)
 
     def _filter_protected(self, attachments):
-        if not self.event.can_see_timetable_content(session.user):
-            # filter out unpublished content
-            attachments = [
-                a
-                for a in attachments
-                if a.folder.link_type not in {LinkType.contribution, LinkType.subcontribution, LinkType.session}
-            ]
         return [attachment for attachment in attachments if attachment.can_access(session.user)]
 
     def _get_all_attachments(self, added_since):
@@ -245,14 +238,12 @@ class AttachmentPackageMixin(AttachmentPackageGeneratorMixin):
             'dates': _('Specific days'),
         }
 
-        form.sessions.choices = self._load_session_data() if self.event.can_see_timetable_content(session.user) else []
+        form.sessions.choices = self._load_session_data()
         if not form.sessions.choices:
             del filter_types['sessions']
             del form.sessions
 
-        form.contributions.choices = (
-            self._load_contribution_data() if self.event.can_see_timetable_content(session.user) else []
-        )
+        form.contributions.choices = self._load_contribution_data()
         if not form.contributions.choices:
             del filter_types['contributions']
             del form.contributions
