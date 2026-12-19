@@ -1,0 +1,62 @@
+// This file is part of Indico.
+// Copyright (C) 2002 - 2026 CERN
+//
+// Indico is free software; you can redistribute it and/or
+// modify it under the terms of the MIT License; see the
+// LICENSE file for more details.
+
+$compact-picker-width: 40em;
+
+.picker {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+
+  @media (max-width: $compact-picker-width) {
+    inline-size: min(100%, calc(100vw - 7rem));
+  }
+}
+
+.days:global(.ui.buttons) {
+  > :global(.button[aria-pressed='true']) {
+    background-color: var(--accent-color);
+
+    &:is(:hover, :focus) {
+      background-color: var(--accent-highlight-color);
+    }
+
+    @media (forced-colors: active) {
+      &,
+      &:is(:hover, :focus) {
+        forced-color-adjust: none;
+        color: ButtonFace;
+        background-color: ButtonText;
+      }
+    }
+  }
+
+  > :global(.button:focus-visible) {
+    position: relative;
+    z-index: 1;
+    outline: revert;
+    outline-offset: revert;
+  }
+
+  @media (max-width: $compact-picker-width) {
+    flex-direction: column;
+    inline-size: 100%;
+
+    > :global(.button.button) {
+      border-radius: 0;
+
+      &:first-child {
+        border-start-start-radius: var(--control-border-radius);
+        border-start-end-radius: var(--control-border-radius);
+      }
+
+      &:last-child {
+        border-end-start-radius: var(--control-border-radius);
+        border-end-end-radius: var(--control-border-radius);
+      }
+    }
+  }
+}
