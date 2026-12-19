@@ -204,6 +204,11 @@ class GeneralFieldDataSchema(mm.Schema):
             next_field_id = next_field.show_if_id
 
     @validates_schema(skip_on_field_errors=True)
+    def _validate_conditions_not_empty(self, data, **kwargs):
+        if data['show_if_id'] is not None and not data.get('show_if_values'):
+            raise ValidationError('Condition values missing/empty', 'show_if_values')
+
+    @validates_schema(skip_on_field_errors=True)
     @no_autoflush
     def _validate_conditions_retention_period(self, data, **kwargs):
         from indico.modules.events.registration.models.form_fields import RegistrationFormItem
@@ -508,7 +513,7 @@ class RHRegistrationFormAddText(RHManageRegFormSectionBase):
 
     def _process(self):
         field_data = snakify_keys(request.json['fieldData'])
-        del field_data['input_type']
+        field_data.pop('input_type', None)
         form_field = RegistrationFormText(parent=self.section, registration_form=self.regform)
         _fill_form_field_with_data(form_field, field_data, is_static_text=True)
         db.session.add(form_field)
