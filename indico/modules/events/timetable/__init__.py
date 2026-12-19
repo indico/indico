@@ -62,6 +62,7 @@ def _render_now_happening_info(event, text_color_css, **kwargs):
         entries = event.timetable_entries.filter(TimetableEntry.start_dt <= current_dt,
                                                  TimetableEntry.end_dt > current_dt,
                                                  TimetableEntry.type != TimetableEntryType.SESSION_BLOCK).all()
+        entries = [x for x in entries if x.can_view(session.user)]
         if not entries:
             return
         return render_template('events/display/now_happening.html', event=event, entries=entries,
