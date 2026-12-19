@@ -192,6 +192,9 @@ class ProtectionMixin:
         if self.disable_protection_mode:
             raise NotImplementedError
 
+        if getattr(self, 'is_deleted', False):
+            return False
+
         override = self._check_can_access_override(user, allow_admin=allow_admin)
         if override is not None:
             return override
@@ -402,6 +405,9 @@ class ProtectionManagersMixin(ProtectionMixin):
         """
         if permission is not None and permission != 'ANY' and permission not in get_available_permissions(type(self)):
             raise ValueError(f"permission '{permission}' is not valid for '{type(self).__name__}' objects")
+
+        if getattr(self, 'is_deleted', False):
+            return False
 
         if user is None:
             # An unauthorized user is never allowed to perform management operations.

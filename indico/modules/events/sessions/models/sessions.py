@@ -220,6 +220,8 @@ class Session(DescriptionMixin, ColorMixin, ProtectionManagersMixin, LocationMix
         return format_repr(self, 'id', is_deleted=False, _text=self.title)
 
     def can_access(self, user, allow_admin=True):
+        if self.is_deleted:
+            return False
         if (
             not self.event.can_see_timetable_content(user)
             and not self.can_manage(user, 'coordinate', allow_admin=allow_admin)

@@ -553,6 +553,8 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
         return format_repr(self, 'id', is_deleted=False, _text=self.title)
 
     def can_manage(self, user, permission=None, allow_admin=True, check_parent=True, explicit_permission=False):
+        if self.is_deleted:
+            return False
         if super().can_manage(user, permission, allow_admin=allow_admin, check_parent=check_parent,
                               explicit_permission=explicit_permission):
             return True
@@ -574,6 +576,8 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
         return url_for('contributions.display_contribution', self, _external=True)
 
     def can_access(self, user, allow_admin=True, allow_unpublished=False):
+        if self.is_deleted:
+            return False
         if (
             not allow_unpublished and
             not self.event.can_see_timetable_content(user)
@@ -584,6 +588,8 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
         return super().can_access(user, allow_admin=allow_admin)
 
     def can_edit(self, user):
+        if self.is_deleted:
+            return False
         # Submitters can edit their own contributions if configured
         from indico.modules.events.contributions import contribution_settings
         submitters_can_edit = contribution_settings.get(self.event, 'submitters_can_edit')
