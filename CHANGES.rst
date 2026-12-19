@@ -58,6 +58,7 @@ Bugfixes
 - Fix the button to send signup invitations to users not invited yet (:pr:`7990`)
 - Do not allow sending signup invitations without the signup link placeholder (:pr:`7990`)
 - Only normalize URLs with filename slugs after a successful access check (:pr:`7994`)
+- Reject regform field conditions with empty value lists (:pr:`8006`)
 
 Accessibility
 ^^^^^^^^^^^^^
