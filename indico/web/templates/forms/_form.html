@@ -43,8 +43,11 @@
 {%- endmacro %}
 
 {% macro form_field(field, field_classes, widget_attrs={}, disabled=none, hide_description=false) -%}
-    <div class="{{ field_classes }}"{% if field.errors %} data-error="{{ _render_errors(field.errors) }}"{% endif %}>
+    <div class="{{ field_classes }}"{% if field.errors %} data-has-error{% endif %}>
         {{ _render_field(field, widget_attrs, disabled) }}
+        {%- if field.errors %}
+            <div class="form-field-error" id="error-{{ field.id }}" role="alert">{{ _render_errors(field.errors) }}</div>
+        {%- endif %}
         {% if field.widget.input_type == 'checkbox' %}
             <div class="form-checkbox-label">{{ field.label() }}</div>
         {% endif %}
