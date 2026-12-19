@@ -107,7 +107,7 @@ def get_events_in_categories(category_ids, user, from_, limit=10):
                       load_only('id', 'category_id', 'start_dt', 'end_dt', 'title', 'access_key',
                                 'protection_mode', 'series_id', 'series_pos', 'series_count',
                                 'label_id', 'label_message', 'description', 'own_room_id', 'own_venue_id',
-                                'own_room_name', 'own_venue_name'))
+                                'own_room_name', 'own_venue_name', 'is_deleted'))
              .order_by(absolute_time_delta, Event.id))
     return get_n_matching(query, limit, lambda x: x.can_access(user))
 
