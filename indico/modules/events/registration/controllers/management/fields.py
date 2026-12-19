@@ -513,7 +513,7 @@ class RHRegistrationFormAddText(RHManageRegFormSectionBase):
 
     def _process(self):
         field_data = snakify_keys(request.json['fieldData'])
-        del field_data['input_type']
+        field_data.pop('input_type', None)
         form_field = RegistrationFormText(parent=self.section, registration_form=self.regform)
         _fill_form_field_with_data(form_field, field_data, is_static_text=True)
         db.session.add(form_field)
