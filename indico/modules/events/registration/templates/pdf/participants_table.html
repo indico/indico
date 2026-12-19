@@ -26,7 +26,18 @@
             {% for (__, row) in rows %}
                 <tr>
                     {% for header in headers %}
-                        <td>{{ row[header] }}</td>
+                        <td>
+                            {% if header == _('Tags') %}
+                                {% for tag in row[header] %}
+                                    <span class="registration-tag"
+                                          style="--tag-color: {{ tag.color }};">
+                                        {{ tag.title }}
+                                    </span>
+                                {% endfor %}
+                            {% else %}
+                                {{ row[header] }}
+                            {% endif %}
+                        </td>
                     {% endfor %}
                 </tr>
             {% endfor %}
