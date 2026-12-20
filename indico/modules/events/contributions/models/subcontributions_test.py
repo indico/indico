@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-
 from indico.modules.events.contributions import contribution_settings
 from indico.modules.events.contributions.models.persons import SubContributionPersonLink
 from indico.modules.events.models.events import EventType
