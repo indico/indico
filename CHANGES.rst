@@ -28,6 +28,7 @@ Improvements
 - Clone the material package download permission when cloning an event with "ACLs and
   protection settings" enabled (:pr:`7992`)
 - Log newly sent agreement signature requests in the event log (:pr:`7990`)
+- Add option to make event images restricted (:pr:`8008`)
 
 Bugfixes
 ^^^^^^^^

@@ -10,8 +10,8 @@
     {% if not event.is_locked %}
         <h2>{% trans %}Upload images{% endtrans %}</h2>
 
-        {{ form_header(form, id='upload-images', classes='full-width', orientation='vertical', action=url_for('.images_upload', event)) }}
-        {{ form_rows(form, skip_labels=true) }}
+        {{ form_header(form, id='upload-images', action=url_for('.images_upload', event)) }}
+        {{ form_rows(form) }}
 
         {% call form_footer(attach_form) %}
             <button class="i-button highlight js-dropzone-upload icon-upload right" data-disabled-until-change>
@@ -46,7 +46,7 @@
                 });
             {% endif %}
 
-            $('.image-container').on('indico:confirmed', '.menu .delete', function(e) {
+            $('.image-container').on('indico:confirmed', '.menu .delete, .menu .toggle', function(e) {
                 var $this = $(this);
                 e.preventDefault();
 

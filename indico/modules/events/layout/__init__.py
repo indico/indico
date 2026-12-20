@@ -138,20 +138,18 @@ def _get_feature_definitions(sender, **kwargs):
 
 @signals.event_management.image_created.connect
 def _log_image_created(image, user, **kwargs):
-    image.event.log(EventLogRealm.management, LogKind.positive, 'Layout',
-                    f'Added image "{image.filename}"', user, data={
-                        'File name': image.filename,
-                        'File type': image.content_type,
-                        'File size': do_filesizeformat(image.size)
-                    })
+    image.log(EventLogRealm.management, LogKind.positive, 'Layout',
+              f'Added image "{image.filename}"', user, data={
+                  'File name': image.filename,
+                  'File type': image.content_type,
+                  'File size': do_filesizeformat(image.size),
+                  'Restricted': image.is_restricted,
+              })
 
 
 @signals.event_management.image_deleted.connect
 def _log_image_deleted(image, user, **kwargs):
-    image.event.log(EventLogRealm.management, LogKind.negative, 'Layout',
-                    f'Deleted image "{image.filename}"', user, data={
-                        'File name': image.filename
-                    })
+    image.log(EventLogRealm.management, LogKind.negative, 'Layout', f'Deleted image "{image.filename}"', user)
 
 
 @signals.users.merged.connect
