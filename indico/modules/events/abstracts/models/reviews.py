@@ -195,7 +195,9 @@ class AbstractReview(ProposalReviewMixin, RenderModeMixin, db.Model):
             return False
         if check_state and self.abstract.public_state.name != 'under_review':
             return False
-        return self.user == user
+        if self.user != user:
+            return False
+        return self.track.can_review_abstracts(user) if self.track else False
 
     def can_view(self, user):
         if user is None:

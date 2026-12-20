@@ -63,6 +63,8 @@ Bugfixes
 - Prevent session managers from creating top-level timetable entries (:pr:`8011`)
 - Do not offer access-restricted materials in PDF document generation managers who can
   only manage registrations (:pr:`8008`)
+- Do not allow abstract reviewers to submit/edit reviews in tracks where they do not
+  have the reviewer role (:pr:`8010`)
 
 Accessibility
 ^^^^^^^^^^^^^
