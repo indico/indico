@@ -203,7 +203,7 @@ class OverrideMultipleItemsField(HiddenField):
 
     def pre_validate(self, form):
         valid_keys = {x[self.unique_field] for x in self.field_data}
-        for key, values in self.data.items():
+        for key, values in list(self.data.items()):
             if key not in valid_keys:
                 # e.g. a row removed from field_data that had a value before
                 del self.data[key]
