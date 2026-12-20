@@ -67,6 +67,7 @@ Bugfixes
   have the reviewer role (:pr:`8010`)
 - Do not allow paper reviewers to submit/edit reviews of a type for which they are not
   the assigned reviewer (:pr:`8010`)
+- Do not allow submitters to download files from retracted editing revisions (:pr:`8010`)
 
 Accessibility
 ^^^^^^^^^^^^^

@@ -383,7 +383,9 @@ class RHExportRevisionFiles(RHContributionEditableRevisionBase):
     """Export revision files as a ZIP archive."""
 
     def _check_revision_access(self):
-        return self.editable.can_see_timeline(session.user)
+        return self.editable.can_see_timeline(session.user) and (
+            not self.revision.is_undone or self.editable.can_see_restricted_revisions(session.user)
+        )
 
     def _process(self):
         buf = BytesIO()
@@ -437,7 +439,9 @@ class RHDownloadRevisionFile(RHContributionEditableRevisionBase):
         if (self.editable.published_revision and self.revision_file in self.editable.published_revision.files
                 and self.revision_file.file_type.publishable):
             return self.contrib.can_access(session.user)
-        return self.editable.can_see_timeline(session.user)
+        return self.editable.can_see_timeline(session.user) and (
+            not self.revision.is_undone or self.editable.can_see_restricted_revisions(session.user)
+        )
 
     def _process(self):
         return self.revision_file.file.send()
