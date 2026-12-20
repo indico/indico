@@ -7,6 +7,7 @@
 
 from indico.core.settings import AttributeProxyProperty
 from indico.modules.events.models.reviews import ProposalMixin
+from indico.modules.events.papers.models.reviews import PaperReviewType
 from indico.modules.events.papers.models.revisions import PaperRevisionState
 from indico.util.date_time import now_utc
 from indico.util.locators import locator_property
@@ -87,14 +88,20 @@ class Paper(ProposalMixin):
             return True
         return user in self.contribution.paper_judges
 
-    def can_review(self, user, check_state=False):
+    def can_review(self, user, check_state=False, *, review_type=None):
         if not user:
             return False
         elif check_state and self.is_in_final_state:
             return False
         elif self.can_manage(user):
             return True
-        return self.contribution.is_paper_reviewer(user)
+        match review_type:
+            case PaperReviewType.content.content:
+                return user in self.contribution.paper_content_reviewers
+            case PaperReviewType.content.layout:
+                return user in self.contribution.paper_layout_reviewers
+            case _:
+                return self.contribution.is_paper_reviewer(user)
 
     def can_access_timeline(self, user):
         return (

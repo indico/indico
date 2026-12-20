@@ -156,7 +156,9 @@ class PaperReview(ProposalReviewMixin, RenderModeMixin, db.Model):
             return False
         if check_state and self.revision.state != PaperRevisionState.submitted:
             return False
-        return self.user == user
+        if self.user != user:
+            return False
+        return self.revision.paper.can_review(user, review_type=self.type)
 
     def can_view(self, user):
         if user is None:
