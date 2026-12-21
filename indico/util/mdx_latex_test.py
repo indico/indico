@@ -7,10 +7,12 @@
 
 # ruff: noqa: E501
 
+import re
+
 import pytest
 from markdown import Markdown
 
-from indico.util.mdx_latex import LaTeXExtension, _resolve_latex_carets, latex_escape
+from indico.util.mdx_latex import LaTeXExtension, _resolve_latex_carets, latex_escape, sanitize_mathmode
 
 
 @pytest.mark.parametrize(('input', 'expected'), (
@@ -94,3 +96,9 @@ def test_convert_markdown_to_latex(input, expected):
     _latex_md = LaTeXExtension(configs={'apply_br': True})
     _latex_md.extendMarkdown(md, md.__dict__)
     assert md.convert(input) == expected
+
+
+def test_latex_carets():
+    assert sanitize_mathmode('^^aa') == 'ª'
+    with pytest.raises(ValueError, match=re.escape("Too many '^^' sequences in latex source")):
+        sanitize_mathmode('^'*500 + 'a')

@@ -161,6 +161,9 @@ def unescape_html_entities(text):
     return out.replace('&quot;', '"')
 
 
+MAX_CARET_REPLACEMENTS = 100
+
+
 def _resolve_latex_carets(text):
     """Resolve LaTeX double-caret escape sequences.
 
@@ -168,9 +171,10 @@ def _resolve_latex_carets(text):
     https://tex.stackexchange.com/a/64848/1651
     """
     done = False
+    budget = MAX_CARET_REPLACEMENTS
     while not done:
         done = True
-        while m := re.search(r'(\^{2,})(?=[a-f0-9])', text):
+        while budget > 0 and (m := re.search(r'(\^{2,})(?=[a-f0-9])', text)):
             num = len(m.group(1))
             start = m.start(1)
             end = m.end(1)
@@ -179,6 +183,7 @@ def _resolve_latex_carets(text):
             ccode = int(text[end : end + num], 16)
             char = chr(ccode) if ccode and ccode <= 0x10ffff else ''  # avoid NULs and invalid charchodes
             text = text[:start] + char + text[end + num :]
+            budget -= 1
             done = False
         if m := re.search(r'(\^\^)([\x00-\xbf])', text):
             start = m.start(1)
@@ -191,7 +196,10 @@ def _resolve_latex_carets(text):
             # the rest remains as-is.
             char = chr(ccode + 64) if ccode < 64 else ''
             text = text[:start] + char + text[end:]
+            budget -= 1
             done = False
+        if budget <= 0:
+            raise ValueError("Too many '^^' sequences in latex source")
     return text
 
 
