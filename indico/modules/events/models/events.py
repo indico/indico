@@ -40,6 +40,7 @@ from indico.modules.categories import Category
 from indico.modules.categories.models.event_move_request import EventMoveRequest, MoveRequestState
 from indico.modules.events.management.util import get_non_inheriting_objects
 from indico.modules.events.models.persons import EventPerson, PersonLinkMixin
+from indico.modules.events.models.settings import EventSetting
 from indico.modules.events.notifications import notify_event_creation
 from indico.modules.events.persons import persons_settings
 from indico.modules.events.settings import (EventSettingProperty, event_contact_settings, event_core_settings,
@@ -1267,6 +1268,16 @@ def _mappers_configured():
              .correlate_except(Contribution)
              .scalar_subquery())
     Event.contributions_count = db.column_property(query, deferred=True)
+
+    # Event.timetable_content_hidden -- whether the event is a conference with timetable content in draft mode
+    query = db.exists().where(
+        EventSetting.event_id == Event.id,
+        EventSetting.module == 'contributions',
+        EventSetting.name == 'published',
+        EventSetting.value == 'false',
+        Event.type_ == EventType.conference,
+    )
+    Event.timetable_content_hidden = db.column_property(query, deferred=True)
 
 
 @listens_for(Event.start_dt, 'set')
