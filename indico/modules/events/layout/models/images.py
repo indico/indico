@@ -38,7 +38,7 @@ class ImageFile(StoredFileMixin, db.Model):
     is_restricted = db.Column(
         db.Boolean,
         nullable=False,
-        default=True
+        default=False,
     )
 
     event = db.relationship(
