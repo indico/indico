@@ -258,8 +258,8 @@ def sanitize_mathmode(text):
         \\
         (?P<fullcmd>
             (?:
-                (?P<cmd1>begin)        # command name if it's one where we care about the arg
-                \s*\{(?P<arg>[^}]+)\}  # {arg}
+                (?P<cmd1>begin)          # command name if it's one where we care about the arg
+                \s*\{(?P<arg>[^\\}]+)\}  # {arg}
             )
             |
             (?P<cmd2>[a-zA-Z]+|\\)     # command name if it's anything else or a backslash
