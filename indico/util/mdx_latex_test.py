@@ -12,7 +12,7 @@ import re
 import pytest
 from markdown import Markdown
 
-from indico.util.mdx_latex import LaTeXExtension, _resolve_latex_carets, latex_escape, sanitize_mathmode
+from indico.util.mdx_latex import LaTeXExtension, _resolve_latex_carets, latex_escape
 
 
 @pytest.mark.parametrize(('input', 'expected'), (
@@ -76,7 +76,7 @@ def test_resolve_carets(input, expected):
 
 def test_resolve_carets_raises():
     with pytest.raises(ValueError, match=re.escape("Too many '^^' sequences in latex source")):
-        sanitize_mathmode('^'*500 + 'a')
+        _resolve_latex_carets('^'*500 + 'a')
 
 
 @pytest.mark.parametrize(('input', 'expected'), (
