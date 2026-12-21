@@ -74,6 +74,11 @@ def test_resolve_carets(input, expected):
     assert _resolve_latex_carets(input) == expected
 
 
+def test_resolve_carets_raises():
+    with pytest.raises(ValueError, match=re.escape("Too many '^^' sequences in latex source")):
+        sanitize_mathmode('^'*500 + 'a')
+
+
 @pytest.mark.parametrize(('input', 'expected'), (
     ('\nplain text\n', 'plain text'),
     ('plain text with reserved characters &^{}', r'plain text with reserved characters \&\^{}\{\}'),
@@ -96,9 +101,3 @@ def test_convert_markdown_to_latex(input, expected):
     _latex_md = LaTeXExtension(configs={'apply_br': True})
     _latex_md.extendMarkdown(md, md.__dict__)
     assert md.convert(input) == expected
-
-
-def test_latex_carets():
-    assert sanitize_mathmode('^^aa') == 'ª'
-    with pytest.raises(ValueError, match=re.escape("Too many '^^' sequences in latex source")):
-        sanitize_mathmode('^'*500 + 'a')
