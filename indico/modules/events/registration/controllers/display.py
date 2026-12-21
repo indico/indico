@@ -481,6 +481,8 @@ class RHUploadRegistrationFile(UploadRegistrationFileMixin, InvitationMixin, RHR
             except Forbidden:
                 if not self.invitation or not self.invitation.skip_access_check:
                     raise
+        if not self.field.field_impl.is_file_field:
+            raise NotFound('Uploads are only possible for file fields')
 
 
 class RHUploadRegistrationPicture(UploadRegistrationPictureMixin, RHUploadRegistrationFile):
