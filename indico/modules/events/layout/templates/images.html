@@ -14,7 +14,7 @@
         {{ form_rows(form) }}
 
         {% call form_footer(attach_form) %}
-            <button class="i-button highlight js-dropzone-upload icon-upload right" data-disabled-until-change>
+            <button class="i-button highlight js-dropzone-upload icon-upload right" disabled>
                 {% trans %}Upload{% endtrans %}
             </button>
         {% endcall %}
@@ -27,6 +27,13 @@
         $(document).ready(function() {
             {% if not event.is_locked %}
                 var dropzone = Dropzone.forElement('#upload-images');
+
+                function handleDropzoneChange() {
+                    $('.js-dropzone-upload').prop('disabled', !dropzone.files.length);
+                }
+
+                dropzone.on('addedfile', handleDropzoneChange);
+                dropzone.on('removedfile', handleDropzoneChange);
 
                 dropzone.on("success", function(e, response) {
                     setTimeout(function() {

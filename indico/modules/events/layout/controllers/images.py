@@ -10,7 +10,7 @@ from io import BytesIO
 
 from flask import flash, render_template, request, session
 from PIL import Image
-from werkzeug.exceptions import Forbidden
+from werkzeug.exceptions import Forbidden, UnprocessableEntity
 
 from indico.core import signals
 from indico.core.db import db
@@ -44,8 +44,11 @@ class RHImages(RHManageImagesBase):
 
 class RHImageUpload(RHManageImagesBase):
     def _process(self):
-        files = request.files.getlist('image')
+        form = AddImagesForm()
+        if not form.validate_on_submit():
+            raise UnprocessableEntity('; '.join(form.error_list))
         num = 0
+        files = form.image.data
         for f in files:
             filename = secure_client_filename(f.filename)
             data = BytesIO()
@@ -65,7 +68,12 @@ class RHImageUpload(RHManageImagesBase):
                       .format(name=f.filename, type=image_type), 'error')
                 continue
             content_type = 'image/' + image_type
-            image = ImageFile(event=self.event, filename=filename, content_type=content_type)
+            image = ImageFile(
+                event=self.event,
+                filename=filename,
+                content_type=content_type,
+                is_restricted=form.is_restricted.data,
+            )
             image.save(data)
             num += 1
             db.session.flush()
