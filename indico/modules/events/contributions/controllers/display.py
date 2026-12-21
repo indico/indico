@@ -75,11 +75,11 @@ class RHContributionDisplayBase(RHDisplayEventBase):
     }
 
     def _can_view_unpublished(self):
-        return (self.event.can_manage(session.user, permission='contributions') or
-                self.contrib.is_user_associated(session.user))
+        """Override to skip the published access check."""
+        return False
 
     def _check_access(self):
-        if not self.contrib.can_access(session.user):
+        if not self.contrib.can_access(session.user, allow_unpublished=self._can_view_unpublished()):
             # perform event access check since it may send the user to the access key or registration page
             RHDisplayEventBase._check_access(self)
             raise Forbidden
