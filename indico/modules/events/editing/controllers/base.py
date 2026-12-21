@@ -111,8 +111,6 @@ class RHContributionEditableBase(TokenAccessMixin, RequireUserMixin, RHContribut
             RHContributionDisplayBase._check_access(self)
 
     def _can_view_unpublished(self):
-        if super()._can_view_unpublished():
-            return True
         return self.editable is not None and self.editable.can_see_timeline(session.user)
 
     @use_kwargs({
