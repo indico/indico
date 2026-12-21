@@ -96,12 +96,15 @@ class Paper(ProposalMixin):
         elif self.can_manage(user):
             return True
         match review_type:
-            case PaperReviewType.content.content:
+            case PaperReviewType.content:
                 return user in self.contribution.paper_content_reviewers
-            case PaperReviewType.content.layout:
+            case PaperReviewType.layout:
                 return user in self.contribution.paper_layout_reviewers
             case _:
-                return self.contribution.is_paper_reviewer(user)
+                return (
+                    user in self.contribution.paper_content_reviewers
+                    or user in self.contribution.paper_layout_reviewers
+                )
 
     def can_access_timeline(self, user):
         return (

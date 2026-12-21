@@ -549,9 +549,6 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
     def slug(self):
         return slugify(self.friendly_id, self.title, maxlen=30)
 
-    def is_paper_reviewer(self, user):
-        return user in self.paper_content_reviewers or user in self.paper_layout_reviewers
-
     def __repr__(self):
         return format_repr(self, 'id', is_deleted=False, _text=self.title)
 
