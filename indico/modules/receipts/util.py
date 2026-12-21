@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse, urlsplit
 
 import yaml
-from flask import current_app, g
+from flask import current_app, g, session
 from jinja2 import TemplateRuntimeError, Undefined
 from jinja2.exceptions import SecurityError, TemplateSyntaxError
 from jinja2.sandbox import SandboxedEnvironment
@@ -373,4 +373,8 @@ def get_event_attachment_images(event: Event) -> dict[str, Attachment]:
     all_attachments = attached_items.get('files', []).copy()
     for folder in attached_items.get('folders', []):
         all_attachments.extend(folder.attachments)
-    return {att.id: att for att in all_attachments if att.type == AttachmentType.file and att.file.is_image}
+    return {
+        att.id: att
+        for att in all_attachments
+        if att.type == AttachmentType.file and att.file.is_image and att.can_access(session.user)
+    }

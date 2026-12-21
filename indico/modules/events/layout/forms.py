@@ -213,7 +213,13 @@ class MenuPageForm(MenuUserEntryFormBase):
 
 
 class AddImagesForm(IndicoForm):
-    image = FileField('Image', multiple_files=True, accepted_file_types='image/jpeg,image/jpg,image/png,image/gif')
+    image = FileField('Image', [DataRequired()], multiple_files=True,
+                      accepted_file_types='image/jpeg,image/jpg,image/png,image/gif')
+    is_restricted = BooleanField(_('Restricted'), widget=SwitchWidget(),
+                                 description=_('Images used as logos, backgrounds, etc. must be public so anyone with '
+                                               'access to the event can access them. When images are used for other '
+                                               'purposes such as PDF document generation they should be restricted so '
+                                               'regular users cannot access them by guessing their URL.'))
 
 
 class CSSSelectionForm(IndicoForm):

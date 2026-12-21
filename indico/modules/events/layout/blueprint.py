@@ -6,7 +6,8 @@
 # LICENSE file for more details.
 
 from indico.modules.events.layout.compat import compat_image, compat_page
-from indico.modules.events.layout.controllers.images import RHImageDelete, RHImageDisplay, RHImages, RHImageUpload
+from indico.modules.events.layout.controllers.images import (RHImageDelete, RHImageDisplay, RHImages,
+                                                             RHImageToggleRestricted, RHImageUpload)
 from indico.modules.events.layout.controllers.layout import (RHLayoutCSSDelete, RHLayoutCSSDisplay, RHLayoutCSSPreview,
                                                              RHLayoutCSSSaveTheme, RHLayoutCSSUpload, RHLayoutEdit,
                                                              RHLayoutLogoDelete, RHLayoutLogoUpload,
@@ -44,7 +45,9 @@ _bp.add_url_rule('/logo', 'upload_logo', RHLayoutLogoUpload, methods=('POST',))
 _bp.add_url_rule('/logo', 'delete_logo', RHLayoutLogoDelete, methods=('DELETE',))
 _bp.add_url_rule('/images/', 'images', RHImages)
 _bp.add_url_rule('/images/upload', 'images_upload', RHImageUpload, methods=('POST',))
-_bp.add_url_rule('/images/<int:image_id>-<filename>', 'image_delete', RHImageDelete, methods=('DELETE',))
+_bp.add_url_rule('/images/<int:image_id>', 'image_delete', RHImageDelete, methods=('DELETE',))
+_bp.add_url_rule('/images/<int:image_id>/toggle-restricted', 'image_toggle_restricted',
+                 RHImageToggleRestricted, methods=('POST',))
 _bp.add_url_rule('!/event/<int:event_id>/<slug>.css', 'css_display', RHLayoutCSSDisplay)
 
 

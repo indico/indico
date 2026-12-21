@@ -28,6 +28,7 @@ Improvements
 - Clone the material package download permission when cloning an event with "ACLs and
   protection settings" enabled (:pr:`7992`)
 - Log newly sent agreement signature requests in the event log (:pr:`7990`)
+- Add option to make event images restricted (:pr:`8008`)
 
 Bugfixes
 ^^^^^^^^
@@ -60,6 +61,8 @@ Bugfixes
 - Only normalize URLs with filename slugs after a successful access check (:pr:`7994`)
 - Reject regform field conditions with empty value lists (:pr:`8006`)
 - Prevent session managers from creating top-level timetable entries (:pr:`8011`)
+- Do not offer access-restricted materials in PDF document generation managers who can
+  only manage registrations (:pr:`8008`)
 
 Accessibility
 ^^^^^^^^^^^^^
