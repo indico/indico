@@ -34,14 +34,17 @@ def _make_attachment(user, obj):
 
 
 @pytest.fixture
-def attachment_access_test_env(request_context, dummy_user, dummy_event, dummy_session, create_contribution):
+def attachment_access_test_env(request_context, dummy_user, dummy_event, dummy_session, create_contribution,
+                               create_subcontribution):
     session.set_session_user(dummy_user)
     session_contrib = create_contribution(dummy_event, 'Session Contrib', session=dummy_session)
     standalone_contrib = create_contribution(dummy_event, 'Standalone Contrib')
+    subcontrib = create_subcontribution(standalone_contrib, 'Subcontrib')
     event_attachment = _make_attachment(dummy_user, dummy_event)
     session_attachment = _make_attachment(dummy_user, dummy_session)
     session_contrib_attachment = _make_attachment(dummy_user, session_contrib)
     standalone_contrib_attachment = _make_attachment(dummy_user, standalone_contrib)
+    subcontrib_attachment = _make_attachment(dummy_user, subcontrib)
 
     rh = RHDownloadEventAttachment()
     rh.event = dummy_event
@@ -61,10 +64,12 @@ def attachment_access_test_env(request_context, dummy_user, dummy_event, dummy_s
         'session': dummy_session,
         'standalone_contrib': standalone_contrib,
         'session_contrib': session_contrib,
+        'subcontrib': subcontrib,
         'event_attachment': event_attachment,
         'session_attachment': session_attachment,
         'session_contrib_attachment': session_contrib_attachment,
         'standalone_contrib_attachment': standalone_contrib_attachment,
+        'subcontrib_attachment': subcontrib_attachment,
         'assert_access_check': staticmethod(assert_access_check),
     })
 
@@ -95,21 +100,28 @@ def test_access_checks(db, attachment_access_test_env, event_prot, session_prot,
     env.assert_access_check(env.session_attachment, 'session' in accessible)
     env.assert_access_check(env.standalone_contrib_attachment, 'standalone_contrib' in accessible)
     env.assert_access_check(env.session_contrib_attachment, 'session_contrib' in accessible)
+    env.assert_access_check(env.subcontrib_attachment, 'standalone_contrib' in accessible)
 
 
-@pytest.mark.parametrize('parent_deleted', ('event', 'session', 'standalone_contrib', 'session_contrib'))
+@pytest.mark.parametrize('parent_deleted', ('event', 'session', 'standalone_contrib', 'session_contrib', 'subcontrib'))
 @pytest.mark.parametrize('attachment_deleted', (None, 'self', 'folder'))
-def test_access_checks_deleted(db, attachment_access_test_env, parent_deleted, attachment_deleted):
+# XXX this does not work everywhere due to short-circuiting for admins - add `True` if we end up changing this
+@pytest.mark.parametrize('user_is_admin', (False,))
+def test_access_checks_deleted(db, dummy_user, attachment_access_test_env, parent_deleted, attachment_deleted,
+                               user_is_admin):
+    dummy_user.is_admin = user_is_admin
     env = attachment_access_test_env
     env.event.is_deleted = parent_deleted == 'event'
     env.session.is_deleted = parent_deleted == 'session'
     env.session_contrib.is_deleted = parent_deleted == 'session_contrib'
     env.standalone_contrib.is_deleted = parent_deleted == 'standalone_contrib'
+    env.subcontrib.is_deleted = parent_deleted == 'subcontrib'
     for attr in (
         'event_attachment',
         'session_attachment',
         'session_contrib_attachment',
         'standalone_contrib_attachment',
+        'subcontrib_attachment',
     ):
         getattr(env, attr).is_deleted = attachment_deleted == 'self'
         getattr(env, attr).folder.is_deleted = attachment_deleted == 'folder'
@@ -133,6 +145,13 @@ def test_access_checks_deleted(db, attachment_access_test_env, parent_deleted, a
         and not env.session.is_deleted
         and not env.session_contrib.is_deleted,
     )
+    env.assert_access_check(
+        env.subcontrib_attachment,
+        not attachment_deleted
+        and not env.event.is_deleted
+        and not env.standalone_contrib.is_deleted
+        and not env.subcontrib.is_deleted,
+    )
 
 
 @pytest.mark.parametrize('published', (True, False))
@@ -145,6 +164,7 @@ def test_access_checks_unpublished(db, attachment_access_test_env, published):
     env.assert_access_check(env.session_attachment, published)
     env.assert_access_check(env.standalone_contrib_attachment, published)
     env.assert_access_check(env.session_contrib_attachment, published)
+    env.assert_access_check(env.subcontrib_attachment, published)
 
 
 def test_self_protected(db, attachment_access_test_env):
@@ -153,11 +173,13 @@ def test_self_protected(db, attachment_access_test_env):
     env.session_attachment.protection_mode = ProtectionMode.protected
     env.standalone_contrib_attachment.protection_mode = ProtectionMode.protected
     env.session_contrib_attachment.protection_mode = ProtectionMode.protected
+    env.subcontrib_attachment.protection_mode = ProtectionMode.protected
     db.session.flush()
     env.assert_access_check(env.event_attachment, False)
     env.assert_access_check(env.session_attachment, False)
     env.assert_access_check(env.standalone_contrib_attachment, False)
     env.assert_access_check(env.session_contrib_attachment, False)
+    env.assert_access_check(env.subcontrib_attachment, False)
 
 
 def test_access_key(db, attachment_access_test_env):
@@ -169,6 +191,7 @@ def test_access_key(db, attachment_access_test_env):
     env.assert_access_check(env.session_attachment, False, AccessKeyRequired)
     env.assert_access_check(env.standalone_contrib_attachment, False, AccessKeyRequired)
     env.assert_access_check(env.session_contrib_attachment, False, AccessKeyRequired)
+    env.assert_access_check(env.subcontrib_attachment, False, AccessKeyRequired)
 
 
 def test_only_registered(db, dummy_regform, attachment_access_test_env):
@@ -182,3 +205,4 @@ def test_only_registered(db, dummy_regform, attachment_access_test_env):
     env.assert_access_check(env.session_attachment, False, RegistrationRequired)
     env.assert_access_check(env.standalone_contrib_attachment, False, RegistrationRequired)
     env.assert_access_check(env.session_contrib_attachment, False, RegistrationRequired)
+    env.assert_access_check(env.subcontrib_attachment, False, RegistrationRequired)
