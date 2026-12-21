@@ -219,6 +219,7 @@ class InternalSearch(IndicoSearchProvider):
     def search_events(self, q, user, page, category_id, admin_override_enabled):
         filters = [
             Event.title_matches(q),
+            db.func.coalesce(Event.visibility, -1) != 0,
             ~Event.is_deleted,
             ~Event.is_unlisted
         ]
@@ -260,6 +261,8 @@ class InternalSearch(IndicoSearchProvider):
         contrib_filters = [
             Contribution.title_matches(q) | Contribution.description_matches(q),
             ~Contribution.is_deleted,
+            Contribution.is_scheduled,
+            db.func.coalesce(Event.visibility, -1) != 0,
             ~Event.is_deleted,
             ~Event.is_unlisted
         ]
@@ -387,7 +390,7 @@ class InternalSearch(IndicoSearchProvider):
             AttachmentFolder.link_type != LinkType.category,
             db.or_(
                 AttachmentFolder.link_type != LinkType.event,
-                (~Event.is_deleted & ~Event.is_unlisted),
+                ((db.func.coalesce(Event.visibility, -1) != 0) & ~Event.is_deleted & ~Event.is_unlisted),
             ),
             db.or_(
                 AttachmentFolder.link_type != LinkType.contribution,
@@ -507,7 +510,7 @@ class InternalSearch(IndicoSearchProvider):
             ~EventNote.is_deleted,
             db.or_(
                 EventNote.link_type != LinkType.event,
-                (~Event.is_deleted & ~Event.is_unlisted)
+                ((db.func.coalesce(Event.visibility, -1) != 0) & ~Event.is_deleted & ~Event.is_unlisted)
             ),
             db.or_(
                 EventNote.link_type != LinkType.contribution,
