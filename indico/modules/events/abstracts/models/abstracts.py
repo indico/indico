@@ -517,6 +517,8 @@ class Abstract(ProposalMixin, ProposalRevisionMixin, DescriptionMixin, CustomFie
         return format_repr(self, 'id', 'event_id', is_deleted=False, _text=text_to_repr(self.title))
 
     def can_access(self, user):
+        if self.is_deleted:
+            return False
         if not user:
             return False
         if self.submitter == user:

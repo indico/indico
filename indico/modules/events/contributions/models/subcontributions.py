@@ -181,12 +181,24 @@ class SubContribution(SearchableTitleMixin, SearchableDescriptionMixin, Attached
         return format_repr(self, 'id', is_deleted=False, _text=self.title)
 
     def can_access(self, user, **kwargs):
-        return self.contribution.can_access(user, **kwargs)
+        if self.is_deleted:
+            return False
+        if (
+            not self.event.can_see_timetable_content(user)
+            and not self.is_user_associated(user)
+            and not self.can_manage(user, allow_admin=kwargs.get('allow_admin', True))
+        ):
+            return False
+        return self.contribution.can_access(user, **kwargs, allow_unpublished=True)
 
     def can_manage(self, user, permission=None, **kwargs):
+        if self.is_deleted:
+            return False
         return self.contribution.can_manage(user, permission=permission, **kwargs)
 
     def can_edit(self, user):
+        if self.is_deleted:
+            return False
         return self.contribution.can_edit(user)
 
     @materialize_iterable()

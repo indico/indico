@@ -252,7 +252,7 @@ class AttachmentPackageMixin(AttachmentPackageGeneratorMixin):
         return form
 
     def _load_session_data(self):
-        return [(sess.id, escape(sess.title)) for sess in self.event.sessions]
+        return [(sess.id, escape(sess.title)) for sess in self.event.sessions if sess.can_access(session.user)]
 
     def _load_contribution_data(self):
         def _format_contrib(contrib):
@@ -266,7 +266,8 @@ class AttachmentPackageMixin(AttachmentPackageGeneratorMixin):
 
         contribs = sorted((contrib for contrib in self.event.contributions if contrib.timetable_entry),
                           key=lambda c: natural_sort_key(c.title))
-        return [(contrib.id, escape(_format_contrib(contrib))) for contrib in contribs]
+        return [(contrib.id, escape(_format_contrib(contrib))) for contrib in contribs
+                if contrib.can_access(session.user)]
 
     def _iter_event_days(self):
         for day in self.event.iter_days():

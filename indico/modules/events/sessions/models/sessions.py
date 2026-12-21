@@ -219,6 +219,16 @@ class Session(DescriptionMixin, ColorMixin, ProtectionManagersMixin, LocationMix
     def __repr__(self):
         return format_repr(self, 'id', is_deleted=False, _text=self.title)
 
+    def can_access(self, user, allow_admin=True):
+        if self.is_deleted:
+            return False
+        if (
+            not self.event.can_see_timetable_content(user)
+            and not self.can_manage(user, 'coordinate', allow_admin=allow_admin)
+        ):
+            return False
+        return super().can_access(user, allow_admin=allow_admin)
+
     def can_manage_contributions(self, user, allow_admin=True):
         """Check whether a user can manage contributions within the session."""
         from indico.modules.events.sessions.util import session_coordinator_priv_enabled

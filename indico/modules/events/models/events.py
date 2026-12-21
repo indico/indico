@@ -766,7 +766,7 @@ class Event(SearchableTitleMixin, DescriptionMixin, LocationMixin, ProtectionMan
         return (
             self.type_ != EventType.conference
             or contribution_settings.get(self, 'published')
-            or self.can_manage(user, allow_admin=allow_admin)
+            or self.can_manage(user, permission='contributions', allow_admin=allow_admin)
         )
 
     def can_generate_attachment_package(self, user):

@@ -176,7 +176,7 @@ def get_linked_events(user, dt=None, limit=None, load_also=(), extra_options=())
                      Event.id.in_(links))
              .options(joinedload('series'),
                       joinedload('label'),
-                      load_only('id', 'category_id', 'title', 'start_dt', 'end_dt',
+                      load_only('id', 'category_id', 'title', 'start_dt', 'end_dt', 'is_deleted',
                                 'series_id', 'series_pos', 'series_count', 'label_id', 'label_message',
                                 *load_also),
                       *extra_options)
