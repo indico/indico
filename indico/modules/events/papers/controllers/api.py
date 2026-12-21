@@ -222,14 +222,13 @@ class RHCreateReview(RHPaperBase):
 
     def _check_access(self):
         RHPaperBase._check_access(self)
-
         if not is_type_reviewing_possible(self.event.cfp, self.type.instance):
             raise Forbidden(_('Reviewing is currently not possible'))
 
     def _check_paper_protection(self):
         if self.paper.last_revision.get_reviews(user=session.user, group=self.type.instance):
             return False
-        return self.paper.can_review(session.user, check_state=True)
+        return self.paper.can_review(session.user, check_state=True, review_type=self.type.instance)
 
     def _process_args(self):
         RHPaperBase._process_args(self)
@@ -253,7 +252,6 @@ class RHUpdateReview(RHPaperBase):
 
     def _check_access(self):
         RHPaperBase._check_access(self)
-
         if not is_type_reviewing_possible(self.event.cfp, self.review.type):
             raise Forbidden(_('Reviewing is currently not possible'))
 

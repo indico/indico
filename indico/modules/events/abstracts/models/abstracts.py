@@ -548,7 +548,7 @@ class Abstract(ProposalMixin, ProposalRevisionMixin, DescriptionMixin, CustomFie
         return any(track.can_manage(user, permission='convene', explicit_permission=True)
                    for track in self.reviewed_for_tracks)
 
-    def can_review(self, user, check_state=False):
+    def can_review(self, user, check_state=False, *, track=None):
         # The total number of tracks/events a user is a reviewer for (indico-wide)
         # is usually reasonably low so we just access the relationships instead of
         # sending a more specific query which would need to be cached to avoid
@@ -561,6 +561,8 @@ class Abstract(ProposalMixin, ProposalRevisionMixin, DescriptionMixin, CustomFie
             return False
         if self.event.can_manage(user, permission='review_all_abstracts', explicit_permission=True):
             return True
+        if track is not None:
+            return track.can_review_abstracts(user)
         return any(track.can_manage(user, permission='review', explicit_permission=True)
                    for track in self.reviewed_for_tracks)
 

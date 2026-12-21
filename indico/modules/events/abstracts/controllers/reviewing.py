@@ -140,7 +140,7 @@ class RHSubmitAbstractReview(RHAbstractBase):
     def _check_abstract_protection(self):
         if self.abstract.get_reviews(user=session.user, group=self.track):
             return False
-        return self.abstract.can_review(session.user, check_state=True)
+        return self.abstract.can_review(session.user, check_state=True, track=self.track)
 
     def _process_args(self):
         RHAbstractBase._process_args(self)
