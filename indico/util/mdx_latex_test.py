@@ -33,7 +33,7 @@ def test_escape(input, expected):
 @pytest.mark.parametrize(('input', 'expected'), (
     (r'\naughty', r'\protect $\\naughty$'),
     (r'\begin{naughty}', r'\protect $\\begin{naughty}$'),
-    (r'\begin{\input{/etc/passwd}}', r'\protect $\\begin{\\input{/etc/passwd}}$'),
+    (r'\begin{\naughty}', r'\protect $\\begin{\\naughty}$'),
     (r'\begin{equation}', r'\protect $\begin{equation}$'),
     (r'^^5cnaughty', r'\protect $\\naughty$'),
     ('^^\x1cnaughty', r'\protect $\\naughty$'),
