@@ -59,6 +59,7 @@ Bugfixes
 - Do not allow sending signup invitations without the signup link placeholder (:pr:`7990`)
 - Only normalize URLs with filename slugs after a successful access check (:pr:`7994`)
 - Reject regform field conditions with empty value lists (:pr:`8006`)
+- Prevent session managers from creating top-level timetable entries (:pr:`8011`)
 
 Accessibility
 ^^^^^^^^^^^^^
