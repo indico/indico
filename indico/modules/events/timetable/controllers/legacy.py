@@ -59,6 +59,11 @@ class RHLegacyTimetableAddEntryBase(RHManageTimetableBase):
             self.session_block = self.event.get_session_block(request.args['session_block_id'])
             if not self.session_block:
                 raise BadRequest
+        if self.session:
+            if not self.session_block:
+                raise BadRequest('Cannot create top-level entries from session timetable')
+            elif self.session_block.session != self.session:
+                raise BadRequest('Invalid session block id')
 
     def _get_form_defaults(self, **kwargs):
         location_parent = kwargs.pop('location_parent', None)
