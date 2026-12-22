@@ -48,6 +48,13 @@ class RHEditingUploadFile(UploadFileMixin, RHContributionEditableBase):
     SERVICE_ALLOWED = True
     EDITABLE_REQUIRED = False
 
+    def _check_access(self):
+        RHContributionEditableBase._check_access(self)
+        if self.editable and not self.editable.can_see_timeline(session.user):
+            raise Forbidden
+        if not self.editable and not self.contrib.can_submit_proceedings(session.user):
+            raise Forbidden
+
     def get_file_context(self):
         return 'event', self.event.id, 'editing', self.contrib.id, self.editable_type.name
 
