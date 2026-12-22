@@ -5,7 +5,7 @@ Changelog
 Version 3.3.15
 --------------
 
-*Unreleased*
+*Released on December 22, 2026*
 
 .. note::
 
