@@ -68,7 +68,7 @@ Bugfixes
 - Do not allow paper reviewers to submit/edit reviews of a type for which they are not
   the assigned reviewer (:pr:`8010`)
 - Do not allow submitters to download files from retracted editing revisions (:pr:`8010`)
-- Hide unpublished conference content in more places (:pr:`8004`, :pr:`8007`)
+- Hide unpublished conference content in more places (:pr:`8004`, :pr:`8007`, :pr:`8015`)
 
 Accessibility
 ^^^^^^^^^^^^^
