@@ -9,17 +9,17 @@
 # Adam Jenkins, 2024
 # SAITO Jun, 2025
 # Ajob Kustra, 2025
-# Ken <ken.oyama.nagasaki@gmail.com>, 2025
 # Martin Meadows, 2025
+# Ken <ken.oyama.nagasaki@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Indico 3.3.13-dev\n"
+"Project-Id-Version: Indico 3.3.15-dev\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-17 13:00+0200\n"
+"POT-Creation-Date: 2026-12-18 16:22+0100\n"
 "PO-Revision-Date: 2024-12-12 10:20+0000\n"
-"Last-Translator: Martin Meadows, 2025\n"
+"Last-Translator: Ken <ken.oyama.nagasaki@gmail.com>, 2026\n"
 "Language-Team: Japanese (Japan) (https://app.transifex.com/indico/teams/6478/ja_JP/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -211,7 +211,7 @@ msgstr "Indicoプロファイルを作成"
 #: indico/modules/auth/templates/accounts.html
 #: indico/modules/auth/templates/link_identity.html
 #: indico/modules/auth/templates/register_verify.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/abstracts/controllers/abstract_list.py
 #: indico/modules/events/abstracts/templates/display/submission.html
@@ -561,17 +561,17 @@ msgstr "カテゴリをお気に入りに追加する（このカテゴリのイ
 msgid "Delete category from favorites."
 msgstr "カテゴリーをブックマークから削除"
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 msgid "This action is irreversible"
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #, python-brace-format
 msgid "Are you sure you want to delete {recordName}?"
 msgstr ""
 
 #: indico/modules/categories/templates/management/settings.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/layout/templates/layout_conference.html
 #: indico/modules/events/management/templates/_action_menu.html
@@ -2578,6 +2578,11 @@ msgstr "査読を変更"
 msgid "Submit review"
 msgstr "審査結果を送信"
 
+#: indico/modules/events/papers/client/js/components/Paper.jsx
+#, python-brace-format
+msgid "The Peer Review has been limited to {rounds} rounds of evaluation."
+msgstr ""
+
 #: indico/modules/events/papers/__init__.py
 #: indico/modules/events/papers/client/js/components/Paper.jsx
 msgid "Peer Reviewing"
@@ -3954,6 +3959,7 @@ msgstr "ファイル"
 msgid "Single Choice"
 msgstr "単一選択"
 
+#: indico/modules/events/contributions/contrib_fields.py
 #: indico/modules/events/registration/client/js/form/fields/registry.js
 msgid "Multiple Choice"
 msgstr "複数選択"
@@ -6917,6 +6923,7 @@ msgstr "ノート"
 #: indico/modules/categories/templates/management/content.html
 #: indico/modules/search/client/js/components/SearchApp.jsx
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Categories"
 msgstr "カテゴリー"
 
@@ -7124,7 +7131,7 @@ msgstr ""
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Block {first_name}"
-msgstr ""
+msgstr "{first_name} をブロック"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 msgid "Block User"
@@ -7141,7 +7148,7 @@ msgstr "ユーザーのブロックを解除します"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Enter a JSON object"
-msgstr ""
+msgstr "JSONオブジェクトを入力"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Street"
@@ -7213,11 +7220,13 @@ msgid "Are you sure you want to delete the affiliation {affiliation}?"
 msgstr ""
 
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Events at hand"
 msgstr "最近の関連するイベント"
 
 #: indico/modules/attachments/controllers/event_package.py
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Everything"
 msgstr "全て"
 
@@ -7239,7 +7248,7 @@ msgstr "リンクをクリップボードにコピー"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Download QR code"
-msgstr ""
+msgstr "QRコードをダウンロード"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 #, python-brace-format
@@ -7248,7 +7257,7 @@ msgstr ""
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Show QR code"
-msgstr ""
+msgstr "QRコードを表示"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Google Calendar"
@@ -7325,7 +7334,7 @@ msgstr "所属を選択するか、自分で追加する"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "Select an affiliation"
-msgstr ""
+msgstr "所属を選択"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "Search an affiliation or enter one manually"
@@ -7333,7 +7342,7 @@ msgstr "所属を検索する、または手動で入力する"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "Search an affiliation"
-msgstr ""
+msgstr "所属を検索"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "You entered this option manually"
@@ -7709,7 +7718,7 @@ msgstr "ログアウト"
 #: indico/web/client/js/react/components/WTFDateTimeField.jsx
 #: indico/web/client/js/react/components/WTFOccurrencesField.jsx
 msgid "The entered date is invalid."
-msgstr ""
+msgstr "入力した日付は無効です。"
 
 #: indico/web/client/js/react/components/WTFDateField.jsx
 msgid "Clear date"
@@ -7799,7 +7808,7 @@ msgstr "{size} MB"
 
 #: indico/web/client/js/react/components/files/FileArea.jsx
 msgid "There were some problems with your file"
-msgstr ""
+msgstr "ファイルに問題がありました"
 
 #: indico/web/client/js/react/components/files/FileArea.jsx
 msgid "Drag file(s) here"
@@ -7861,7 +7870,7 @@ msgstr "ファイル名パターン: {pattern}"
 #: indico/web/client/js/react/components/files/FileManager/index.jsx
 #, python-brace-format
 msgid "Total attachment size ({current} MB) exceeds the {limit} MB limit"
-msgstr ""
+msgstr "添付の合計サイズ ({current} MB) が上限である {limit} MB を越えました"
 
 #: indico/web/client/js/react/components/files/FileManager/index.jsx
 #: indico/web/client/js/react/components/files/SingleFileManager.jsx
@@ -9421,6 +9430,10 @@ msgstr "APIキーをブロック"
 #: indico/modules/api/templates/user_profile.html
 msgid "This is the list of old keys associated with this user."
 msgstr "このユーザーに関連する古いキーのリストです。"
+
+#: indico/modules/api/templates/user_profile.html
+msgid "This API key has been blocked.."
+msgstr ""
 
 #: indico/modules/api/templates/user_profile.html
 msgid "never used"
@@ -11844,6 +11857,10 @@ msgid "Support email"
 msgstr "サポートの電子メール"
 
 #: indico/modules/core/templates/admin/settings.html
+msgid "Support URL"
+msgstr ""
+
+#: indico/modules/core/templates/admin/settings.html
 msgid "No-reply email"
 msgstr "No-reply の電子メール"
 
@@ -13617,6 +13634,7 @@ msgstr "トラック無し"
 
 #: indico/modules/events/abstracts/notifications.py
 #: indico/modules/events/abstracts/templates/management/_notification_tpl_list.html
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "in"
 msgstr "イン"
 
@@ -13863,6 +13881,7 @@ msgstr ""
 "以下の設定を変更しても、LaTeXファイルのみに影響し、アブストラクト集自体には影響しないことにご注意ください。自分で再構築し、新バージョンをアップロードする必要があります。"
 
 #: indico/modules/events/abstracts/controllers/boa.py
+#: indico/modules/events/sessions/controllers/display.py
 #: indico/modules/events/timetable/controllers/display.py
 msgid "The contributions of this event have not been published yet"
 msgstr "本イベントの投稿はまだ公開されていません"
@@ -15307,6 +15326,7 @@ msgid "Warning: this email address will be able to sign the agreement!"
 msgstr "注意: このメールアドレスで同意に署名できるようになります。"
 
 #: indico/modules/events/agreements/forms.py
+#: indico/modules/events/persons/controllers.py
 #: indico/modules/events/registration/forms.py indico/util/marshmallow.py
 #, python-brace-format
 msgid "Missing placeholders: {}"
@@ -18416,6 +18436,26 @@ msgid "Keep papers hidden from participants even after they've been accepted."
 msgstr "論文がアクセプトされた後も、参加者には非公開として維持します。"
 
 #: indico/modules/events/papers/forms.py
+msgid "Limit review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"Restrict the amount of review cycles where the author can be asked to make "
+"changes to their paper."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid "Max. review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"The max number of review cycles after which a paper needs to be accepted or "
+"rejected."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
 msgid ""
 "These users may always submit papers, even outside the regular submission "
 "period."
@@ -20145,8 +20185,8 @@ msgstr ""
 #: indico/modules/events/registration/forms.py
 msgid ""
 "If enabled, modifying a registration resets its approval status back to "
-"pending. Only applies to modifications made by the registrant, not by a "
-"manager."
+"pending, unless it is modified from the management area by a manager who can"
+" moderate registrations."
 msgstr ""
 
 #: indico/modules/events/registration/forms.py
@@ -20199,6 +20239,16 @@ msgstr "修正が許可されています"
 #: indico/modules/events/registration/forms.py
 msgid "Will users be able to modify their data? When?"
 msgstr "ユーザーが登録情報をいつまで変更できるか"
+
+#: indico/modules/events/registration/forms.py
+msgid "Withdrawal allowed"
+msgstr ""
+
+#: indico/modules/events/registration/forms.py
+msgid ""
+"Allow withdrawing a registration outside the configured modification period."
+" Note that paid registrations can never be withdrawn by a participant."
+msgstr ""
 
 #: indico/modules/events/registration/forms.py
 msgid "Publish number of registrations"
@@ -20830,6 +20880,11 @@ msgstr "登録を取り下げました。"
 msgid "You declined the invitation to register."
 msgstr "あなたは登録への招待を辞退しました。"
 
+#: indico/modules/events/registration/controllers/management/__init__.py
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "You are not authorized to manage this registration."
+msgstr ""
+
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "There is already a field in this section with the same title."
 msgstr ""
@@ -21023,6 +21078,10 @@ msgstr[0] "{num}件の登録が削除されました。"
 #: indico/modules/events/registration/templates/management/regform_reglist.html
 msgid "Registration is disabled due to an expired retention period"
 msgstr "期限切れのため、登録は無効になりました"
+
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "The registration was created and is awaiting approval."
+msgstr ""
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 msgid "The registration was created."
@@ -21389,6 +21448,12 @@ msgstr "閉じる"
 msgid "Closes"
 msgstr "閉じる"
 
+#: indico/modules/events/registration/templates/display/_regform_info.html
+msgid ""
+"If you modify this registration, it needs to be approved again by the event "
+"organizer."
+msgstr ""
+
 #: indico/modules/events/registration/templates/display/_regform_invitation_info.html
 msgid ""
 "You have been invited to register for this event. If you do not wish to "
@@ -21711,8 +21776,13 @@ msgid "Log in to proceed"
 msgstr "ログインして先に進む"
 
 #: indico/modules/events/registration/templates/display/regform_display.html
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid "Participation in this event is moderated"
 msgstr "このイベントへの参加は承認制です"
+
+#: indico/modules/events/registration/templates/display/regform_display.html
+msgid "The organizers will have to approve this registration."
+msgstr ""
 
 #: indico/modules/events/registration/templates/display/regform_display.html
 msgid "The organizers will have to approve your application."
@@ -21744,12 +21814,6 @@ msgstr "最大登録者数に達しました"
 #: indico/modules/events/registration/templates/display/regform_list.html
 msgid "No registration forms available for this event"
 msgstr "このイベントには、登録フォームがありません"
-
-#: indico/modules/events/registration/templates/display/registration_modify.html
-msgid ""
-"If you modify this registration, it needs to be approved again by the event "
-"organizer."
-msgstr ""
 
 #: indico/modules/events/registration/templates/display/registration_modify.html
 msgid "Skip to registration form"
@@ -22926,6 +22990,10 @@ msgstr "%(places)s席空きあり"
 #: indico/modules/events/registration/templates/management/regform_stats.html
 msgid "Registrants per country"
 msgstr "国別登録者"
+
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
+msgid "The organizers will have to approve these registrations."
+msgstr ""
 
 #: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid ""
@@ -27382,7 +27450,7 @@ msgstr "サイト管理者"
 msgid "Affiliations"
 msgstr ""
 
-#: indico/modules/users/__init__.py
+#: indico/modules/users/__init__.py indico/modules/users/controllers.py
 #: indico/modules/users/templates/dashboard.html
 msgid "Dashboard"
 msgstr "ダッシュボード"
@@ -30274,6 +30342,10 @@ msgstr "{1} 件中{0}件を表示しています。"
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "There are no results."
 msgstr "結果はありません。"
+
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
+msgid "Make the search more specific for more accurate results"
+msgstr ""
 
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "Clear search"

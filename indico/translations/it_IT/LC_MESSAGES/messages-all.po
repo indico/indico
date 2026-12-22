@@ -15,9 +15,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Indico 3.3.13-dev\n"
+"Project-Id-Version: Indico 3.3.15-dev\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-17 13:00+0200\n"
+"POT-Creation-Date: 2026-12-18 16:22+0100\n"
 "PO-Revision-Date: 2024-12-12 10:20+0000\n"
 "Last-Translator: Tomáš Roun <tomas.roun8@gmail.com>, 2026\n"
 "Language-Team: Italian (Italy) (https://app.transifex.com/indico/teams/6478/it_IT/)\n"
@@ -219,7 +219,7 @@ msgstr "Crea il mio profilo Indico"
 #: indico/modules/auth/templates/accounts.html
 #: indico/modules/auth/templates/link_identity.html
 #: indico/modules/auth/templates/register_verify.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/abstracts/controllers/abstract_list.py
 #: indico/modules/events/abstracts/templates/display/submission.html
@@ -571,17 +571,17 @@ msgstr ""
 msgid "Delete category from favorites."
 msgstr "Elimina la categoria dai Preferiti."
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 msgid "This action is irreversible"
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #, python-brace-format
 msgid "Are you sure you want to delete {recordName}?"
 msgstr ""
 
 #: indico/modules/categories/templates/management/settings.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/layout/templates/layout_conference.html
 #: indico/modules/events/management/templates/_action_menu.html
@@ -2695,6 +2695,11 @@ msgstr "Cambiare la revisione"
 msgid "Submit review"
 msgstr "Invia recensione"
 
+#: indico/modules/events/papers/client/js/components/Paper.jsx
+#, python-brace-format
+msgid "The Peer Review has been limited to {rounds} rounds of evaluation."
+msgstr ""
+
 #: indico/modules/events/papers/__init__.py
 #: indico/modules/events/papers/client/js/components/Paper.jsx
 msgid "Peer Reviewing"
@@ -4149,6 +4154,7 @@ msgstr "File"
 msgid "Single Choice"
 msgstr "Scelta unica"
 
+#: indico/modules/events/contributions/contrib_fields.py
 #: indico/modules/events/registration/client/js/form/fields/registry.js
 msgid "Multiple Choice"
 msgstr "Scelta multipla"
@@ -7336,6 +7342,7 @@ msgstr "Note"
 #: indico/modules/categories/templates/management/content.html
 #: indico/modules/search/client/js/components/SearchApp.jsx
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Categories"
 msgstr "Categorie"
 
@@ -7641,11 +7648,13 @@ msgid "Are you sure you want to delete the affiliation {affiliation}?"
 msgstr ""
 
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Events at hand"
 msgstr "Eventi in corso"
 
 #: indico/modules/attachments/controllers/event_package.py
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Everything"
 msgstr "Tutto"
 
@@ -9964,6 +9973,10 @@ msgstr "Blocca chiave API"
 #: indico/modules/api/templates/user_profile.html
 msgid "This is the list of old keys associated with this user."
 msgstr "Elenco delle vecchie chiavi associate a questo utente."
+
+#: indico/modules/api/templates/user_profile.html
+msgid "This API key has been blocked.."
+msgstr ""
 
 #: indico/modules/api/templates/user_profile.html
 msgid "never used"
@@ -12561,6 +12574,10 @@ msgid "Support email"
 msgstr "Email di supporto"
 
 #: indico/modules/core/templates/admin/settings.html
+msgid "Support URL"
+msgstr ""
+
+#: indico/modules/core/templates/admin/settings.html
 msgid "No-reply email"
 msgstr "Email no-reply"
 
@@ -14416,6 +14433,7 @@ msgstr "nessuna track"
 
 #: indico/modules/events/abstracts/notifications.py
 #: indico/modules/events/abstracts/templates/management/_notification_tpl_list.html
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "in"
 msgstr "in"
 
@@ -14690,6 +14708,7 @@ msgstr ""
 "versione."
 
 #: indico/modules/events/abstracts/controllers/boa.py
+#: indico/modules/events/sessions/controllers/display.py
 #: indico/modules/events/timetable/controllers/display.py
 msgid "The contributions of this event have not been published yet"
 msgstr "Gli atti di questo evento non sono stati ancora pubblicati"
@@ -16229,6 +16248,7 @@ msgid "Warning: this email address will be able to sign the agreement!"
 msgstr "Attenzione: questo indirizzo e-mail è in grado di firmare l'accordo!"
 
 #: indico/modules/events/agreements/forms.py
+#: indico/modules/events/persons/controllers.py
 #: indico/modules/events/registration/forms.py indico/util/marshmallow.py
 #, python-brace-format
 msgid "Missing placeholders: {}"
@@ -19578,6 +19598,26 @@ msgid "Keep papers hidden from participants even after they've been accepted."
 msgstr "Nascondi i paper ai partecipanti anche dopo che sono stati accettati."
 
 #: indico/modules/events/papers/forms.py
+msgid "Limit review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"Restrict the amount of review cycles where the author can be asked to make "
+"changes to their paper."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid "Max. review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"The max number of review cycles after which a paper needs to be accepted or "
+"rejected."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
 msgid ""
 "These users may always submit papers, even outside the regular submission "
 "period."
@@ -21474,8 +21514,8 @@ msgstr ""
 #: indico/modules/events/registration/forms.py
 msgid ""
 "If enabled, modifying a registration resets its approval status back to "
-"pending. Only applies to modifications made by the registrant, not by a "
-"manager."
+"pending, unless it is modified from the management area by a manager who can"
+" moderate registrations."
 msgstr ""
 
 #: indico/modules/events/registration/forms.py
@@ -21533,6 +21573,16 @@ msgstr "Modifica consentita"
 #: indico/modules/events/registration/forms.py
 msgid "Will users be able to modify their data? When?"
 msgstr "Gli utenti saranno in grado di modificare i propri dati? Quando? "
+
+#: indico/modules/events/registration/forms.py
+msgid "Withdrawal allowed"
+msgstr ""
+
+#: indico/modules/events/registration/forms.py
+msgid ""
+"Allow withdrawing a registration outside the configured modification period."
+" Note that paid registrations can never be withdrawn by a participant."
+msgstr ""
 
 #: indico/modules/events/registration/forms.py
 msgid "Publish number of registrations"
@@ -22231,6 +22281,11 @@ msgstr "La tua iscrizione è stata annullata"
 msgid "You declined the invitation to register."
 msgstr "Hai rifiutato l'invito a iscriversi."
 
+#: indico/modules/events/registration/controllers/management/__init__.py
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "You are not authorized to manage this registration."
+msgstr ""
+
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "There is already a field in this section with the same title."
 msgstr ""
@@ -22438,6 +22493,10 @@ msgstr[2] "{num} iscrizioni sono state eliminate."
 msgid "Registration is disabled due to an expired retention period"
 msgstr ""
 "L'iscrizione è disabilitato a causa di un periodo di conservazione scaduto."
+
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "The registration was created and is awaiting approval."
+msgstr ""
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 msgid "The registration was created."
@@ -22837,6 +22896,12 @@ msgstr "Chiuso"
 msgid "Closes"
 msgstr "Chiude"
 
+#: indico/modules/events/registration/templates/display/_regform_info.html
+msgid ""
+"If you modify this registration, it needs to be approved again by the event "
+"organizer."
+msgstr ""
+
 #: indico/modules/events/registration/templates/display/_regform_invitation_info.html
 msgid ""
 "You have been invited to register for this event. If you do not wish to "
@@ -23182,8 +23247,13 @@ msgid "Log in to proceed"
 msgstr "Effettuare il login per procedere"
 
 #: indico/modules/events/registration/templates/display/regform_display.html
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid "Participation in this event is moderated"
 msgstr "La partecipazione a questo evento è moderata"
+
+#: indico/modules/events/registration/templates/display/regform_display.html
+msgid "The organizers will have to approve this registration."
+msgstr ""
 
 #: indico/modules/events/registration/templates/display/regform_display.html
 msgid "The organizers will have to approve your application."
@@ -23215,12 +23285,6 @@ msgstr "Raggiunto il numero massimo di iscrizioni."
 #: indico/modules/events/registration/templates/display/regform_list.html
 msgid "No registration forms available for this event"
 msgstr "Non sono disponibili moduli di iscrizione per questo evento"
-
-#: indico/modules/events/registration/templates/display/registration_modify.html
-msgid ""
-"If you modify this registration, it needs to be approved again by the event "
-"organizer."
-msgstr ""
 
 #: indico/modules/events/registration/templates/display/registration_modify.html
 msgid "Skip to registration form"
@@ -24510,6 +24574,10 @@ msgstr "%(places)s posti disponibili"
 #: indico/modules/events/registration/templates/management/regform_stats.html
 msgid "Registrants per country"
 msgstr "Iscritti per paese"
+
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
+msgid "The organizers will have to approve these registrations."
+msgstr ""
 
 #: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid ""
@@ -29243,7 +29311,7 @@ msgstr "Amministratori"
 msgid "Affiliations"
 msgstr ""
 
-#: indico/modules/users/__init__.py
+#: indico/modules/users/__init__.py indico/modules/users/controllers.py
 #: indico/modules/users/templates/dashboard.html
 msgid "Dashboard"
 msgstr "Dashboard"
@@ -32334,6 +32402,10 @@ msgstr "Visualizzati {0} di {1} risultati."
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "There are no results."
 msgstr "Nessun risultato trovato. "
+
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
+msgid "Make the search more specific for more accurate results"
+msgstr ""
 
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "Clear search"

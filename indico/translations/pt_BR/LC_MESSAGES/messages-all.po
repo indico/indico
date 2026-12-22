@@ -6,19 +6,19 @@
 # Translators:
 # Adrian, 2024
 # Duarte Galvão, 2024
-# Andre Garcia <sambombe@gmail.com>, 2024
 # Fernanda Paulo Ramos <fernanda.ramos+transifex@gmail.com>, 2025
 # Ajob Kustra, 2025
 # Sedir G. Morais <philippi.sedir@gmail.com>, 2025
+# Andre Garcia <sambombe@gmail.com>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Indico 3.3.13-dev\n"
+"Project-Id-Version: Indico 3.3.15-dev\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-17 13:00+0200\n"
+"POT-Creation-Date: 2026-12-18 16:22+0100\n"
 "PO-Revision-Date: 2024-12-12 10:20+0000\n"
-"Last-Translator: Sedir G. Morais <philippi.sedir@gmail.com>, 2025\n"
+"Last-Translator: Andre Garcia <sambombe@gmail.com>, 2026\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/indico/teams/6478/pt_BR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -218,7 +218,7 @@ msgstr "Criar meu perfil Indico"
 #: indico/modules/auth/templates/accounts.html
 #: indico/modules/auth/templates/link_identity.html
 #: indico/modules/auth/templates/register_verify.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/abstracts/controllers/abstract_list.py
 #: indico/modules/events/abstracts/templates/display/submission.html
@@ -570,17 +570,17 @@ msgstr ""
 msgid "Delete category from favorites."
 msgstr "Apagar categoria dos favoritos."
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 msgid "This action is irreversible"
-msgstr ""
+msgstr "Esta ação é irreversível"
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #, python-brace-format
 msgid "Are you sure you want to delete {recordName}?"
-msgstr ""
+msgstr "Você tem certeza que quer apagar {recordName} ?"
 
 #: indico/modules/categories/templates/management/settings.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/layout/templates/layout_conference.html
 #: indico/modules/events/management/templates/_action_menu.html
@@ -866,12 +866,16 @@ msgid ""
 "There are publishable file types that will not be displayed due to the 'Hide"
 " Accepted' setting being enabled."
 msgstr ""
+"Existem tipos de arquivos que podem ser publicados, mas que não serão "
+"exibidos devido à configuração “Ocultar aceitos” estar ativada."
 
 #: indico/modules/events/client/js/reviewing/file_types/FileTypeManager.tsx
 msgid ""
 "No file types will be shown as there are no publishable file types and the "
 "'Hide Accepted' setting is disabled."
 msgstr ""
+"Nenhum tipo de arquivo será exibido, pois não há tipos de arquivo que possam"
+" ser publicados e a configuração “Ocultar aceitos” está desativada."
 
 #: indico/modules/events/client/js/reviewing/file_types/FileTypeManager.tsx
 #: indico/modules/events/client/js/reviewing/file_types/FileTypeModal.jsx
@@ -995,7 +999,7 @@ msgstr "Se os arquivos deste tipo podem ser publicados"
 
 #: indico/modules/events/contributions/client/js/ContributionList.tsx
 msgid "Not Scheduled"
-msgstr ""
+msgstr "Sem data marcada"
 
 #: indico/modules/events/abstracts/fields.py
 #: indico/modules/events/contributions/client/js/MyContributions.tsx
@@ -1065,15 +1069,15 @@ msgstr "Editar contribuição"
 
 #: indico/modules/events/contributions/client/js/MyContributions.tsx
 msgid "There are no contributions linked to your Indico profile."
-msgstr ""
+msgstr "Não há contribuições associadas ao seu perfil no Indico."
 
 #: indico/modules/events/contributions/client/js/MyTimetable.tsx
 msgid "There are no contributions in your timetable."
-msgstr ""
+msgstr "Não há contribuições em seu cronograma."
 
 #: indico/modules/events/contributions/client/js/MyTimetable.tsx
 msgid "You have not added any contributions to your timetable."
-msgstr ""
+msgstr "Você não adicionou nenhuma atividade ao seu cronograma."
 
 #: indico/modules/events/contributions/client/js/PublicationButton.jsx
 #: indico/modules/events/contributions/client/js/PublicationModal.jsx
@@ -1186,10 +1190,11 @@ msgstr "Rascunho"
 #: indico/modules/events/contributions/client/js/ScheduleContributionIcon.tsx
 msgid "This contribution has been added to your timetable. Click to remove."
 msgstr ""
+"Esta contribuição foi adicionada ao seu cronograma. Clique para removê-la."
 
 #: indico/modules/events/contributions/client/js/ScheduleContributionIcon.tsx
 msgid "Add this contribution to your timetable."
-msgstr ""
+msgstr "Incluir essa contribuição ao seu cronograma."
 
 #: indico/core/db/sqlalchemy/links.py
 #: indico/modules/attachments/controllers/management/base.py
@@ -1378,7 +1383,7 @@ msgstr "Apagar pôster"
 
 #: indico/modules/events/editing/client/js/editing/timeline/DeleteEditable.jsx
 msgid "This operation is not reversible. Are you sure you want to proceed?"
-msgstr ""
+msgstr "Esta operação não é reversível. Tem certeza deseja continuar?"
 
 #: indico/modules/events/editing/client/js/editing/timeline/FileDisplay/index.jsx
 msgid "This file was modified since the last revision."
@@ -1391,7 +1396,7 @@ msgstr "O arquivo foi adicionado desde sua última revisão."
 #: indico/modules/events/editing/client/js/editing/timeline/FileDisplay/index.jsx
 #, python-brace-format
 msgid "{filename} (uploaded on {date})"
-msgstr ""
+msgstr "{filename} (publicado em {date})"
 
 #: indico/modules/events/editing/client/js/editing/timeline/FileDisplay/index.jsx
 msgid "No files uploaded"
@@ -1406,15 +1411,17 @@ msgid ""
 "You haven't assigned this editable to yourself. Are you sure you want to "
 "download it anyway?"
 msgstr ""
+"Você não atribuiu este item editável a si mesmo. você tem certeza Deseja "
+"baixá-lo mesmo assim?"
 
 #: indico/modules/events/editing/client/js/editing/timeline/FileDisplay/index.jsx
 msgid "Download anyway"
-msgstr ""
+msgstr "Baixar mesmo assim"
 
 #: indico/modules/events/editing/client/js/editing/timeline/ResetReview.jsx
 #: indico/modules/events/editing/client/js/editing/timeline/ReviewForm.jsx
 msgid "This timeline is outdated. Please refresh the page."
-msgstr ""
+msgstr "Esta linha do tempo está desatualizada. Atualize a página."
 
 #: indico/modules/events/editing/client/js/editing/timeline/ResetReview.jsx
 msgid "Undo review"
@@ -1428,7 +1435,7 @@ msgstr "Desfazer"
 
 #: indico/modules/events/editing/client/js/editing/timeline/ResetReview.jsx
 msgid "Are you sure you want to undo the review?"
-msgstr ""
+msgstr "Você tem certeza que quer desfazer a avaliação?"
 
 #: indico/modules/events/editing/client/js/editing/timeline/ReviewComment.jsx
 #: indico/modules/rb/client/js/common/bookings/BookingEdit.jsx
@@ -1458,15 +1465,15 @@ msgstr "Adicionar arquivos"
 
 #: indico/modules/events/editing/client/js/editing/timeline/ReviewTags.jsx
 msgid "No tags"
-msgstr ""
+msgstr "Sem tags"
 
 #: indico/modules/events/editing/client/js/editing/timeline/ReviewTags.jsx
 msgid "Save tags"
-msgstr ""
+msgstr "Salvar tags"
 
 #: indico/modules/events/editing/client/js/editing/timeline/ReviewTags.jsx
 msgid "Edit tags"
-msgstr ""
+msgstr "Editar tags"
 
 #: indico/modules/events/editing/client/js/editing/timeline/StateIndicator.jsx
 msgid "Unknown"
@@ -1552,7 +1559,7 @@ msgstr "Esta revisão foi retirada pelo editor."
 
 #: indico/modules/events/editing/client/js/editing/timeline/index.jsx
 msgid "This timeline has been updated"
-msgstr ""
+msgstr "Esta linha do tempo foi atualizada"
 
 #: indico/modules/events/editing/client/js/editing/timeline/index.jsx
 #, python-brace-format
@@ -1599,12 +1606,17 @@ msgid_plural ""
 "Required files are missing. Please upload files of the following types: "
 "{types}"
 msgstr[0] ""
+"Faltam os arquivos necessários. Por favor, envie um arquivo ` {types} `."
 msgstr[1] ""
+"Faltam os arquivos necessários. Por favor, envie arquivos dos seguintes "
+"tipos: {types}"
 msgstr[2] ""
+"Faltam os arquivos necessários. Por favor, envie arquivos dos seguintes "
+"tipos: {types}"
 
 #: indico/modules/events/editing/client/js/editing/timeline/judgment/UpdateFilesBox.jsx
 msgid "Required file types are missing."
-msgstr ""
+msgstr "Faltam os tipos de arquivo exigidos."
 
 #: indico/modules/events/editing/client/js/editing/timeline/util.js
 #, python-brace-format
@@ -2071,23 +2083,28 @@ msgstr "Forçar atribuições"
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableList.jsx
 msgid "Accept latest revision"
-msgstr ""
+msgstr "Aceitar a revisão mais recente"
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableList.jsx
 msgid "Reject latest revision"
-msgstr ""
+msgstr "Rejeitar a revisão mais recente"
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableList.jsx
 msgid "All editables were skipped due to their status."
-msgstr ""
+msgstr "Todos os campos editáveis foram ignorados devido ao seu status."
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableList.jsx
 #, python-brace-format
 msgid "You are about to apply a judgment to {numEditables} editable."
 msgid_plural "You are about to apply a judgment to {numEditables} editables."
 msgstr[0] ""
+"Você está prestes a aplicar um critério ao arquivo editável {numEditables}."
 msgstr[1] ""
+"Você está prestes a aplicar um critério aos campos editáveis d "
+"{numEditables}."
 msgstr[2] ""
+"Você está prestes a aplicar um critério aos campos editáveis  "
+"{numEditables}."
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableList.jsx
 #, python-brace-format
@@ -2095,12 +2112,15 @@ msgid "{numSkipped} editable will be skipped because of its current status."
 msgid_plural ""
 "{numSkipped} editables will be skipped because of their current status."
 msgstr[0] ""
+"{numSkipped} O item editável será ignorado devido ao seu status atual."
 msgstr[1] ""
+"{numSkipped} Os itens editáveis serão ignorados devido ao seu status atual."
 msgstr[2] ""
+"{numSkipped} itens editáveis serão ignorados devido ao seu status atual."
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableList.jsx
 msgid "Leave a comment for the authors..."
-msgstr ""
+msgstr "Deixe um comentário para os autores..."
 
 #: indico/modules/events/editing/client/js/management/editable_type/EditableTypeDashboard.jsx
 msgid "Send emails to the editing team"
@@ -2694,6 +2714,11 @@ msgstr "Alterar revisão"
 msgid "Submit review"
 msgstr "Enviar revisão"
 
+#: indico/modules/events/papers/client/js/components/Paper.jsx
+#, python-brace-format
+msgid "The Peer Review has been limited to {rounds} rounds of evaluation."
+msgstr ""
+
 #: indico/modules/events/papers/__init__.py
 #: indico/modules/events/papers/client/js/components/Paper.jsx
 msgid "Peer Reviewing"
@@ -3155,9 +3180,9 @@ msgstr "Exibir minha participação para todos que podem ver este evento"
 #, python-brace-format
 msgid "You are about to send {numInvitations} invitation."
 msgid_plural "You are about to send {numInvitations} invitations."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Você está prestes a enviar um convite par {numInvitations}."
+msgstr[1] "Você está prestes a enviar convites par {numInvitations}."
+msgstr[2] "Você está prestes a enviar {numInvitations} convites ."
 
 #: indico/modules/events/registration/client/js/components/ImportInvitationsField.tsx
 #, python-brace-format
@@ -3168,12 +3193,21 @@ msgid_plural ""
 "{count} imported invitations contain affiliation data that will not be pre-"
 "filled because this form only allows predefined affiliations."
 msgstr[0] ""
+"{count} O convite importado contém dados de afiliação que não serão "
+"preenchidos automaticamente, pois este formulário permite apenas afiliações "
+"predefinidas."
 msgstr[1] ""
+"{count} Os convites importados contêm dados de afiliação que não serão "
+"preenchidos automaticamente, pois este formulário permite apenas afiliações "
+"predefinidas."
 msgstr[2] ""
+"{count} convites importados contêm dados de afiliação que não serão "
+"preenchidos automaticamente, pois este formulário permite apenas afiliações "
+"predefinidas."
 
 #: indico/modules/events/registration/client/js/components/ImportInvitationsField.tsx
 msgid "Please upload a valid CSV file."
-msgstr ""
+msgstr "Por favor, envie um arquivo CSV válido."
 
 #: indico/modules/events/registration/client/js/components/InvitationList.tsx
 msgid "Mark as declined"
@@ -3269,7 +3303,7 @@ msgstr "Pular convites existentes"
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "Users with existing invitations will be ignored."
-msgstr ""
+msgstr "Os usuários que já tiverem convites serão ignorados."
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 #: indico/modules/events/registration/forms.py
@@ -3284,15 +3318,15 @@ msgstr "Novo usuário"
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "Import CSV"
-msgstr ""
+msgstr "Importar CSV"
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 #, python-brace-format
 msgid "{count} invitation was skipped."
 msgid_plural "{count} invitations were skipped."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} O convite foi foi ignorado."
+msgstr[1] "{count} os convites foram ignorados."
+msgstr[2] "{count} convites foram ignorados."
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "Skip moderation"
@@ -3317,11 +3351,13 @@ msgstr ""
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "Lock email address"
-msgstr ""
+msgstr "Bloquear endereço de e-mail"
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "If enabled, the email address cannot be changed during registration."
 msgstr ""
+"Se essa opção estiver ativada, o endereço de e-mail não poderá ser alterado "
+"durante o cadastro."
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 #: indico/modules/events/registration/templates/management/regform_invitations.html
@@ -3331,26 +3367,26 @@ msgstr "Convidar pessoas"
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "Send invitation email?"
 msgid_plural "Send invitation emails?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Enviar e-mail de convite?"
+msgstr[1] "Enviar e-mails de convite?"
+msgstr[2] "Enviar e-mails de convite?"
 
 #: indico/modules/events/persons/templates/management/person_list.html
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 msgid "Send invitation"
 msgid_plural "Send invitations"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Enviar convite"
+msgstr[1] "Enviar convites"
+msgstr[2] "Enviar convites"
 
 #: indico/modules/events/registration/client/js/components/InviteDialog.jsx
 #, python-brace-format
 msgid "You are about to send {count} invitation. Do you want to proceed?"
 msgid_plural ""
 "You are about to send {count} invitations. Do you want to proceed?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Você está prestes a enviar um convite d {count}. Deseja continuar?"
+msgstr[1] "Você está prestes a enviar convites par {count}. Deseja continuar?"
+msgstr[2] "Você está prestes a enviar {count} convites. Deseja continuar?"
 
 #: indico/modules/events/registration/client/js/components/RegistrationTagsEditableList.jsx
 #: indico/modules/events/registration/forms.py
@@ -3388,15 +3424,15 @@ msgstr[2] "{count} participantes registrados anonimamente."
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantCountHidden.tsx
 #, python-brace-format
 msgid "Total: {total}"
-msgstr ""
+msgstr "Total: {total}"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantList.tsx
 msgid "Show registered participant view"
-msgstr ""
+msgstr "Mostrar a visualização para participantes inscritos"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantList.tsx
 msgid "Show unregistered guest view"
-msgstr ""
+msgstr "Mostrar visualização para visitantes não cadastrados"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantList.tsx
 msgid "There are no published registrations."
@@ -3411,17 +3447,17 @@ msgstr "Ainda não há registros."
 #, python-brace-format
 msgid "{count} participant"
 msgid_plural "{count} participants"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} participante"
+msgstr[1] "{count} participantes"
+msgstr[2] "{count} participantes"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantTable.tsx
 msgid "Rows per page:"
-msgstr ""
+msgstr "Linhas por página:"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantTable.tsx
 msgid "Search participants"
-msgstr ""
+msgstr "Pesquisar participantes"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantTable.tsx
 msgid "Check-in status"
@@ -3429,7 +3465,7 @@ msgstr "Status do check-in"
 
 #: indico/modules/events/registration/client/js/components/participant-list/ParticipantTable.tsx
 msgid "No participants to display."
-msgstr ""
+msgstr "Não há participantes para exibir."
 
 #: indico/modules/events/registration/client/js/form/FormErrorList.jsx
 #: indico/modules/events/registration/forms.py
@@ -3453,7 +3489,7 @@ msgstr "Campos com erros"
 #: indico/modules/events/registration/client/js/form/FormErrorList.jsx
 #, python-brace-format
 msgid "Go to incomplete field {field}: {error}"
-msgstr ""
+msgstr "Acesse o campo incompleto {field}: {error}"
 
 #: indico/modules/events/registration/client/js/form/FormItem.jsx
 msgid "This field is locked since changing it could trigger a price change."
@@ -3490,7 +3526,7 @@ msgstr[2] ""
 
 #: indico/modules/events/registration/client/js/form/FormItem.jsx
 msgid "This field is conditionally shown"
-msgstr ""
+msgstr "Este campo é exibido de forma condicional"
 
 #: indico/modules/events/registration/client/js/form/FormSection.jsx
 msgid "This section is only visible to managers."
@@ -3511,7 +3547,7 @@ msgstr "{price} por noite"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "Pick the arrival and departure dates"
-msgstr ""
+msgstr "Escolha as datas de chegada e partida"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "Arrival"
@@ -3530,29 +3566,29 @@ msgstr "Total: {price}"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "Please enter the arrival date using the specified format"
-msgstr ""
+msgstr "Insira a data de chegada no formato indicado"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "Please provide the arrival date"
-msgstr ""
+msgstr "Por favor, informe a data de chegada"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "Please enter the departure date using the specified format"
-msgstr ""
+msgstr "Insira a data de partida no formato indicado"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "Please provide the departure date"
-msgstr ""
+msgstr "Por favor, informe a data de partida"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 #, python-brace-format
 msgid "Please make sure the arrival date is between {start} and {end}"
-msgstr ""
+msgstr "Certifique-se de que a data de chegada esteja entre {start} e {end}"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 #, python-brace-format
 msgid "Please make sure the departure date is between {start} and {end}"
-msgstr ""
+msgstr "Certifique-se de que a data de partida esteja entre {start} e {end}"
 
 #: indico/modules/events/registration/client/js/form/fields/AccommodationInput.jsx
 msgid "You must select an option"
@@ -3588,7 +3624,7 @@ msgstr "Número de acompanhantes"
 #: indico/modules/events/registration/client/js/form/fields/AccompanyingPersonsInput.jsx
 #, python-brace-format
 msgid "{price} (Total: {totalPrice})"
-msgstr ""
+msgstr "{price} (Total: {totalPrice})"
 
 #: indico/modules/events/registration/client/js/form/fields/AccompanyingPersonsInput.jsx
 msgid "No accompanying persons registered"
@@ -3615,6 +3651,8 @@ msgid ""
 "Disable tickets for accompanying persons to enable anonymous accompanying "
 "person registration."
 msgstr ""
+"Desativar os ingressos para acompanhantes para permitir o cadastro anônimo "
+"de acompanhantes."
 
 #: indico/modules/events/registration/client/js/form/fields/AccompanyingPersonsInput.jsx
 msgid "Maximum per registrant"
@@ -3633,18 +3671,20 @@ msgstr "Acompanhantes contam no limite de inscrições"
 
 #: indico/modules/events/registration/client/js/form/fields/AccompanyingPersonsInput.jsx
 msgid "Anonymous accompanying persons"
-msgstr ""
+msgstr "Acompanhantes anônimos"
 
 #: indico/modules/events/registration/client/js/form/fields/AccompanyingPersonsInput.jsx
 msgid ""
 "Collect only the number of accompanying persons instead of their names."
-msgstr ""
+msgstr "Registre apenas o número de acompanhantes, em vez de seus nomes."
 
 #: indico/modules/events/registration/client/js/form/fields/AccompanyingPersonsInput.jsx
 msgid ""
 "Tickets and badge printing are not available for anonymous accompanying "
 "persons."
 msgstr ""
+"A emissão de ingressos e a impressão de crachás não estão disponíveis para "
+"acompanhantes anônimos."
 
 #: indico/modules/events/registration/client/js/form/fields/AffiliationInput.jsx
 #: indico/modules/events/registration/client/js/form/fields/BooleanInput.jsx
@@ -3656,19 +3696,19 @@ msgstr "Este campo é obrigatório."
 
 #: indico/modules/events/registration/client/js/form/fields/AffiliationInput.jsx
 msgid "Allowed affiliations"
-msgstr ""
+msgstr "Afiliações permitidas"
 
 #: indico/modules/events/registration/client/js/form/fields/AffiliationInput.jsx
 msgid "Predefined and custom affiliations"
-msgstr ""
+msgstr "Afiliações predefinidas e personalizadas"
 
 #: indico/modules/events/registration/client/js/form/fields/AffiliationInput.jsx
 msgid "Only predefined affiliations"
-msgstr ""
+msgstr "Apenas afiliações predefinidas"
 
 #: indico/modules/events/registration/client/js/form/fields/AffiliationInput.jsx
 msgid "Only custom affiliations"
-msgstr ""
+msgstr "Apenas afiliações personalizadas"
 
 #: indico/modules/events/registration/client/js/form/fields/AffiliationInput.jsx
 msgid ""
@@ -3676,6 +3716,9 @@ msgid ""
 "filled in the registration form when only predefined affiliations are "
 "allowed."
 msgstr ""
+"As afiliações especificadas nos convites são textos personalizados e não "
+"serão preenchidas automaticamente no formulário de inscrição quando apenas "
+"afiliações predefinidas forem permitidas."
 
 #: indico/modules/events/registration/client/js/form/fields/BooleanInput.jsx
 #: indico/modules/events/registration/client/js/form/fields/CheckboxInput.jsx
@@ -3688,11 +3731,11 @@ msgstr "Valor padrão"
 
 #: indico/modules/events/registration/client/js/form/fields/CheckboxInput.jsx
 msgid "Checked"
-msgstr ""
+msgstr "Marcado"
 
 #: indico/modules/events/registration/client/js/form/fields/CheckboxInput.jsx
 msgid "Unchecked"
-msgstr ""
+msgstr "Sem marcação"
 
 #: indico/modules/events/registration/client/js/form/fields/ChoiceLabel.jsx
 msgid ""
@@ -3780,12 +3823,12 @@ msgstr "A data inserida é inválida"
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 #, python-brace-format
 msgid "The provided date cannot be earlier than {minDate}."
-msgstr ""
+msgstr "A data informada não pode ser anterior a {minDate}."
 
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 #, python-brace-format
 msgid "The provided date cannot be later than {maxDate}."
-msgstr ""
+msgstr "A data informada não pode ser posterior a {maxDate}."
 
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 msgid "12 hours"
@@ -3805,19 +3848,19 @@ msgstr "Formato de horário"
 
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 msgid "Minimum date"
-msgstr ""
+msgstr "Data mínima"
 
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 msgid "Maximum date"
-msgstr ""
+msgstr "Data máxima"
 
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 msgid "Invalid minimum date (must be first of the month/year)"
-msgstr ""
+msgstr "Data mínima inválida (deve ser o primeiro dia do mês/ano)"
 
 #: indico/modules/events/registration/client/js/form/fields/DateInput.jsx
 msgid "Invalid maximum date (must be last of the month/year)"
-msgstr ""
+msgstr "Data máxima inválida (deve ser o último dia do mês/ano)"
 
 #: indico/modules/events/registration/client/js/form/fields/EmailInput.jsx
 #: indico/web/client/js/react/components/PersonDetailsModal.jsx
@@ -3838,11 +3881,12 @@ msgstr "Não há usuário Indico associado a este endereço de e-mail."
 
 #: indico/modules/events/registration/client/js/form/fields/EmailInput.jsx
 msgid "You cannot use this email address to register."
-msgstr ""
+msgstr "Não é possível usar esse endereço de e-mail para se cadastrar."
 
 #: indico/modules/events/registration/client/js/form/fields/EmailInput.jsx
 msgid "Please log in using your Indico account to use this email address."
 msgstr ""
+"Faça login com sua conta do Indico para utilizar este endereço de e-mail."
 
 #: indico/modules/events/registration/client/js/form/fields/EmailInput.jsx
 msgid "This email address is not associated with your Indico account."
@@ -3891,7 +3935,7 @@ msgstr "O cadastro será associado com a conta Indico {name}."
 #: indico/modules/events/registration/client/js/form/fields/MultiChoiceInput.jsx
 #: indico/modules/events/registration/client/js/form/fields/SingleChoiceInput.jsx
 msgid "Extra slots"
-msgstr ""
+msgstr "Vagas extras"
 
 #: indico/modules/events/registration/client/js/form/fields/MultiChoiceInput.jsx
 #: indico/modules/events/registration/client/js/form/fields/SingleChoiceInput.jsx
@@ -3939,10 +3983,12 @@ msgstr "O valor mínimo não pode ser maior que o valor máximo."
 #: indico/modules/events/registration/client/js/form/fields/PhoneInput.jsx
 msgid "Please use the international phone number format (e.g. +41 1234567)"
 msgstr ""
+"Por favor, utilize o formato internacional de números de telefone (por "
+"exemplo, +41 1234567)"
 
 #: indico/modules/events/registration/client/js/form/fields/PhoneInput.jsx
 msgid "Require international format (e.g. +41 1234567)"
-msgstr ""
+msgstr "Exigir formato internacional (por exemplo, +41 1234567)"
 
 #: indico/modules/events/registration/client/js/form/fields/PictureInput.jsx
 msgid "Minimum picture size"
@@ -3970,28 +4016,28 @@ msgstr "Nenhum lugar sobrando"
 
 #: indico/modules/events/registration/client/js/form/fields/ShowIfInput.jsx
 msgid "Show if"
-msgstr ""
+msgstr "Mostrar se"
 
 #. Form field
 #: indico/modules/events/registration/client/js/form/fields/ShowIfInput.jsx
 msgid "Field"
-msgstr ""
+msgstr "Campo"
 
 #: indico/modules/events/registration/client/js/form/fields/ShowIfInput.jsx
 msgid "Select field..."
-msgstr ""
+msgstr "Selecione o campo..."
 
 #: indico/modules/events/registration/client/js/form/fields/ShowIfInput.jsx
 msgid "Has values"
-msgstr ""
+msgstr "Possui valores"
 
 #: indico/modules/events/registration/client/js/form/fields/ShowIfInput.jsx
 msgid "Has value"
-msgstr ""
+msgstr "Tem valor"
 
 #: indico/modules/events/registration/client/js/form/fields/ShowIfInput.jsx
 msgid "Select values..."
-msgstr ""
+msgstr "Selecione os valores..."
 
 #: indico/modules/events/registration/client/js/form/fields/SingleChoiceInput.jsx
 msgid "Widget type"
@@ -4136,6 +4182,7 @@ msgstr "Ficheiro"
 msgid "Single Choice"
 msgstr "Escolha única"
 
+#: indico/modules/events/contributions/contrib_fields.py
 #: indico/modules/events/registration/client/js/form/fields/registry.js
 msgid "Multiple Choice"
 msgstr "Escolhas múltiplas"
@@ -4186,10 +4233,11 @@ msgstr "Não existem seções desabilitadas."
 #: indico/modules/events/registration/client/js/form_setup/FormItemSetupActions.jsx
 msgid "Fields that are a condition for other fields cannot be deleted."
 msgstr ""
+"Os campos que servem de condição para outros campos não podem ser excluídos."
 
 #: indico/modules/events/registration/client/js/form_setup/FormItemSetupActions.jsx
 msgid "Delete field"
-msgstr ""
+msgstr "apagar campo"
 
 #: indico/modules/events/registration/client/js/form_setup/FormItemSetupActions.jsx
 msgid "Enable field"
@@ -4198,6 +4246,8 @@ msgstr "Permitir campo"
 #: indico/modules/events/registration/client/js/form_setup/FormItemSetupActions.jsx
 msgid "Fields that are a condition for other fields cannot be disabled."
 msgstr ""
+"Os campos que servem de condição para outros campos não podem ser "
+"desativados."
 
 #: indico/modules/events/registration/client/js/form_setup/FormItemSetupActions.jsx
 msgid "Disable field"
@@ -4303,18 +4353,23 @@ msgid ""
 "in this field is automatically deleted after that period. However, you can "
 "set a shorter duration here."
 msgstr ""
+"Como o formulário de cadastro tem um prazo de retenção limitado ({period}), "
+"os dados deste campo são excluídos automaticamente após esse prazo. No "
+"entanto, você pode definir aqui um prazo mais curto."
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 #, python-brace-format
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{n} semana"
+msgstr[1] "{n} semanas"
+msgstr[2] "{n} semanas"
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid "Specify how long user-provided data for this field will be preserved."
 msgstr ""
+"Especifique por quanto tempo os dados fornecidos pelo usuário para este "
+"campo serão mantidos."
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid ""
@@ -4326,15 +4381,16 @@ msgstr ""
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid "Advanced settings"
-msgstr ""
+msgstr "Configurações avançadas"
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid "Internal name"
-msgstr ""
+msgstr "Nome interno"
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid "Only lowercase alphanumeric characters and dashes are allowed."
 msgstr ""
+"Só são permitidos caracteres alfanuméricos em letras minúsculas e traços."
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid ""
@@ -4342,10 +4398,13 @@ msgid ""
 "the title. This can also be used across events if you make sure to use the "
 "same internal name."
 msgstr ""
+"Utilizado para identificar o mesmo campo em formulários de cadastro, "
+"independentemente do título. Isso também pode ser usado em diferentes "
+"eventos, desde que você se certifique de usar o mesmo nome interno."
 
 #: indico/modules/events/registration/client/js/form_setup/ItemSettingsModal.jsx
 msgid "The internal name for a personal data field cannot be changed."
-msgstr ""
+msgstr "O nome interno de um campo de dados pessoais não pode ser alterado."
 
 #: indico/modules/events/registration/client/js/form_setup/ItemTypeDropdown.jsx
 msgid "Choose type"
@@ -4459,6 +4518,7 @@ msgstr ""
 #, python-brace-format
 msgid "New log entries are available. {link}Click here{/link} to refresh."
 msgstr ""
+"Há novas entradas no registro. {link}Clique aqui{/link} para atualizar."
 
 #: indico/modules/auth/templates/accounts.html
 #: indico/modules/categories/templates/display/event_list.html
@@ -4485,7 +4545,7 @@ msgstr "O envio do e-mail falhou."
 
 #: indico/modules/logs/client/js/components/LogEntryList.jsx
 msgid "No logs to show"
-msgstr ""
+msgstr "Não há registros para exibir"
 
 #: indico/modules/events/management/templates/clone_event.html
 #: indico/modules/events/management/templates/import_event.html
@@ -5282,7 +5342,7 @@ msgstr "Nenhuma foto encontrada."
 #: indico/modules/rb/client/js/common/timeline/WeeklyTimelineContent.jsx
 #, python-brace-format
 msgid "Results: {count}"
-msgstr ""
+msgstr "Resultados: {count}"
 
 #: indico/modules/rb/client/js/common/timeline/DailyTimelineContent.jsx
 msgid "Please turn your device horizontally to view this page."
@@ -5583,7 +5643,7 @@ msgstr "Meus Bloqueios"
 
 #: indico/modules/rb/client/js/components/SidebarMenu.jsx
 msgid "My Locations"
-msgstr ""
+msgstr "Meus locais"
 
 #: indico/modules/admin/__init__.py indico/modules/admin/views.py
 #: indico/modules/api/templates/user_profile.html
@@ -5971,16 +6031,22 @@ msgid ""
 "By default only admins and location managers can modify rooms, but you can "
 "allow room owners and managers to modify them as well."
 msgstr ""
+"Por padrão, apenas administradores e gerentes de local podem modificar "
+"salas, mas você pode permitir que os proprietários e gerentes das salas "
+"também as modifiquem."
 
 #: indico/modules/rb/client/js/modules/admin/SettingsPage.jsx
 msgid "Hide booking details"
-msgstr ""
+msgstr "Ocultar detalhes d reserva "
 
 #: indico/modules/rb/client/js/modules/admin/SettingsPage.jsx
 msgid ""
 "If enabled, only room managers and people involved in a booking can see "
 "details such as who made the booking and its history."
 msgstr ""
+"Se ativada, apenas os administradores da sala e as pessoas envolvidas em um "
+"“ reserva ” poderão ver detalhes como quem criou o “ reserva ” e seu "
+"histórico."
 
 #: indico/modules/rb/client/js/modules/admin/SettingsPage.jsx
 msgid "Hide the Room Booking system from unauthorized users"
@@ -6645,27 +6711,27 @@ msgstr "Mostrar reservas rejeitadas / canceladas"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "Used"
-msgstr ""
+msgstr "Usado"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "Show only used spaces"
-msgstr ""
+msgstr "Mostrar apenas os espaços utilizados"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "Show all spaces"
-msgstr ""
+msgstr "Mostrar todos os espaços"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "Unused"
-msgstr ""
+msgstr "Não utilizado"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "Show only unused spaces"
-msgstr ""
+msgstr "Mostrar apenas os espaços não utilizados"
 
 #: indico/modules/rb/client/js/modules/calendar/Calendar.jsx
 msgid "Show calendar view"
@@ -6703,35 +6769,35 @@ msgstr "Já vinculado"
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 msgid "Outside of the event schedule"
-msgstr ""
+msgstr "Fora da programação do “ Evento ”"
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 #, python-brace-format
 msgid "Showing bookings up to {days} day before the event."
 msgid_plural "Showing bookings up to {days} days before the event."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Exibindo reservas até {days} um dia antes do Evento."
+msgstr[1] "Exibindo reservas até {days} dias antes do Evento."
+msgstr[2] "Exibindo reservas até {days} dias antes do Evento."
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 msgid "Showing bookings around the event dates."
-msgstr ""
+msgstr "Exibindo reservas nas datas do “ Evento ”."
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 msgid "Load earlier bookings"
-msgstr ""
+msgstr "Carregar reservas anteriores"
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 #, python-brace-format
 msgid "Showing bookings up to {days} day after the event."
 msgid_plural "Showing bookings up to {days} days after the event."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Exibindo reservas até {days} um dia após o Evento."
+msgstr[1] "Exibindo reservas até {days} dias após a data de Evento."
+msgstr[2] "Exibindo reservas até {days} dias após a data de Evento."
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 msgid "Load later bookings"
-msgstr ""
+msgstr "Carregar reservas posteriores"
 
 #: indico/modules/rb/client/js/modules/calendar/CalendarListView.jsx
 msgid "There are no bookings matching the criteria."
@@ -6785,11 +6851,11 @@ msgstr "Mostrar somente... "
 
 #: indico/modules/rb/client/js/modules/roomList/RoomList.jsx
 msgid "Deselect all rooms"
-msgstr ""
+msgstr "Desmarcar todos os quartos"
 
 #: indico/modules/rb/client/js/modules/roomList/RoomList.jsx
 msgid "Select all rooms"
-msgstr ""
+msgstr "Selecionar todos os quartos"
 
 #: indico/modules/rb/client/js/modules/roomList/RoomList.jsx
 msgid "Block rooms"
@@ -6823,7 +6889,7 @@ msgstr "Minhas salas favoritas"
 #: indico/modules/rb/client/js/modules/roomList/filters/ShowOnlyForm.jsx
 #: indico/modules/rb/settings.py
 msgid "Rooms I manage or moderate"
-msgstr ""
+msgstr "Salas que eu administro ou modero"
 
 #: indico/modules/rb/client/js/modules/roomList/filters/ShowOnlyForm.jsx
 msgid "Rooms I am authorized to book"
@@ -6913,6 +6979,8 @@ msgid ""
 "This field only accepts jpg, png, gif and webp picture formats, and "
 "extremely large images cannot be used."
 msgstr ""
+"Este campo aceita apenas os formatos de imagem jpg, png, gif e webp; imagens"
+" muito grandes não podem ser utilizadas."
 
 #: indico/modules/receipts/client/js/printing/EventImageSelectField.jsx
 msgid "Select an image from the event"
@@ -7296,6 +7364,7 @@ msgstr "Notas"
 #: indico/modules/categories/templates/management/content.html
 #: indico/modules/search/client/js/components/SearchApp.jsx
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Categories"
 msgstr "Categorias"
 
@@ -7473,42 +7542,42 @@ msgstr "Imagem personalizada"
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Unblock {first_name} {last_name}?"
-msgstr ""
+msgstr "Desbloquear {first_name} {last_name} ?"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Block {first_name} {last_name}?"
-msgstr ""
+msgstr "Bloquear {first_name} {last_name} ?"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Are you sure you want to unblock {first_name}?"
-msgstr ""
+msgstr "você tem certeza Você quer desbloquear o site {first_name}?"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Are you sure you want to block {first_name}?"
-msgstr ""
+msgstr "você tem certeza Você quer bloquear o site {first_name}?"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "{first_name} {last_name} will regain access to Indico."
-msgstr ""
+msgstr "{first_name} {last_name} voltará a ter acesso ao Indico."
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "{first_name} {last_name} will no longer be able to access Indico."
-msgstr ""
+msgstr "{first_name} {last_name} não poderá mais acessar o Indico."
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Unblock {first_name}"
-msgstr ""
+msgstr "Desbloquear {first_name}"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 #, python-brace-format
 msgid "Block {first_name}"
-msgstr ""
+msgstr "Bloqueio {first_name}"
 
 #: indico/modules/users/client/js/UserBlock.jsx
 msgid "Block User"
@@ -7525,19 +7594,19 @@ msgstr "Desbloquear Usuário"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Enter a JSON object"
-msgstr ""
+msgstr "Insira um objeto JSON"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Street"
-msgstr ""
+msgstr "Rua"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Postal Code"
-msgstr ""
+msgstr "Código postal"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #: indico/modules/events/contributions/templates/forms/contribution.html
 #: indico/modules/events/contributions/templates/forms/subcontribution.html
@@ -7548,31 +7617,31 @@ msgstr "Avançado"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Metadata (JSON)"
-msgstr ""
+msgstr "Metadados (JSON)"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Edit affiliation"
-msgstr ""
+msgstr "Editar afiliação"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Add affiliation"
-msgstr ""
+msgstr "Adicionar afiliação"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Short name"
-msgstr ""
+msgstr "Nome abreviado"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Enter a short identifier for the affiliation"
-msgstr ""
+msgstr "Insira um identificador curto para a afiliação"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Alternative names"
-msgstr ""
+msgstr "Nomes alternativos"
 
 #: indico/modules/users/client/js/affiliations/AffiliationFormDialog.tsx
 msgid "Type a name and press Enter to add"
-msgstr ""
+msgstr "Digite um nome e pressione Enter para adicionar"
 
 #: indico/modules/events/contributions/models/fields.py
 #: indico/modules/users/client/js/affiliations/AffiliationListFilter.tsx
@@ -7581,27 +7650,31 @@ msgstr "Sem valor"
 
 #: indico/modules/users/client/js/affiliations/AffiliationListFilter.tsx
 msgid "Search affiliations..."
-msgstr ""
+msgstr "Pesquisar afiliações..."
 
 #: indico/modules/users/client/js/affiliations/AffiliationsDashboard.tsx
 msgid "No affiliations found."
-msgstr ""
+msgstr "Não foram encontradas afiliações."
 
 #: indico/modules/users/client/js/affiliations/AffiliationsDashboard.tsx
 msgid "No affiliations match the current filters."
-msgstr ""
+msgstr "Nenhuma afiliação corresponde aos filtros atuais."
 
 #: indico/modules/users/client/js/affiliations/AffiliationsDashboard.tsx
 #, python-brace-format
 msgid "Are you sure you want to delete the affiliation {affiliation}?"
 msgstr ""
+"você tem certeza Você quer acessar apagar para ver o programa de afiliados "
+"{affiliation}?"
 
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Events at hand"
 msgstr "Eventos à mão"
 
 #: indico/modules/attachments/controllers/event_package.py
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Everything"
 msgstr "Tudo"
 
@@ -7611,7 +7684,7 @@ msgstr "Selecione um item da lista."
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Link copied to clipboard"
-msgstr ""
+msgstr "Link copiado para a área de transferência"
 
 #: indico/modules/events/management/templates/_settings.html
 #: indico/modules/events/registration/templates/management/regform.html
@@ -7623,16 +7696,16 @@ msgstr "Copiar link para a área de transferência"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Download QR code"
-msgstr ""
+msgstr "Baixar código QR"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 #, python-brace-format
 msgid "{size} ({pixels}x{pixels} px)"
-msgstr ""
+msgstr "{size} ({pixels}x{pixels} px)"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Show QR code"
-msgstr ""
+msgstr "Mostrar código QR"
 
 #: indico/web/client/js/custom_elements/ind_share_widget.js
 msgid "Google Calendar"
@@ -7713,7 +7786,7 @@ msgstr "Selecione uma afiliação ou adicione a sua própria"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "Select an affiliation"
-msgstr ""
+msgstr "Selecione uma afiliação"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "Search an affiliation or enter one manually"
@@ -7721,7 +7794,7 @@ msgstr "Pesquise uma afiliação ou insira uma manualmente"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "Search an affiliation"
-msgstr ""
+msgstr "Pesquisar uma afiliação"
 
 #: indico/web/client/js/react/components/AffiliationField.jsx
 msgid "You entered this option manually"
@@ -7782,7 +7855,7 @@ msgstr "Clique novamente para acessar Confirmar ({delay})"
 
 #: indico/web/client/js/react/components/CountryDropdown.jsx
 msgid "Select a country..."
-msgstr ""
+msgstr "Selecione um país..."
 
 #: indico/web/client/js/react/components/DatePicker.jsx
 #: indico/web/client/js/react/components/DateRangePicker.jsx
@@ -7833,7 +7906,7 @@ msgstr "Próximo ano"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 msgid "Select a date range"
-msgstr ""
+msgstr "Selecione um intervalo de datas"
 
 #: indico/modules/events/abstracts/forms.py indico/modules/events/forms.py
 #: indico/modules/events/management/forms.py
@@ -7855,29 +7928,29 @@ msgstr "Fim"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 msgid "Please enter the start date using the specified format"
-msgstr ""
+msgstr "Insira a data de início no formato especificado"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 msgid "Please provide the start date"
-msgstr ""
+msgstr "Por favor, informe a data de início"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 msgid "Please enter the end date using the specified format"
-msgstr ""
+msgstr "Insira a data de término no formato especificado"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 msgid "Please provide the end date"
-msgstr ""
+msgstr "Por favor, informe a data de término"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 #, python-brace-format
 msgid "Please make sure the start date is between {start} and {end}"
-msgstr ""
+msgstr "Certifique-se de que a data de início esteja entre {start} e {end}"
 
 #: indico/web/client/js/react/components/DateRangePicker.jsx
 #, python-brace-format
 msgid "Please make sure the end date is between {start} and {end}"
-msgstr ""
+msgstr "Certifique-se de que a data de término esteja entre {start} e {end}"
 
 #: indico/web/client/js/react/components/EmailListField.jsx
 msgid "Please enter an email address"
@@ -7933,7 +8006,7 @@ msgstr "Nenhum filtro foi adicionado ainda"
 
 #: indico/web/client/js/react/components/ListFilter.jsx
 msgid "Search options..."
-msgstr ""
+msgstr "Opções de pesquisa..."
 
 #: indico/modules/events/abstracts/templates/display/call_for_abstracts.html
 #: indico/modules/events/abstracts/templates/management/abstract_list.html
@@ -8108,7 +8181,7 @@ msgstr "Sair"
 #: indico/web/client/js/react/components/WTFDateTimeField.jsx
 #: indico/web/client/js/react/components/WTFOccurrencesField.jsx
 msgid "The entered date is invalid."
-msgstr ""
+msgstr "A data inserida não é válida."
 
 #: indico/web/client/js/react/components/WTFDateField.jsx
 msgid "Clear date"
@@ -8271,7 +8344,7 @@ msgstr "Padrão de nome de arquivo: {pattern}"
 #: indico/web/client/js/react/components/files/FileManager/index.jsx
 #, python-brace-format
 msgid "Total attachment size ({current} MB) exceeds the {limit} MB limit"
-msgstr ""
+msgstr "O tamanho total do anexo ({current} MB) excede o limite de {limit} MB"
 
 #: indico/web/client/js/react/components/files/FileManager/index.jsx
 #: indico/web/client/js/react/components/files/SingleFileManager.jsx
@@ -8301,19 +8374,19 @@ msgstr[2] "Tipos de arquivo obrigatórios ausentes: {types}"
 
 #: indico/web/client/js/react/components/files/SingleFileDrop.tsx
 msgid "Processing the file failed."
-msgstr ""
+msgstr "O processamento do arquivo falhou."
 
 #: indico/web/client/js/react/components/files/SingleFileDrop.tsx
 msgid "Please upload a valid file."
-msgstr ""
+msgstr "Por favor, envie um arquivo válido."
 
 #: indico/web/client/js/react/components/files/SingleFileDrop.tsx
 msgid "Processing file"
-msgstr ""
+msgstr "Processando arquivo"
 
 #: indico/web/client/js/react/components/files/SingleFileDrop.tsx
 msgid "Processing failed"
-msgstr ""
+msgstr "Falha no processamento"
 
 #: indico/web/client/js/react/components/files/SingleFileManager.jsx
 msgid "Upload failed"
@@ -8439,7 +8512,7 @@ msgstr "Arraste uma imagem para cá"
 
 #: indico/web/client/js/react/components/pictures/PictureCropper.jsx
 msgid "Edit picture"
-msgstr ""
+msgstr "Editar imagem"
 
 #: indico/web/client/js/react/components/pictures/PictureCropper.jsx
 msgid "Rotate"
@@ -8473,11 +8546,11 @@ msgstr "Câmera"
 #. Capture an image with a webcam
 #: indico/web/client/js/react/components/pictures/PictureWebcam.jsx
 msgid "Capture"
-msgstr ""
+msgstr "Captura"
 
 #: indico/web/client/js/react/components/pictures/PictureWebcam.jsx
 msgid "Or click anywhere on the image to take a picture"
-msgstr ""
+msgstr "Ou clique em qualquer lugar da imagem para tirar uma foto"
 
 #: indico/web/client/js/react/components/principals/ACLField.jsx
 #: indico/web/client/js/react/components/principals/PrincipalListField.jsx
@@ -8524,7 +8597,7 @@ msgstr "A pessoa ainda não tem uma conta no Indico"
 
 #: indico/web/client/js/react/components/principals/Search.jsx
 msgid "I could not find the right person"
-msgstr ""
+msgstr "Não consegui encontrar a pessoa certa"
 
 #: indico/web/client/js/react/components/principals/Search.jsx
 #, python-brace-format
@@ -8532,6 +8605,9 @@ msgid ""
 "If nobody on the search results corresponds to the person you were looking "
 "for, you can {enterManuallyLink}add them manually{/enterManuallyLink}."
 msgstr ""
+"Se ninguém nos resultados da pesquisa corresponder à pessoa que você estava "
+"procurando, você pode {enterManuallyLink}adicioná-la "
+"manualmente{/enterManuallyLink}."
 
 #: indico/web/client/js/react/components/principals/Search.jsx
 #, python-brace-format
@@ -8743,7 +8819,7 @@ msgstr "Valor deve ter pelo menos {length} caracteres"
 #: indico/web/client/js/react/forms/validators.js
 #, python-brace-format
 msgid "Value must be at most {length} chars"
-msgstr ""
+msgstr "O valor deve ter, no máximo, {length} caracteres"
 
 #: indico/web/client/js/utils/palette.js
 msgid "Red"
@@ -8884,12 +8960,12 @@ msgstr "Revisar"
 #: indico/modules/events/registration/client/js/components/InviteDialogButton.jsx
 msgctxt "verb"
 msgid "Invite"
-msgstr ""
+msgstr "Convidar"
 
 #: indico/modules/users/client/js/affiliations/AffiliationsDashboard.tsx
 msgctxt "verb"
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 #: indico/modules/events/registration/client/js/form/fields/BooleanInput.jsx
 #: indico/modules/events/registration/client/js/form/fields/CheckboxInput.jsx
@@ -8933,7 +9009,7 @@ msgstr "Ilimitado"
 #: indico/modules/events/templates/admin/_event_label_list.html
 msgctxt "Classification"
 msgid "Label"
-msgstr ""
+msgstr "Etiqueta"
 
 #. Apply for participation (analogous to 'Register' but 'Apply' is used when
 #. the registration form is moderated)
@@ -9163,7 +9239,7 @@ msgstr "A requisição é inválida ou contém argumentos inválidos"
 #: indico/core/notifications.py
 #, python-brace-format
 msgid "Total attachment size too large (max. {} MB)"
-msgstr ""
+msgstr "O tamanho total do anexo é muito grande (máx. {} MB)"
 
 #: indico/core/permissions.py
 msgid "Unrestricted management access for the whole event"
@@ -9183,7 +9259,7 @@ msgstr "Acesso completo de gerenciamento da sala"
 
 #: indico/core/permissions.py
 msgid "Full management access over the location"
-msgstr ""
+msgstr "Acesso total de gerenciamento sobre o local"
 
 #: indico/core/permissions.py
 msgid ""
@@ -9447,7 +9523,7 @@ msgstr "Revisões:"
 #: indico/legacy/pdfinterface/latex_templates/inc/abstract.tex
 #, python-brace-format
 msgid "Submitted by {0} <{1}> on {2}"
-msgstr ""
+msgstr "Enviado por {0} <{1}> em {2}"
 
 #: indico/legacy/pdfinterface/latex_templates/inc/abstract.tex
 #: indico/modules/events/abstracts/templates/display/call_for_abstracts.html
@@ -9919,6 +9995,10 @@ msgid "This is the list of old keys associated with this user."
 msgstr "Esta é a lista de chaves antigas associadas a este usuário."
 
 #: indico/modules/api/templates/user_profile.html
+msgid "This API key has been blocked.."
+msgstr ""
+
+#: indico/modules/api/templates/user_profile.html
 msgid "never used"
 msgstr "nunca usado"
 
@@ -10060,7 +10140,7 @@ msgstr ""
 
 #: indico/modules/attachments/forms.py
 msgid "Upload: Managers only"
-msgstr ""
+msgstr "Envio: Apenas para gerentes"
 
 #: indico/modules/attachments/forms.py
 msgid ""
@@ -10072,11 +10152,11 @@ msgstr ""
 
 #: indico/modules/attachments/forms.py
 msgid "Material packages"
-msgstr ""
+msgstr "Pacotes de materiais"
 
 #: indico/modules/attachments/forms.py
 msgid "Specify who can generate a material package."
-msgstr ""
+msgstr "Especifique quem pode gerar um pacote de materiais."
 
 #: indico/modules/attachments/settings.py
 #: indico/modules/events/contributions/models/fields.py
@@ -10089,7 +10169,7 @@ msgstr "Usuários conectados"
 
 #: indico/modules/attachments/settings.py
 msgid "Event managers"
-msgstr ""
+msgstr "Evento gerentes"
 
 #: indico/modules/attachments/controllers/event_package.py
 msgid "There are no materials matching your criteria."
@@ -10383,7 +10463,7 @@ msgstr "Configurações"
 
 #: indico/modules/attachments/templates/attachments.html
 msgid "Material permissions"
-msgstr ""
+msgstr "Permissões de material"
 
 #: indico/modules/attachments/templates/generate_package.html
 #: indico/modules/designer/templates/template.html
@@ -10473,6 +10553,9 @@ msgid ""
 "You have successfully registered your Indico profile. Check <a "
 "href=\"{url}\">your profile</a> for further details and settings."
 msgstr ""
+"Você registrou seu perfil no Indico com sucesso. Verifique <a "
+"href=\"{url}\">seu perfil</a> para obter mais detalhes e acessar as "
+"configurações."
 
 #: indico/modules/auth/controllers.py
 msgid "Local account added successfully"
@@ -10497,7 +10580,7 @@ msgstr "Este nome de usuário já está em uso"
 
 #: indico/modules/auth/controllers.py indico/modules/auth/forms.py
 msgid "Your username cannot be an email address."
-msgstr ""
+msgstr "Seu nome de usuário não pode ser um endereço de e-mail."
 
 #: indico/modules/auth/controllers.py
 msgid "Your password has been changed successfully."
@@ -10513,7 +10596,7 @@ msgstr "Este endereço de e-mail está na lista negra."
 
 #: indico/modules/auth/forms.py
 msgid "Username or email"
-msgstr ""
+msgstr "Nome de usuário ou e-mail"
 
 #: indico/modules/auth/forms.py
 msgid "Current password"
@@ -10537,7 +10620,7 @@ msgstr "Não há perfil com este endereço de e-mail."
 
 #: indico/modules/auth/providers.py
 msgid "Please use your email address to log in"
-msgstr ""
+msgstr "Por favor, use seu endereço de e-mail para fazer login"
 
 #: indico/modules/auth/providers.py
 #, python-brace-format
@@ -10546,6 +10629,10 @@ msgid ""
 "email notifications will always be sent to your primary email address "
 "({email}). Go to <a href=\"{url}\">\"My profile\"</a> to manage your emails."
 msgstr ""
+"Você está fazendo login com um endereço de e-mail secundário. Observe que "
+"todas as notificações por e-mail serão sempre enviadas para o seu endereço "
+"de e-mail principal ({email}). Acesse <a href=\"{url}\"> “Meu perfil”</a> "
+"para gerenciar seus e-mails."
 
 #: indico/modules/auth/templates/_login_form.html
 msgid "Forgot my password"
@@ -10632,7 +10719,7 @@ msgstr "Você não tem contas externas conectadas"
 
 #: indico/modules/auth/templates/create_local_identity.html
 msgid "Set your Indico password"
-msgstr ""
+msgstr "Defina sua senha do Indico"
 
 #: indico/modules/auth/templates/create_local_identity.html
 #, python-format
@@ -10640,6 +10727,8 @@ msgid ""
 "You're setting username and password for your Indico account "
 "<strong>%(name)s</strong> (%(email)s)."
 msgstr ""
+"Você está definindo o nome de usuário e a senha da sua conta no Indico "
+"<strong>%(name)s</strong> (%(email)s)."
 
 #: indico/modules/auth/templates/create_local_identity.html
 #, python-format
@@ -10647,6 +10736,8 @@ msgid ""
 "You're setting a password for your Indico account <strong>%(name)s</strong> "
 "(%(email)s)."
 msgstr ""
+"Você está definindo uma senha para sua conta do Indico "
+"<strong>%(name)s</strong> (%(email)s)."
 
 #: indico/modules/auth/templates/link_identity.html
 msgid "New authentication method"
@@ -10770,19 +10861,23 @@ msgstr "Mudar minha senha"
 
 #: indico/modules/auth/templates/emails/create_local_identity.txt
 msgid "Set your password"
-msgstr ""
+msgstr "Defina sua senha"
 
 #: indico/modules/auth/templates/emails/create_local_identity.txt
 msgid ""
 "Currently there is no username/password set, but you can use the link below "
 "(within an hour) to set one:"
 msgstr ""
+"No momento, não há nenhum nome de usuário/senha configurado, mas você pode "
+"usar o link abaixo (dentro de uma hora) para definir um:"
 
 #: indico/modules/auth/templates/emails/create_local_identity.txt
 msgid ""
 "Currently there is no password set, but you can use the link below (within "
 "an hour) to set one:"
 msgstr ""
+"No momento, não há nenhuma senha definida, mas você pode usar o link abaixo "
+"(dentro de uma hora) para definir uma:"
 
 #: indico/modules/auth/templates/emails/link_identity_verify_email.txt
 #: indico/modules/auth/templates/emails/register_verify_email.txt
@@ -10861,7 +10956,7 @@ msgstr "Resetar sua senha"
 
 #: indico/modules/auth/templates/emails/reset_password.txt
 msgid "You requested a password reset for your Indico account."
-msgstr ""
+msgstr "Você solicitou a redefinição da senha da sua conta do Indico."
 
 #: indico/modules/auth/templates/emails/reset_password.txt
 #, python-format
@@ -10871,17 +10966,21 @@ msgstr "Seu nome de usuário é: %(username)s"
 #: indico/modules/auth/templates/emails/reset_password.txt
 msgid "You can use the link below (within an hour) to set a new password:"
 msgstr ""
+"Você pode usar o link abaixo (dentro de uma hora) para definir uma nova "
+"senha:"
 
 #: indico/modules/auth/templates/emails/reset_password.txt
 msgid ""
 "You also have the following alternative login options configured on your "
 "account, which you can use instead:"
 msgstr ""
+"Você também tem as seguintes opções alternativas de login configuradas em "
+"sua conta, que pode usar em vez disso:"
 
 #: indico/modules/auth/templates/emails/reset_password.txt
 #, python-format
 msgid "last used: %(time)s"
-msgstr ""
+msgstr "última utilização: %(time)s"
 
 #: indico/modules/bootstrap/templates/bootstrap.html
 msgid "Hello there!"
@@ -11587,7 +11686,7 @@ msgstr "Se você acredita que deve ter acesso, entre em contato com {}"
 
 #: indico/modules/categories/controllers/display.py
 msgid "There are no previous events for this category"
-msgstr ""
+msgstr "Não há eventos anteriores para esta categoria"
 
 #: indico/modules/categories/controllers/display.py
 msgid "There are no upcoming events for this category"
@@ -11595,7 +11694,7 @@ msgstr "Não há eventos programados para esta categoria"
 
 #: indico/modules/categories/controllers/display.py
 msgid "There are no close events for this category"
-msgstr ""
+msgstr "Não há eventos próximos para esta categoria"
 
 #: indico/modules/categories/controllers/management.py
 msgid "Category settings saved!"
@@ -11789,12 +11888,12 @@ msgstr "Herança: Usar valor da categoria pai (Desativado)"
 
 #: indico/modules/categories/templates/category_statistics.html
 msgid "Global statistics"
-msgstr ""
+msgstr "Estatísticas globais"
 
 #: indico/modules/categories/templates/category_statistics.html
 #, python-format
 msgid "Statistics for %(category)s"
-msgstr ""
+msgstr "Estatísticas para %(category)s"
 
 #: indico/modules/categories/templates/display/_calendar_ongoing_events.html
 msgid "There are no ongoing events during selected month."
@@ -11839,7 +11938,7 @@ msgstr "Todos os eventos da categoria"
 
 #: indico/modules/categories/templates/display/base.html
 msgid "Previous event"
-msgstr ""
+msgstr "Anterior Evento"
 
 #: indico/modules/categories/templates/display/base.html
 msgid "Upcoming event"
@@ -11847,7 +11946,7 @@ msgstr "Eventos futuros"
 
 #: indico/modules/categories/templates/display/base.html
 msgid "Closest event"
-msgstr ""
+msgstr "Mais próximo Evento"
 
 #: indico/modules/categories/templates/display/base.html
 msgid "Today's events"
@@ -11867,7 +11966,7 @@ msgstr "Gerenciar categoria"
 
 #: indico/modules/categories/templates/display/base.html
 msgid "Skip to sidebar"
-msgstr ""
+msgstr "Ir para a barra lateral"
 
 #: indico/modules/categories/templates/display/calendar.html
 #: indico/modules/categories/templates/display/overview/base.html
@@ -11919,11 +12018,11 @@ msgstr "Categorias em %(category_title)s"
 
 #: indico/modules/categories/templates/display/category_list.html
 msgid "Protected category"
-msgstr ""
+msgstr "Categoria protegida"
 
 #: indico/modules/categories/templates/display/category_list.html
 msgid "Public category"
-msgstr ""
+msgstr "Categoria pública"
 
 #: indico/modules/categories/templates/display/event_list.html
 msgid "Some events in the list below have been hidden."
@@ -11948,7 +12047,7 @@ msgstr[2] "Há%(count)s eventos no passado."
 #: indico/modules/categories/templates/display/event_list.html
 #, python-format
 msgid "Export %(title)s to calendar"
-msgstr ""
+msgstr "Exportar o “ %(title)s ” para o calendário"
 
 #: indico/modules/categories/templates/display/event_list.html
 msgid "You have favorited this event."
@@ -12010,12 +12109,12 @@ msgstr "Postado %(date)s"
 #: indico/modules/categories/templates/display/sidebar.html
 #, python-format
 msgid "Ongoing until %(time)s"
-msgstr ""
+msgstr "Em andamento até %(time)s"
 
 #: indico/modules/categories/templates/display/sidebar.html
 #, python-format
 msgid "Starts %(time)s"
-msgstr ""
+msgstr "Inícios %(time)s"
 
 #: indico/modules/categories/templates/display/overview/base.html
 msgid "Display options"
@@ -12448,6 +12547,10 @@ msgid ""
 " is no longer considered secure and thus discouraged. Please %(link)sconsult"
 " our documentation%(endlink)s on how to change this."
 msgstr ""
+"Você está utilizando a funcionalidade do LaTeX no lado do servidor sem "
+"contêinerização. Isso não é mais considerado seguro e, portanto, não é "
+"recomendado. Por favor, %(link)sconsulte nossa documentação%(endlink)s para "
+"saber como alterar isso."
 
 #: indico/modules/core/templates/admin/settings.html
 msgid ""
@@ -12496,6 +12599,10 @@ msgstr "E-mail do Administrador"
 #: indico/modules/core/templates/admin/settings.html
 msgid "Support email"
 msgstr "E-mail do Suporte"
+
+#: indico/modules/core/templates/admin/settings.html
+msgid "Support URL"
+msgstr ""
 
 #: indico/modules/core/templates/admin/settings.html
 msgid "No-reply email"
@@ -13057,11 +13164,11 @@ msgstr "Justificado"
 
 #: indico/modules/designer/templates/template.html
 msgid "Wrap"
-msgstr ""
+msgstr "Envolver"
 
 #: indico/modules/designer/templates/template.html
 msgid "Resize"
-msgstr ""
+msgstr "Redimensionar"
 
 #: indico/modules/designer/templates/template.html
 msgid "Element dimensions"
@@ -13167,7 +13274,7 @@ msgstr "Etiquetas de Eventos (Labels)"
 
 #: indico/modules/events/__init__.py
 msgid "Allowed Keywords"
-msgstr ""
+msgstr "Palavras-chave permitidas"
 
 #: indico/modules/events/__init__.py
 #: indico/modules/events/templates/admin/unlisted_events.html
@@ -13277,7 +13384,7 @@ msgstr "Valor"
 #: indico/modules/events/fields.py
 #, python-brace-format
 msgid "Validation of {email} failed: {error}"
-msgstr ""
+msgstr "Falha na validação de {email}: {error}"
 
 #: indico/modules/events/fields.py
 #, python-brace-format
@@ -13355,7 +13462,7 @@ msgstr "Evento Palavras-chave"
 
 #: indico/modules/events/forms.py
 msgid "Contribution Keywords"
-msgstr ""
+msgstr "Palavras-chave da contribuição"
 
 #: indico/modules/events/forms.py
 msgid "Listing"
@@ -13448,11 +13555,11 @@ msgstr "O Título do evento"
 
 #: indico/modules/events/placeholders.py
 msgid "Event start date"
-msgstr ""
+msgstr "Evento data de início"
 
 #: indico/modules/events/placeholders.py
 msgid "Event start time"
-msgstr ""
+msgstr "Evento hora de início"
 
 #: indico/modules/events/placeholders.py
 #: indico/modules/events/registration/placeholders/registrations.py
@@ -13530,7 +13637,7 @@ msgstr ""
 #: indico/modules/events/util.py
 #, python-brace-format
 msgid "Invalid ACL entry: {}"
-msgstr ""
+msgstr "ACL inválida entrada: {}"
 
 #: indico/modules/events/util.py
 #, python-brace-format
@@ -13703,7 +13810,7 @@ msgstr "Autor correspondente"
 
 #: indico/modules/events/abstracts/forms.py
 msgid "Their email addresses will be published in the Book of Abstracts."
-msgstr ""
+msgstr "Os endereços de e-mail deles serão publicados no Livro de Resumos."
 
 #: indico/modules/events/abstracts/forms.py
 msgid "Show abstract IDs"
@@ -14173,6 +14280,10 @@ msgid ""
 "that is not the default language of this Indico server, set the default "
 "language of this event before creating this notification."
 msgstr ""
+"O modelo padrão que será usado como base para esta notificação. Você pode "
+"personalizá-lo posteriormente. Se desejar que o texto esteja em um idioma "
+"específico que não seja o idioma padrão deste servidor Indico, defina o "
+"idioma padrão deste Evento antes de criar esta notificação."
 
 #: indico/modules/events/abstracts/forms.py
 #: indico/modules/events/contributions/forms.py
@@ -14287,7 +14398,7 @@ msgstr "Tipo submetido"
 
 #: indico/modules/events/abstracts/lists.py
 msgid "Number of reviews"
-msgstr ""
+msgstr "Número de avaliações"
 
 #: indico/modules/events/abstracts/lists.py
 msgid "Score"
@@ -14295,7 +14406,7 @@ msgstr "Pontuação"
 
 #: indico/modules/events/abstracts/lists.py
 msgid "Score standard deviation"
-msgstr ""
+msgstr "Desvio padrão da pontuação"
 
 #: indico/modules/events/abstracts/lists.py
 msgid "Submission date"
@@ -14349,6 +14460,7 @@ msgstr "sem trilha"
 
 #: indico/modules/events/abstracts/notifications.py
 #: indico/modules/events/abstracts/templates/management/_notification_tpl_list.html
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "in"
 msgstr "em"
 
@@ -14429,7 +14541,7 @@ msgstr "O título do remetente (Dr, Prof., etc ...)"
 
 #: indico/modules/events/abstracts/placeholders.py
 msgid "The URL of the contribution"
-msgstr ""
+msgstr "A URL da contribuição"
 
 #: indico/modules/events/abstracts/placeholders.py
 msgid "The ID of the target abstract (merge or duplicate)"
@@ -14620,6 +14732,7 @@ msgstr ""
 "fazer o upload da nova versão você mesmo."
 
 #: indico/modules/events/abstracts/controllers/boa.py
+#: indico/modules/events/sessions/controllers/display.py
 #: indico/modules/events/timetable/controllers/display.py
 msgid "The contributions of this event have not been published yet"
 msgstr "As contribuições deste evento ainda não foram publicadas"
@@ -14969,7 +15082,7 @@ msgstr "Convocador(a)"
 #: indico/modules/events/abstracts/templates/emails/comment.html
 #, python-format
 msgid "New comment on abstract %(title)s"
-msgstr ""
+msgstr "Novo comentário sobre o resumo %(title)s"
 
 #: indico/modules/events/abstracts/templates/emails/comment.html
 msgid "New abstract comment"
@@ -15372,7 +15485,7 @@ msgstr "Gere um URL para os filtros e colunas selecionados."
 
 #: indico/modules/events/abstracts/templates/management/abstract_list_filter.html
 msgid "Customize abstract list"
-msgstr ""
+msgstr "Personalizar lista de resumos"
 
 #: indico/modules/events/abstracts/templates/management/abstract_list_filter.html
 #, python-format
@@ -15808,7 +15921,7 @@ msgstr "Você não está autorizado a editar este resumo"
 
 #: indico/modules/events/abstracts/templates/reviewing/public.html
 msgid "Export PDF"
-msgstr ""
+msgstr "Exportar como PDF"
 
 #: indico/modules/events/abstracts/templates/reviewing/public.html
 msgid "PDF with reviews"
@@ -16156,6 +16269,7 @@ msgid "Warning: this email address will be able to sign the agreement!"
 msgstr "Aviso: este endereço de e-mail poderá assinar o contrato!"
 
 #: indico/modules/events/agreements/forms.py
+#: indico/modules/events/persons/controllers.py
 #: indico/modules/events/registration/forms.py indico/util/marshmallow.py
 #, python-brace-format
 msgid "Missing placeholders: {}"
@@ -16469,7 +16583,7 @@ msgstr "Concede direitos de gerenciamento de materiais e atas."
 
 #: indico/modules/events/contributions/__init__.py
 msgid "My Timetable"
-msgstr ""
+msgstr "Meu Horário"
 
 #: indico/modules/events/contributions/clone.py
 msgid "The target event already has contribution types"
@@ -16643,7 +16757,7 @@ msgstr "Sem sessão"
 
 #: indico/modules/events/contributions/lists.py
 msgid "Interested"
-msgstr ""
+msgstr "Interessado"
 
 #: indico/modules/events/contributions/lists.py
 msgid "Registered"
@@ -16830,13 +16944,15 @@ msgstr "Não há contribuições ainda."
 msgid "One person has added this contribution to their timetable."
 msgid_plural ""
 "%(count)s people have added this contribution to their timetable."
-msgstr[0] ""
+msgstr[0] "Uma pessoa adicionou essa contribuição à sua agenda."
 msgstr[1] ""
+"%(count)s Algumas pessoas adicionaram essa atividade à sua programação."
 msgstr[2] ""
+"%(count)s Algumas pessoas adicionaram essa atividade à sua programação."
 
 #: indico/modules/events/contributions/templates/display/_contribution_list.html
 msgid "Go to contribution page"
-msgstr ""
+msgstr "Acesse a página de contribuições"
 
 #: indico/modules/events/contributions/templates/display/_user_contribution_list.html
 #: indico/modules/events/contributions/templates/management/_contribution_list.html
@@ -16913,7 +17029,7 @@ msgstr "Editar subcontribuição"
 
 #: indico/modules/events/contributions/templates/display/contribution_list.html
 msgid "Search contributions"
-msgstr ""
+msgstr "Pesquisar contribuições"
 
 #: indico/modules/events/contributions/templates/display/contribution_list.html
 #: indico/modules/events/contributions/templates/management/contributions.html
@@ -17402,6 +17518,7 @@ msgstr "Edição (tags configuradas, tipos de arquivo, condições de revisão)"
 #: indico/modules/events/editing/operations.py
 msgid "The timeline is outdated. Please refresh the page and try again."
 msgstr ""
+"A linha do tempo está desatualizada. Atualize a página e tente novamente."
 
 #: indico/modules/events/editing/schemas.py
 msgid "Tag code must be unique"
@@ -17676,7 +17793,7 @@ msgstr[2] "Recursos desativados: {features}"
 #: indico/modules/events/features/util.py
 #, python-brace-format
 msgid "The '{feature_name}' feature is not enabled for this event."
-msgstr ""
+msgstr "O recurso “{feature_name} ” não está habilitado para este Evento."
 
 #: indico/modules/events/features/templates/features.html
 msgid ""
@@ -18345,7 +18462,7 @@ msgstr "Endereço de E-mail inválido: {}"
 #: indico/modules/events/management/forms.py
 msgctxt "Classification"
 msgid "Label message"
-msgstr ""
+msgstr "Mensagem da etiqueta"
 
 #: indico/modules/events/management/forms.py
 msgid ""
@@ -19491,6 +19608,26 @@ msgstr ""
 " aceitos."
 
 #: indico/modules/events/papers/forms.py
+msgid "Limit review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"Restrict the amount of review cycles where the author can be asked to make "
+"changes to their paper."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid "Max. review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"The max number of review cycles after which a paper needs to be accepted or "
+"rejected."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
 msgid ""
 "These users may always submit papers, even outside the regular submission "
 "period."
@@ -19811,7 +19948,7 @@ msgstr "Baixar papers"
 #: indico/modules/events/persons/templates/management/person_list.html
 msgctxt "Person"
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #: indico/modules/events/papers/templates/assign_role.html
 #: indico/modules/events/papers/templates/management/competences.html
@@ -19897,7 +20034,7 @@ msgstr "Sua revisão de layout está pendente"
 
 #: indico/modules/events/papers/templates/display/call_for_papers.html
 msgid "Papers awaiting my submission"
-msgstr ""
+msgstr "Artigos que ainda preciso enviar"
 
 #: indico/modules/events/papers/templates/display/call_for_papers.html
 #: indico/modules/events/papers/templates/management/overview.html
@@ -20839,7 +20976,7 @@ msgstr "Papéis dos Participantes"
 
 #: indico/modules/events/persons/__init__.py
 msgid "After search"
-msgstr ""
+msgstr "Após a pesquisa"
 
 #: indico/modules/events/persons/controllers.py
 #: indico/modules/events/templates/display/indico/meeting.html
@@ -20902,13 +21039,15 @@ msgstr "As configurações das listas de pessoas foram alteradas com sucesso"
 
 #: indico/modules/events/persons/forms.py
 msgid "Allow manually adding people"
-msgstr ""
+msgstr "Permitir a adição manual de pessoas"
 
 #: indico/modules/events/persons/forms.py
 msgid ""
 "Controls when users can manually add people to person lists, such as "
 "speakers/authors of contributions."
 msgstr ""
+"Determina quando os usuários podem adicionar manualmente pessoas a listas de"
+" pessoas, como palestrantes/autores de contribuições."
 
 #: indico/modules/events/persons/forms.py
 msgid "Include users with no Indico account by default"
@@ -20977,28 +21116,34 @@ msgstr "O código do programa da contribuição"
 
 #: indico/modules/events/persons/placeholders.py
 msgid "The board number of the contribution"
-msgstr ""
+msgstr "O número do fórum da contribuição"
 
 #: indico/modules/events/persons/placeholders.py
 msgid "Link to the contribution"
-msgstr ""
+msgstr "Link para a contribuição"
 
 #: indico/modules/events/persons/placeholders.py
 msgid "The duration of the contribution (e.g. \"20 minutes\")"
-msgstr ""
+msgstr "A duração da contribuição (por exemplo, “20 minutos”)"
 
 #: indico/modules/events/persons/placeholders.py
 msgid "The scheduled date/time of the contribution, or \"n/a\" if unscheduled"
 msgstr ""
+"A data e hora programadas para a contribuição, ou “n/a” caso não haja "
+"programação"
 
 #: indico/modules/events/persons/placeholders.py
 msgid "The scheduled date/time including the weekday, or \"n/a\" if unscheduled"
 msgstr ""
+"A data e a hora programadas, incluindo o dia da semana, ou “n/a” se não "
+"houver programação"
 
 #: indico/modules/events/persons/placeholders.py
 msgid ""
 "Link to the contribution created from the abstract (empty if not accepted)"
 msgstr ""
+"Link para o artigo criado a partir do resumo (vazio caso não tenha sido "
+"aceito)"
 
 #: indico/modules/events/persons/templates/emails/_contributions.html
 msgid "Not scheduled yet"
@@ -21161,7 +21306,7 @@ msgstr "Para usuários não convidados ainda"
 
 #: indico/modules/events/persons/templates/management/person_list.html
 msgid "Filter role"
-msgstr ""
+msgstr "Função de filtro"
 
 #: indico/modules/events/persons/templates/management/person_list.html
 #: indico/modules/events/sessions/forms.py
@@ -21259,7 +21404,7 @@ msgstr ""
 
 #: indico/modules/events/registration/__init__.py
 msgid "Registration (everything)"
-msgstr ""
+msgstr "Inscrição (tudo)"
 
 #: indico/modules/events/registration/__init__.py
 msgid "Grants management access to the registration form."
@@ -21267,27 +21412,28 @@ msgstr "Concede acesso de gerenciamento para o formulário de registro."
 
 #: indico/modules/events/registration/__init__.py
 msgid "Registration (moderation only)"
-msgstr ""
+msgstr "Cadastro (somente com moderação)"
 
 #: indico/modules/events/registration/__init__.py
 msgid "Grants access to view, approve, reject and withdraw registrations."
 msgstr ""
+"Concede acesso para visualizar, aprovar, rejeitar e cancelar registros."
 
 #: indico/modules/events/registration/__init__.py
 msgid "Registration (check-in only)"
-msgstr ""
+msgstr "Inscrição (apenas check-in)"
 
 #: indico/modules/events/registration/__init__.py
 msgid "Grants access to view and check-in registrations."
-msgstr ""
+msgstr "Concede acesso para visualizar e confirmar inscrições."
 
 #: indico/modules/events/registration/__init__.py
 msgid "Registration (manage participants only)"
-msgstr ""
+msgstr "Inscrição (apenas para gerenciamento de participantes)"
 
 #: indico/modules/events/registration/__init__.py
 msgid "Grants access to view, create, edit and delete registrations."
-msgstr ""
+msgstr "Concede acesso para visualizar, criar, editar e apagar inscrições."
 
 #: indico/modules/events/registration/badges.py
 msgid "The template dimensions are too large for the page size you selected"
@@ -21303,7 +21449,7 @@ msgstr "Tags de registro"
 
 #: indico/modules/events/registration/clone.py
 msgid "The target event already has registration tags"
-msgstr ""
+msgstr "O destino Evento já possui tags de registro"
 
 #: indico/modules/events/registration/clone.py
 msgid "The target event already has registration forms"
@@ -21360,13 +21506,13 @@ msgstr "Se ativado, os inscritos precisam ser aprovados por um gerente."
 
 #: indico/modules/events/registration/forms.py
 msgid "Reset approval on modification"
-msgstr ""
+msgstr "Redefinir aprovação em caso de modificação"
 
 #: indico/modules/events/registration/forms.py
 msgid ""
 "If enabled, modifying a registration resets its approval status back to "
-"pending. Only applies to modifications made by the registrant, not by a "
-"manager."
+"pending, unless it is modified from the management area by a manager who can"
+" moderate registrations."
 msgstr ""
 
 #: indico/modules/events/registration/forms.py
@@ -21423,6 +21569,16 @@ msgstr "Modificação permitida"
 #: indico/modules/events/registration/forms.py
 msgid "Will users be able to modify their data? When?"
 msgstr "Os usuários poderão modificar seus dados? Quando?"
+
+#: indico/modules/events/registration/forms.py
+msgid "Withdrawal allowed"
+msgstr ""
+
+#: indico/modules/events/registration/forms.py
+msgid ""
+"Allow withdrawing a registration outside the configured modification period."
+" Note that paid registrations can never be withdrawn by a participant."
+msgstr ""
 
 #: indico/modules/events/registration/forms.py
 msgid "Publish number of registrations"
@@ -21721,12 +21877,16 @@ msgid ""
 "Create tickets for each of the users accompanying persons. This option is "
 "unavailable because anonymous accompanying person registration is enabled."
 msgstr ""
+"Crie ingressos para cada um dos acompanhantes dos usuários. Essa opção não "
+"está disponível porque o registro de acompanhantes anônimos está ativado."
 
 #: indico/modules/events/registration/forms.py
 msgid ""
 "Tickets for accompanying persons cannot be enabled because the registration "
 "form contains anonymous accompanying person registrations."
 msgstr ""
+"Os ingressos para acompanhantes não podem ser ativados porque o formulário "
+"de inscrição contém inscrições anônimas de acompanhantes."
 
 #: indico/modules/events/registration/forms.py
 #: indico/modules/events/registration/templates/management/regform_list.html
@@ -21947,6 +22107,8 @@ msgid ""
 "You can enter an announcement text that is displayed when there are multiple"
 " registration forms for the user to choose from."
 msgstr ""
+"Você pode inserir um texto de aviso que será exibido quando houver vários "
+"formulários de inscrição à disposição do usuário."
 
 #: indico/modules/events/registration/lists.py
 #: indico/modules/events/registration/util.py
@@ -21996,7 +22158,7 @@ msgstr "Possui documentos"
 
 #: indico/modules/events/registration/schemas.py
 msgid "Invalid email address."
-msgstr ""
+msgstr "Endereço de e-mail inválido."
 
 #: indico/modules/events/registration/stats.py
 msgid "Accommodations paid"
@@ -22013,7 +22175,7 @@ msgstr "Total"
 
 #: indico/modules/events/registration/util.py
 msgid "Not a valid CSV file."
-msgstr ""
+msgstr "Arquivo CSV inválido."
 
 #: indico/modules/events/registration/util.py
 #, python-brace-format
@@ -22116,9 +22278,14 @@ msgstr "Seu registro foi cancelado."
 msgid "You declined the invitation to register."
 msgstr "Você recusou o convite para se registrar."
 
+#: indico/modules/events/registration/controllers/management/__init__.py
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "You are not authorized to manage this registration."
+msgstr ""
+
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "There is already a field in this section with the same title."
-msgstr ""
+msgstr "Já existe um campo nesta seção com o mesmo título."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "Retention period cannot be longer than that of the registration form"
@@ -22154,12 +22321,12 @@ msgstr ""
 
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "Changing internal name for personal data field is not allowed."
-msgstr ""
+msgstr "Não é permitido alterar o nome interno de um campo de dados pessoais."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 #, python-brace-format
 msgid "The field \"{}\" on this form has the same internal name."
-msgstr ""
+msgstr "O campo “{}” neste formulário tem o mesmo nome interno."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 #, python-brace-format
@@ -22167,6 +22334,8 @@ msgid ""
 "The field \"{field}\" with the same internal name on form \"{form}\" uses a "
 "different input type which is not allowed."
 msgstr ""
+"O campo “{field} ”, com o mesmo nome interno no formulário “{form} ”, "
+"utiliza um tipo de entrada diferente, o que não é permitido."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 #, python-brace-format
@@ -22174,6 +22343,8 @@ msgid ""
 "This field depends on \"{field}\", which has a shorter retention period "
 "({period})."
 msgstr ""
+"Este campo depende do campo “{field} ”, que possui um período de retenção "
+"mais curto ({period})."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 #, python-brace-format
@@ -22181,6 +22352,8 @@ msgid ""
 "This field is a condition for \"{field}\", which has a longer retention "
 "period (indefinite)."
 msgstr ""
+"Este campo é uma condição para “{field} ”, que possui um prazo de retenção "
+"mais longo (indefinido)."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 #, python-brace-format
@@ -22188,6 +22361,8 @@ msgid ""
 "This field is a condition for \"{field}\", which has a longer retention "
 "period ({period})."
 msgstr ""
+"Este campo é uma condição para o “{field} ”, que possui um prazo de retenção"
+" mais longo ({period})."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 #, python-brace-format
@@ -22195,14 +22370,16 @@ msgid ""
 "The field \"{}\" with the same internal name on form \"{}\" uses a different"
 " input type which is not allowed."
 msgstr ""
+"O campo “{}”, com o mesmo nome interno no formulário “{}”, utiliza um tipo "
+"de entrada diferente, o que não é permitido."
 
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "Fields used as conditional cannot be disabled"
-msgstr ""
+msgstr "Os campos utilizados como condições não podem ser desativados"
 
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "Fields used as conditional cannot be deleted"
-msgstr ""
+msgstr "Os campos utilizados como condições não podem ser excluídos"
 
 #: indico/modules/events/registration/controllers/management/invitations.py
 #, python-brace-format
@@ -22218,7 +22395,7 @@ msgstr "Já existem registros com os seguintes endereços de e-mail: {emails}"
 
 #: indico/modules/events/registration/controllers/management/invitations.py
 msgid "The uploaded CSV file is empty"
-msgstr ""
+msgstr "O arquivo CSV enviado está vazio"
 
 #: indico/modules/events/registration/controllers/management/regforms.py
 msgid "The participants display settings have been saved."
@@ -22243,7 +22420,7 @@ msgstr "Form de registro apagado"
 
 #: indico/modules/events/registration/controllers/management/regforms.py
 msgid "Registration form cloned"
-msgstr ""
+msgstr "Formulário de inscrição duplicado"
 
 #: indico/modules/events/registration/controllers/management/regforms.py
 #, python-brace-format
@@ -22262,7 +22439,7 @@ msgstr "As inscrições para {} foram agendadas"
 
 #: indico/modules/events/registration/controllers/management/regforms.py
 msgid "The announcement text has been saved"
-msgstr ""
+msgstr "O texto do anúncio foi salvo"
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 msgid "Send e-mail"
@@ -22322,6 +22499,10 @@ msgid "Registration is disabled due to an expired retention period"
 msgstr "O registro está desativado devido a um período de retenção expirado"
 
 #: indico/modules/events/registration/controllers/management/reglists.py
+msgid "The registration was created and is awaiting approval."
+msgstr ""
+
+#: indico/modules/events/registration/controllers/management/reglists.py
 msgid "The registration was created."
 msgstr "O registro foi criado."
 
@@ -22366,17 +22547,17 @@ msgstr "Registros selecionados marcados como {} com sucesso."
 #, python-brace-format
 msgid "{num} registration was successfully approved."
 msgid_plural "{num} registrations were successfully approved."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{num} O registro foi foi aprovado com sucesso."
+msgstr[1] "{num} os registros foram aprovados com sucesso."
+msgstr[2] "{num} os registros foram aprovados com sucesso."
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 #, python-brace-format
 msgid "{num} registration was not pending and has been skipped."
 msgid_plural "{num} registrations were not pending and have been skipped."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{num} O registro foi não está pendente e foi ignorado."
+msgstr[1] "{num} os registros não estavam pendentes e foram ignorados."
+msgstr[2] "{num} os registros não estavam pendentes e foram ignorados."
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 msgid ""
@@ -22390,13 +22571,13 @@ msgstr ""
 #, python-brace-format
 msgid "{num} registration was successfully rejected."
 msgid_plural "{num} registrations were successfully rejected."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{num} O registro foi foi rejeitado com sucesso."
+msgstr[1] "{num} os registros foram rejeitados com sucesso."
+msgstr[2] "{num} os registros foram rejeitados com sucesso."
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 msgid "The selected registrations were successfully reset."
-msgstr ""
+msgstr "Os registros selecionados foram redefinidos com sucesso."
 
 #: indico/modules/events/registration/controllers/management/reglists.py
 #, python-brace-format
@@ -22452,7 +22633,7 @@ msgstr "Documento '{}' excluído com sucesso"
 
 #: indico/modules/events/registration/controllers/management/sections.py
 msgid "Sections with fields used as conditional cannot be disabled"
-msgstr ""
+msgstr "Seções com campos utilizados como condições não podem ser desativadas"
 
 #: indico/modules/events/registration/controllers/management/tags.py
 msgid "A new tag has been created."
@@ -22473,24 +22654,28 @@ msgid ""
 "Cannot be switched back to named mode when anonymous accompanying persons "
 "are registered."
 msgstr ""
+"Não é possível voltar ao modo nominal quando há acompanhantes anônimos "
+"registrados."
 
 #: indico/modules/events/registration/fields/accompanying.py
 msgid ""
 "Anonymous accompanying persons cannot be enabled while tickets for "
 "accompanying persons are enabled."
 msgstr ""
+"Não é possível ativar acompanhantes anônimos enquanto os ingressos para "
+"acompanhantes estiverem ativados."
 
 #: indico/modules/events/registration/fields/accompanying.py
 msgid "Cannot be enabled when accompanying persons are registered."
-msgstr ""
+msgstr "Não pode ser ativado quando há acompanhantes registrados."
 
 #: indico/modules/events/registration/fields/accompanying.py
 #, python-brace-format
 msgid "{count} person"
 msgid_plural "{count} persons"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{count} pessoa"
+msgstr[1] "{count} pessoas"
+msgstr[2] "{count} pessoas"
 
 #: indico/modules/events/registration/fields/accompanying.py
 #: indico/modules/events/registration/fields/simple.py
@@ -22500,7 +22685,7 @@ msgstr "Não há lugares para esta opção."
 #: indico/modules/events/registration/fields/base.py
 #, python-brace-format
 msgid "Value of \"{form_item}\" ({parent_form_item})"
-msgstr ""
+msgstr "Valor de “{form_item} ” ({parent_form_item})"
 
 #: indico/modules/events/registration/fields/choices.py
 #, python-brace-format
@@ -22525,11 +22710,11 @@ msgstr "A data de chegada não pode ser definida após a data de partida."
 
 #: indico/modules/events/registration/fields/choices.py
 msgid "Arrival date is not within the required range."
-msgstr ""
+msgstr "A data de chegada não está dentro do intervalo exigido."
 
 #: indico/modules/events/registration/fields/choices.py
 msgid "Departure date is not within the required range."
-msgstr ""
+msgstr "A data de partida não está dentro do intervalo exigido."
 
 #: indico/modules/events/registration/fields/choices.py
 #, python-brace-format
@@ -22540,9 +22725,9 @@ msgstr "Não há salas suficientes em '{0}'"
 #, python-brace-format
 msgid "{n} night"
 msgid_plural "{n} nights"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{n} noite"
+msgstr[1] "{n} noites"
+msgstr[2] "{n} noites"
 
 #: indico/modules/events/registration/fields/sessions.py
 #, python-brace-format
@@ -22556,17 +22741,17 @@ msgstr "Selecione pelo menos {min} sessões."
 
 #: indico/modules/events/registration/fields/simple.py
 msgid "Maximum date must be greater than the minimum date."
-msgstr ""
+msgstr "A data máxima deve ser posterior à data mínima."
 
 #: indico/modules/events/registration/fields/simple.py
 #, python-brace-format
 msgid "Date cannot be before {}"
-msgstr ""
+msgstr "A data não pode ser anterior a {}"
 
 #: indico/modules/events/registration/fields/simple.py
 #, python-brace-format
 msgid "Date cannot be after {}"
-msgstr ""
+msgstr "A data não pode ser posterior a {}"
 
 #: indico/modules/events/registration/fields/simple.py
 msgid "Invalid date"
@@ -22577,6 +22762,8 @@ msgid ""
 "Please enter a valid phone number with international prefix (e.g., +41 "
 "1234567)"
 msgstr ""
+"Insira um número de telefone válido com o prefixo internacional (por "
+"exemplo, +41 1234567)"
 
 #: indico/modules/events/registration/fields/simple.py
 msgid "Invalid file UUID"
@@ -22718,6 +22905,14 @@ msgstr "Fechado"
 #: indico/modules/events/registration/templates/display/regform_list.html
 msgid "Closes"
 msgstr "Fecha"
+
+#: indico/modules/events/registration/templates/display/_regform_info.html
+msgid ""
+"If you modify this registration, it needs to be approved again by the event "
+"organizer."
+msgstr ""
+"Se você alterar essa inscrição, ela precisará ser aprovada novamente pelo "
+"organizador do Evento."
 
 #: indico/modules/events/registration/templates/display/_regform_invitation_info.html
 msgid ""
@@ -22995,7 +23190,7 @@ msgstr "Inscreva-se para participação"
 
 #: indico/modules/events/registration/templates/display/event_header.html
 msgid "View full list"
-msgstr ""
+msgstr "Ver lista completa"
 
 #: indico/modules/events/registration/templates/display/event_header.html
 #, python-format
@@ -23064,8 +23259,13 @@ msgid "Log in to proceed"
 msgstr "Entre para continuar"
 
 #: indico/modules/events/registration/templates/display/regform_display.html
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid "Participation in this event is moderated"
 msgstr "Participação neste evento é moderada"
+
+#: indico/modules/events/registration/templates/display/regform_display.html
+msgid "The organizers will have to approve this registration."
+msgstr ""
 
 #: indico/modules/events/registration/templates/display/regform_display.html
 msgid "The organizers will have to approve your application."
@@ -23097,12 +23297,6 @@ msgstr "O número máximo de inscrições foi atingido"
 #: indico/modules/events/registration/templates/display/regform_list.html
 msgid "No registration forms available for this event"
 msgstr "Não há formulários de registro disponíveis para este evento"
-
-#: indico/modules/events/registration/templates/display/registration_modify.html
-msgid ""
-"If you modify this registration, it needs to be approved again by the event "
-"organizer."
-msgstr ""
 
 #: indico/modules/events/registration/templates/display/registration_modify.html
 msgid "Skip to registration form"
@@ -23692,7 +23886,7 @@ msgstr "Enviado: %(submitted)s"
 #: indico/modules/events/registration/templates/management/_registration_details.html
 #, python-format
 msgid "Modified: %(modified)s"
-msgstr ""
+msgstr "Modificado: %(modified)s"
 
 #: indico/modules/events/registration/templates/management/_registration_details.html
 #, python-format
@@ -23842,7 +24036,7 @@ msgstr "Definir o prazo de modificação"
 
 #: indico/modules/events/registration/templates/management/_registration_details.html
 msgid "View all logs related to this registration."
-msgstr ""
+msgstr "Visualizar todos os registros relacionados a este cadastro."
 
 #: indico/modules/events/registration/templates/management/_reglist.html
 #, python-format
@@ -24212,15 +24406,15 @@ msgstr "Criar tags para marcar e filtrar inscrições"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "Announcement for multiple registration forms"
-msgstr ""
+msgstr "Anúncio sobre formulários de inscrição múltiplos"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "Display a text on top of the registration form list"
-msgstr ""
+msgstr "Exibir um texto acima da lista de formulários de cadastro"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "Edit announcement for multiple registration forms"
-msgstr ""
+msgstr "Editar anúncio para vários formulários de inscrição"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "List of registration forms"
@@ -24228,11 +24422,11 @@ msgstr "Lista de formulários de inscrição"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "Clone this registration form"
-msgstr ""
+msgstr "Clone este formulário de inscrição"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "Clone registration form"
-msgstr ""
+msgstr "Formulário de registro de clone"
 
 #: indico/modules/events/registration/templates/management/regform_list.html
 msgid "Delete this registration form"
@@ -24322,11 +24516,11 @@ msgstr "Rejeitar inscrições"
 
 #: indico/modules/events/registration/templates/management/regform_reglist.html
 msgid "Do you really want to reset the selected registrations?"
-msgstr ""
+msgstr "Você realmente deseja redefinir os registros selecionados?"
 
 #: indico/modules/events/registration/templates/management/regform_reglist.html
 msgid "Reset registrations"
-msgstr ""
+msgstr "Redefinir registros"
 
 #: indico/modules/events/registration/templates/management/regform_reglist.html
 msgid "Check-in control"
@@ -24373,6 +24567,10 @@ msgstr "%(places)s lugares disponíveis"
 #: indico/modules/events/registration/templates/management/regform_stats.html
 msgid "Registrants per country"
 msgstr "Inscritos por país"
+
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
+msgid "The organizers will have to approve these registrations."
+msgstr ""
 
 #: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid ""
@@ -24445,7 +24643,7 @@ msgstr "Informações de registro gerais"
 
 #: indico/modules/events/registration/templates/management/reglist_filter.html
 msgid "Additional data"
-msgstr ""
+msgstr "Dados adicionais"
 
 #: indico/modules/events/registration/templates/management/reglist_filter.html
 msgid "Click to show/hide disabled sections"
@@ -24481,7 +24679,7 @@ msgstr "Livro de Inscritos"
 
 #: indico/modules/events/registration/templates/pdf/participants_book.html
 msgid "Table of Contents"
-msgstr ""
+msgstr "Índice"
 
 #: indico/modules/events/registration/templates/pdf/participants_book.html
 #: indico/modules/events/registration/wallets/apple.py
@@ -24491,12 +24689,12 @@ msgstr "Detalhes do registro"
 
 #: indico/modules/events/registration/templates/pdf/participants_book.html
 msgid "Personal details"
-msgstr ""
+msgstr "Dados pessoais"
 
 #: indico/modules/events/registration/templates/pdf/participants_book.html
 #, python-format
 msgid "Page %(page)s"
-msgstr ""
+msgstr "Página %(page)s"
 
 #: indico/modules/events/registration/templates/pdf/participants_table.html
 msgid "List of registrants"
@@ -24557,11 +24755,11 @@ msgstr "Um lembrete em {} foi criado."
 
 #: indico/modules/events/reminders/forms.py
 msgid "Before the event start time"
-msgstr ""
+msgstr "Antes do horário de início do jogo “ Evento ”"
 
 #: indico/modules/events/reminders/forms.py
 msgid "After the event end time"
-msgstr ""
+msgstr "Após o horário de encerramento do “ Evento ”"
 
 #: indico/modules/events/reminders/forms.py
 msgid "Fixed date/time"
@@ -24585,35 +24783,39 @@ msgstr "Um e-mail por linha"
 
 #: indico/modules/events/reminders/forms.py
 msgid "Send the reminder to participants/registrants of the event."
-msgstr ""
+msgstr "Envie o lembrete aos participantes/inscritos do Evento."
 
 #: indico/modules/events/reminders/forms.py
 msgid "Filter by forms"
-msgstr ""
+msgstr "Filtrar por formulários"
 
 #: indico/modules/events/reminders/forms.py
 msgid ""
 "Select registration forms here to restrict sending the reminder to the "
 "selected ones."
 msgstr ""
+"Selecione aqui os formulários de inscrição para restringir o envio do "
+"lembrete apenas aos selecionados."
 
 #: indico/modules/events/reminders/forms.py
 msgid "Filter by tags"
-msgstr ""
+msgstr "Filtrar por tags"
 
 #: indico/modules/events/reminders/forms.py
 msgid "Limit reminders to participants with these tags."
-msgstr ""
+msgstr "Limite os lembretes aos participantes com essas tags."
 
 #: indico/modules/events/reminders/forms.py
 msgid "All tags must be present"
-msgstr ""
+msgstr "Todas as tags devem estar presentes"
 
 #: indico/modules/events/reminders/forms.py
 msgid ""
 "Participants must have all of the selected tags. Otherwise at least one of "
 "them."
 msgstr ""
+"Os participantes devem ter todas as tags selecionadas. Caso contrário, devem"
+" ter pelo menos uma delas."
 
 #: indico/modules/events/reminders/forms.py
 msgid "Send the reminder to all speakers/chairpersons of the event."
@@ -24659,21 +24861,23 @@ msgstr "É necessário pelo menos um tipo de destinatário."
 
 #: indico/modules/events/reminders/forms.py
 msgid "The specified date is in the past."
-msgstr ""
+msgstr "A data indicada já passou."
 
 #: indico/modules/events/reminders/forms.py
 msgid ""
 "Recipient-specific placeholders are not allowed when email addresses are "
 "entered manually."
 msgstr ""
+"Não é permitido usar espaços reservados específicos para destinatários "
+"quando os endereços de e-mail são inseridos manualmente."
 
 #: indico/modules/events/reminders/placeholders.py
 msgid "First name of the recipient"
-msgstr ""
+msgstr "Nome do destinatário"
 
 #: indico/modules/events/reminders/placeholders.py
 msgid "Last name of the recipient"
-msgstr ""
+msgstr "Sobrenome do destinatário"
 
 #: indico/modules/events/reminders/templates/edit_reminder.html
 msgid "This reminder is overdue and will be sent within a few minutes."
@@ -24709,15 +24913,15 @@ msgstr ""
 
 #: indico/modules/events/reminders/templates/reminders.html
 msgid "Pending reminders"
-msgstr ""
+msgstr "Lembretes pendentes"
 
 #: indico/modules/events/reminders/templates/reminders.html
 msgid "Add custom reminder"
-msgstr ""
+msgstr "Adicionar lembrete personalizado"
 
 #: indico/modules/events/reminders/templates/reminders.html
 msgid "Add standard reminder"
-msgstr ""
+msgstr "Adicionar lembrete padrão"
 
 #: indico/modules/events/reminders/templates/reminders.html
 msgid "There are no pending reminders."
@@ -24725,7 +24929,7 @@ msgstr "Não há lembretes pendentes"
 
 #: indico/modules/events/reminders/templates/reminders.html
 msgid "Sent reminders"
-msgstr ""
+msgstr "Lembretes enviados"
 
 #: indico/modules/events/reminders/templates/emails/_agenda.html
 #: indico/modules/events/reminders/templates/emails/_agenda.txt
@@ -24749,6 +24953,8 @@ msgid ""
 "Please note that the event <a href=\"%(url)s\">\"%(title)s\"%(label)s</a> "
 "will start on %(start)s (%(tz)s)."
 msgstr ""
+"Observe que o Evento <a href=\"%(url)s\">\"%(title)s\"%(label)s</a> será "
+"disponibilizado em %(start)s (%(tz)s)."
 
 #: indico/modules/events/reminders/templates/emails/event_reminder.html
 #: indico/modules/events/reminders/templates/emails/event_reminder.txt
@@ -25154,6 +25360,8 @@ msgstr ""
 #: indico/modules/events/series/controllers.py
 msgid "You can only manage a series if you can manage all its events."
 msgstr ""
+"Só é possível gerenciar uma série se for possível gerenciar todos os seus "
+"eventos."
 
 #: indico/modules/events/series/schemas.py
 msgid "At least one event is already in a series."
@@ -25751,7 +25959,7 @@ msgstr "O título da pergunta"
 
 #: indico/modules/events/surveys/fields/base.py
 msgid "The description (shown below the question's field)."
-msgstr ""
+msgstr "A descrição (exibida abaixo do campo da pergunta)."
 
 #: indico/modules/events/surveys/fields/base.py
 msgid "If the user has to answer the question."
@@ -25893,7 +26101,7 @@ msgstr ""
 
 #: indico/modules/events/surveys/templates/management/_questionnaire_preview.html
 msgid "Clone section"
-msgstr ""
+msgstr "Seção “Clonar”"
 
 #: indico/modules/events/surveys/templates/management/_questionnaire_preview.html
 msgid "Edit section"
@@ -26398,13 +26606,15 @@ msgstr "Ainda não há tipos de ID externos."
 
 #: indico/modules/events/templates/admin/allowed_keywords.html
 msgid "Allowed keywords"
-msgstr ""
+msgstr "Palavras-chave permitidas"
 
 #: indico/modules/events/templates/admin/allowed_keywords.html
 msgid ""
 "Define the list of allowed keywords. An empty list implies any keyword is "
 "valid."
 msgstr ""
+"Defina a lista de palavras-chave permitidas. Uma lista vazia significa que "
+"qualquer palavra-chave é válida."
 
 #: indico/modules/events/templates/admin/autolinker.html
 msgid "Auto-linked Patterns"
@@ -26475,7 +26685,7 @@ msgstr ""
 
 #: indico/modules/events/templates/admin/unlisted_events.html
 msgid "Potential misconfiguration"
-msgstr ""
+msgstr "Possível configuração incorreta"
 
 #: indico/modules/events/templates/admin/unlisted_events.html
 #, python-format
@@ -26484,6 +26694,9 @@ msgid ""
 "regular users, but unlisted events are enabled without restricting who can "
 "create them."
 msgstr ""
+"A configuração do seu sistema Indico %(link)snão permite a pesquisa de "
+"usuários%(endlink)s para usuários comuns, mas os eventos não listados estão "
+"habilitados sem restrições quanto a quem pode criá-los."
 
 #: indico/modules/events/templates/admin/unlisted_events.html
 msgid ""
@@ -26491,6 +26704,10 @@ msgid ""
 "configured search restriction is not effective, as anyone can become an "
 "event manager by simply creating an unlisted event."
 msgstr ""
+"A menos que a criação de contas no Indico seja restrita ou moderada, isso "
+"significa que a restrição de pesquisa configurada não está em vigor, já que "
+"qualquer pessoa pode se tornar um administrador do Evento simplesmente "
+"criando um endereço Evento não listado."
 
 #: indico/modules/attachments/client/js/legacy.js
 #: indico/modules/events/templates/display/access_key.html
@@ -26521,11 +26738,11 @@ msgstr "Vá para a página principal"
 #: indico/modules/events/templates/display/indico/meeting.html
 #: indico/web/templates/layout/base.html
 msgid "Skip to main content"
-msgstr ""
+msgstr "Ir direto para o conteúdo principal"
 
 #: indico/modules/events/templates/display/conference.html
 msgid "Conference information"
-msgstr ""
+msgstr "Informações sobre a conferência"
 
 #: indico/modules/events/templates/display/conference.html
 msgid "Date/Time"
@@ -26542,7 +26759,7 @@ msgstr "Fim"
 #: indico/modules/events/templates/display/conference.html
 #, python-format
 msgid "All times are in %(display_tz)s"
-msgstr ""
+msgstr "Todos os horários estão em %(display_tz)s"
 
 #: indico/modules/events/templates/display/conference.html
 msgid "Go to map"
@@ -26654,7 +26871,7 @@ msgstr "Fuso horário %(tz)s"
 
 #: indico/modules/events/templates/display/conference/base.html
 msgid "Event menu"
-msgstr ""
+msgstr "Evento menu"
 
 #: indico/modules/events/templates/display/indico/_common.html
 msgid "Show room on map"
@@ -26857,19 +27074,20 @@ msgstr ""
 
 #: indico/modules/events/templates/reviews/_common.html
 msgid "The submission period has ended."
-msgstr ""
+msgstr "O prazo para envio de inscrições já terminou."
 
 #: indico/modules/events/templates/reviews/_common.html
 msgid "The submission period is open until the submission deadline."
-msgstr ""
+msgstr "O prazo para inscrições está aberto até a data limite para inscrição."
 
 #: indico/modules/events/templates/reviews/_common.html
 msgid "The submission period is open. No submission deadline is set."
 msgstr ""
+"O período de inscrição está aberto. Não há prazo final para inscrições."
 
 #: indico/modules/events/templates/reviews/_common.html
 msgid "The submission period has not yet opened."
-msgstr ""
+msgstr "O prazo para inscrições ainda não foi aberto."
 
 #: indico/modules/events/templates/reviews/_common.html
 msgid "Opening day"
@@ -27711,7 +27929,7 @@ msgstr ""
 
 #: indico/modules/legal/templates/admin_agreement_banner.html
 msgid "This user has not accepted the latest terms."
-msgstr ""
+msgstr "Este usuário não aceitou os termos mais recentes."
 
 #: indico/modules/legal/templates/admin_agreement_banner.html
 #, python-format
@@ -27752,17 +27970,19 @@ msgstr "Termos obrigatórios"
 
 #: indico/modules/logs/controllers.py
 msgid "The email has been re-sent."
-msgstr ""
+msgstr "O e-mail foi reenviado."
 
 #: indico/modules/logs/forms.py
 msgid "Preface"
-msgstr ""
+msgstr "Prefácio"
 
 #: indico/modules/logs/forms.py
 msgid ""
 "Explain why you are resending this email. The text will be placed before the"
 " original message."
 msgstr ""
+"Explique por que você está reenviando este e-mail. O texto será inserido "
+"antes da mensagem original."
 
 #. Access Control List
 #: indico/modules/logs/models/entries.py indico/modules/vc/forms.py
@@ -27776,11 +27996,11 @@ msgstr "Administrador"
 
 #: indico/modules/logs/models/entries.py
 msgid "Registration form details"
-msgstr ""
+msgstr "Detalhes do formulário de inscrição"
 
 #: indico/modules/logs/models/entries.py
 msgid "Abstract details"
-msgstr ""
+msgstr "Detalhes do resumo"
 
 #: indico/modules/logs/templates/entry_email.html
 msgid "From"
@@ -27792,38 +28012,38 @@ msgstr "Para"
 
 #: indico/modules/logs/templates/entry_email.html
 msgid "No attachments"
-msgstr ""
+msgstr "Sem anexos"
 
 #. Status
 #: indico/modules/logs/templates/entry_email.html
 msgctxt "status"
 msgid "Pending"
-msgstr ""
+msgstr "Em espera"
 
 #. Status
 #: indico/modules/logs/templates/entry_email.html
 msgctxt "status"
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. Status
 #: indico/modules/logs/templates/entry_email.html
 msgctxt "status"
 msgid "Failed"
-msgstr ""
+msgstr "Falha"
 
 #: indico/modules/logs/templates/entry_email.html
 #: indico/modules/logs/templates/resend_email_dialog.html
 msgid "Re-send email"
-msgstr ""
+msgstr "Reenviar e-mail"
 
 #: indico/modules/logs/templates/entry_email.html
 msgid "Re-sending emails with attachments is not supported."
-msgstr ""
+msgstr "O reenvio de e-mails com anexos não é permitido."
 
 #: indico/modules/logs/templates/entry_email.html
 msgid "This email has not been sent yet."
-msgstr ""
+msgstr "Este e-mail ainda não foi enviado."
 
 #: indico/modules/logs/templates/entry_simple.html
 msgid "No data to display"
@@ -27831,11 +28051,11 @@ msgstr "Sem dados para mostrar"
 
 #: indico/modules/logs/templates/resend_email_dialog.html
 msgid "BCC"
-msgstr ""
+msgstr "CCO"
 
 #: indico/modules/logs/templates/resend_email_dialog.html
 msgid "Original message"
-msgstr ""
+msgstr "Mensagem original"
 
 #: indico/modules/networks/__init__.py
 #: indico/modules/networks/templates/networks.html
@@ -28409,11 +28629,11 @@ msgstr "Permite pré-reservar o quarto"
 
 #: indico/modules/rb/__init__.py
 msgid "Allows booking rooms in the location"
-msgstr ""
+msgstr "Permite que haja quartos do tipo “ reserva ” no local"
 
 #: indico/modules/rb/__init__.py
 msgid "Allows prebooking rooms in the location"
-msgstr ""
+msgstr "Permite a reserva antecipada de quartos no local"
 
 #: indico/modules/rb/__init__.py
 msgctxt "Room booking permission name"
@@ -28448,7 +28668,7 @@ msgstr "Salas que sou dono"
 
 #: indico/modules/rb/settings.py
 msgid "Rooms I own, manage or moderate"
-msgstr ""
+msgstr "Salas das quais sou proprietário, administrador ou moderador"
 
 #: indico/modules/rb/user_prefs.py
 msgid "Room notifications"
@@ -28459,6 +28679,9 @@ msgid ""
 "If you own, manage or moderate any rooms, you can choose whether to receive "
 "notifications about activity related to them."
 msgstr ""
+"Se você for proprietário, administrador ou moderador de alguma sala, poderá "
+"escolher se deseja receber notificações sobre as atividades relacionadas a "
+"elas."
 
 #: indico/modules/rb/user_prefs.py
 msgid "Room blacklist"
@@ -28525,11 +28748,11 @@ msgstr "A sala foi excluída"
 
 #: indico/modules/rb/controllers/backend/bookings.py
 msgid "This booking has already been approved or rejected."
-msgstr ""
+msgstr "Este reserva já foi aprovado ou rejeitado."
 
 #: indico/modules/rb/controllers/backend/bookings.py
 msgid "This booking has already been cancelled or rejected."
-msgstr ""
+msgstr "Este reserva já foi cancelado ou rejeitado."
 
 #: indico/modules/rb/event/fields.py
 msgid "Enter contribution title or #id"
@@ -29075,9 +29298,9 @@ msgstr "Administradores"
 #: indico/modules/users/__init__.py
 #: indico/modules/users/templates/affiliations_dashboard.html
 msgid "Affiliations"
-msgstr ""
+msgstr "Afiliações"
 
-#: indico/modules/users/__init__.py
+#: indico/modules/users/__init__.py indico/modules/users/controllers.py
 #: indico/modules/users/templates/dashboard.html
 msgid "Dashboard"
 msgstr "Painel de Controle"
@@ -29144,7 +29367,7 @@ msgstr "URL inválido do servidor Mastodon."
 #: indico/modules/users/controllers.py
 #, python-brace-format
 msgid "The email address {email} has been added to the account."
-msgstr ""
+msgstr "O endereço de e-mail {email} foi adicionado à conta."
 
 #: indico/modules/users/controllers.py
 #, python-brace-format
@@ -29261,7 +29484,7 @@ msgstr "Os usuários foram mesclados com sucesso."
 
 #: indico/modules/users/controllers.py
 msgid "A user with this email address already exists."
-msgstr ""
+msgstr "Já existe um usuário com esse endereço de e-mail."
 
 #: indico/modules/users/controllers.py
 msgid "The request has been approved."
@@ -29284,12 +29507,12 @@ msgstr "{name} foi desbloqueado."
 #: indico/modules/users/controllers.py
 #, python-brace-format
 msgid "{user_name} has been deleted."
-msgstr ""
+msgstr "{user_name} foi excluído."
 
 #: indico/modules/users/controllers.py
 #, python-brace-format
 msgid "{user_name} has been anonymized."
-msgstr ""
+msgstr "{user_name} foi tornada anônima."
 
 #: indico/modules/users/forms.py
 msgid "Language"
@@ -29394,7 +29617,7 @@ msgstr "Adicionar novo endereço de e-mail"
 
 #: indico/modules/users/forms.py
 msgid "Skip email validation"
-msgstr ""
+msgstr "Ignorar a validação do e-mail"
 
 #: indico/modules/users/forms.py
 msgid "Include deleted"
@@ -29426,11 +29649,11 @@ msgstr "O usuário que irá manter-se ativo no final"
 
 #: indico/modules/users/forms.py
 msgid "Account creation notifications"
-msgstr ""
+msgstr "Notificações sobre a criação de contas"
 
 #: indico/modules/users/forms.py
 msgid "Notify all admins"
-msgstr ""
+msgstr "Notificar todos os administradores"
 
 #: indico/modules/users/forms.py
 msgid ""
@@ -29442,13 +29665,15 @@ msgstr ""
 
 #: indico/modules/users/forms.py
 msgid "Notify emails"
-msgstr ""
+msgstr "E-mails de notificação"
 
 #: indico/modules/users/forms.py
 msgid ""
 "List of email addresses that receive a notification whenever a new local "
 "account is created. One email address per line."
 msgstr ""
+"Lista de endereços de e-mail que recebem uma notificação sempre que uma nova"
+" conta local é criada. Um endereço de e-mail por linha."
 
 #: indico/modules/users/forms.py
 msgid "Email blacklist"
@@ -29486,13 +29711,15 @@ msgstr "Campos que um novo usuário deve preencher ao solicitar uma conta"
 
 #: indico/modules/users/forms.py
 msgid "Restrict affiliations"
-msgstr ""
+msgstr "Restringir afiliações"
 
 #: indico/modules/users/forms.py
 msgid ""
 "If enabled, users can only choose from predefined affiliations but not enter"
 " custom ones."
 msgstr ""
+"Se essa opção estiver ativada, os usuários poderão escolher apenas entre as "
+"afiliações predefinidas, sem poder inserir afiliações personalizadas."
 
 #: indico/modules/users/forms.py
 msgid "Set login details"
@@ -29697,7 +29924,7 @@ msgstr "Seus eventos à mão"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You do not have management rights"
-msgstr ""
+msgstr "Você não possui direitos de administração"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You are a reviewer"
@@ -29705,7 +29932,7 @@ msgstr "Você é um revisor"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You are not a reviewer"
-msgstr ""
+msgstr "Você não é um revisor"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You are an attendee"
@@ -29713,7 +29940,7 @@ msgstr "Você é um participante"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You are not an attendee"
-msgstr ""
+msgstr "Você não é um participante"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You have favorited this event"
@@ -29721,7 +29948,7 @@ msgstr "Você favoritou isso Evento"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You have not favorited this event"
-msgstr ""
+msgstr "Você ainda não adicionou isso aos favoritos Evento"
 
 #: indico/modules/users/templates/dashboard.html
 msgid "You have no events."
@@ -29774,42 +30001,49 @@ msgid ""
 "validation\" checkbox below to immediately add the address. When doing so, "
 "make sure that the address is correct and belongs to the user."
 msgstr ""
+"Você está editando outro usuário como administrador. Ao adicionar um "
+"endereço de e-mail secundário, um e-mail de verificação será enviado para o "
+"novo endereço, e o usuário precisa estar conectado para usar o link de "
+"confirmação contido nesse e-mail. Caso ele não consiga mais fazer login, "
+"você precisará marcar a caixa de seleção “Ignorar validação por e-mail” "
+"abaixo para adicionar o endereço imediatamente. Ao fazer isso, certifique-se"
+" de que o endereço esteja correto e pertença ao usuário."
 
 #: indico/modules/users/templates/personal_data.html
 msgid "You cannot delete your own account"
-msgstr ""
+msgstr "Você não pode fazer o “ apagar ” da sua própria conta"
 
 #: indico/modules/users/templates/personal_data.html
 msgid "You cannot delete an admin account"
-msgstr ""
+msgstr "Não é possível fazer o “ apagar ” de uma conta de administrador"
 
 #: indico/modules/users/templates/personal_data.html
 #, python-format
 msgid "Delete %(name)s"
-msgstr ""
+msgstr "apagar %(name)s"
 
 #: indico/modules/users/templates/personal_data.html
 msgid "Delete User"
-msgstr ""
+msgstr "apagar Usuário"
 
 #: indico/modules/users/templates/personal_data.html
 msgid "Deleted user accounts cannot be restored."
-msgstr ""
+msgstr "Contas de usuário excluídas não podem ser restauradas."
 
 #: indico/modules/users/templates/personal_data.html
 #, python-format
 msgid "Yes, I want to delete %(name)s"
-msgstr ""
+msgstr "Sim, quero apagar %(name)s"
 
 #: indico/modules/users/templates/personal_data.html
 msgid "Once deleted, the following will happen:"
-msgstr ""
+msgstr "Após a exclusão, ocorrerá o seguinte:"
 
 #: indico/modules/users/templates/personal_data.html
 #, python-format
 msgid ""
 "<strong>%(first_name)s</strong> will no longer be able to access Indico."
-msgstr ""
+msgstr "<strong>%(first_name)s</strong> não poderá mais acessar o Indico."
 
 #: indico/modules/users/templates/personal_data.html
 #, python-format
@@ -29818,6 +30052,9 @@ msgid ""
 "this does not affect their presence in events as a speaker or other role; "
 "they will still be listed in such capacities where applicable."
 msgstr ""
+"<strong>%(first_name)s</strong> serão removidos de todas as áreas do Indico "
+"— isso não afeta sua participação em eventos como palestrante ou em outras "
+"funções; eles continuarão sendo listados nessas funções, quando for o caso."
 
 #: indico/modules/users/templates/personal_data.html
 #, python-format
@@ -29826,6 +30063,9 @@ msgid ""
 "will be anonymized and all personal data associated with the user will be "
 "removed from Indico."
 msgstr ""
+"Nos casos em que não for possível apagar <strong>%(first_name)s</strong>, os"
+" dados serão anonimizados e todas as informações pessoais associadas ao "
+"usuário serão removidas do Indico."
 
 #: indico/modules/users/templates/registration_requests.html
 #: indico/modules/users/templates/users_admin.html
@@ -30360,9 +30600,9 @@ msgstr[2] "{0} dia"
 #, python-brace-format
 msgid "{0} week"
 msgid_plural "{0} weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{0} semana"
+msgstr[1] "{0} semanas"
+msgstr[2] "{0} semanas"
 
 #. Shorthand form for the number of seconds
 #: indico/util/date_time.py
@@ -30405,9 +30645,9 @@ msgstr[2] "{0}d"
 #, python-brace-format
 msgid "{0}w"
 msgid_plural "{0}w"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "{0}w"
+msgstr[1] "{0}w"
+msgstr[2] "{0}w"
 
 #: indico/util/date_time.py
 msgid "yesterday"
@@ -30452,24 +30692,24 @@ msgstr "EEEE"
 #. keep the single quotes around the string
 #: indico/util/date_time.py
 msgid "'yesterday'"
-msgstr ""
+msgstr "'ontem'"
 
 #. keep the single quotes around the string
 #: indico/util/date_time.py
 msgid "'today'"
-msgstr ""
+msgstr "'hoje'"
 
 #. keep the single quotes around the string
 #: indico/util/date_time.py
 msgid "'tomorrow'"
-msgstr ""
+msgstr "'amanhã'"
 
 #. keep the single quotes around the string, and only translate the "Last".
 #. EEEE is a babel-style placeholder for the long weekday (you should probably
 #. keep this as-is)
 #: indico/util/date_time.py
 msgid "'last' EEEE"
-msgstr ""
+msgstr "'último' EEEE"
 
 #. keep the single quotes around the strings, and only translate the text
 #. inside
@@ -30522,21 +30762,21 @@ msgstr "{date_fmt} 'às' {time_fmt}"
 #: indico/util/date_time.py
 #, python-brace-format
 msgid "'yesterday' 'at' {time_fmt}"
-msgstr ""
+msgstr "'ontem' 'às' {time_fmt}"
 
 #. keep the single quotes around the strings, and only translate the text
 #. inside
 #: indico/util/date_time.py
 #, python-brace-format
 msgid "'today' 'at' {time_fmt}"
-msgstr ""
+msgstr "'hoje' 'em' {time_fmt}"
 
 #. keep the single quotes around the strings, and only translate the text
 #. inside
 #: indico/util/date_time.py
 #, python-brace-format
 msgid "'tomorrow' 'at' {time_fmt}"
-msgstr ""
+msgstr "'amanhã' 'às' {time_fmt}"
 
 #. keep the single quotes around the strings, and only translate the text
 #. inside.
@@ -30545,7 +30785,7 @@ msgstr ""
 #: indico/util/date_time.py
 #, python-brace-format
 msgid "'last' EEEE 'at' {time_fmt}"
-msgstr ""
+msgstr "'último' EEEE 'em' {time_fmt}"
 
 #: indico/util/marshmallow.py indico/web/forms/validators.py
 msgid "Links and images may not use relative URLs."
@@ -30555,6 +30795,7 @@ msgstr "Links e imagens não podem usar URLs relativos."
 msgid ""
 "This field contains a forbidden link. Did you mean to use a placeholder?"
 msgstr ""
+"Este campo contém um link proibido. Você quis usar um marcador de lugar?"
 
 #: indico/util/marshmallow.py
 msgid "Invalid placeholder format"
@@ -30589,11 +30830,11 @@ msgstr "Os metadados contidos no código YAML são inválidos: {error}"
 #: indico/util/passwords.py
 #, python-brace-format
 msgid "Passwords must be at least {} characters long."
-msgstr ""
+msgstr "As senhas devem ter, no mínimo, {} caracteres."
 
 #: indico/util/passwords.py
 msgid "Passwords cannot be longer than 72 characters"
-msgstr ""
+msgstr "As senhas não podem ter mais de 72 caracteres"
 
 #: indico/util/passwords.py
 msgid "Passwords may not contain the word \"indico\" or variations."
@@ -30605,7 +30846,7 @@ msgstr "Senhas não podem conter seu nome de usuário."
 
 #: indico/util/passwords.py
 msgid "Passwords may not contain your email address."
-msgstr ""
+msgstr "As senhas não podem conter seu endereço de e-mail."
 
 #: indico/util/passwords.py
 msgid "This password has been seen in previous data breaches."
@@ -30828,7 +31069,7 @@ msgstr "Por favor faça o login para acessar esta página."
 
 #: indico/web/flask/errors.py
 msgid "Validation Error"
-msgstr ""
+msgstr "Erro de validação"
 
 #: indico/web/flask/errors.py
 #, python-brace-format
@@ -30845,7 +31086,7 @@ msgstr "Houve um erro no banco de dados ao processar sua solicitação."
 
 #: indico/web/flask/errors.py
 msgid "Disallowed URL"
-msgstr ""
+msgstr "URL não permitido"
 
 #: indico/web/forms/base.py
 msgid ""
@@ -30985,16 +31226,16 @@ msgstr "Cor inválida selecionada"
 
 #: indico/web/forms/fields/datetime.py
 msgid "Seconds"
-msgstr ""
+msgstr "Segundos"
 
 #: indico/web/forms/fields/datetime.py
 msgctxt "Duration"
 msgid "Minutes"
-msgstr ""
+msgstr "Ata"
 
 #: indico/web/forms/fields/datetime.py
 msgid "Hours"
-msgstr ""
+msgstr "Horário de funcionamento"
 
 #: indico/web/forms/fields/datetime.py
 msgid "Weeks"
@@ -31011,15 +31252,15 @@ msgstr ""
 
 #: indico/web/forms/fields/datetime.py
 msgid "Years"
-msgstr ""
+msgstr "Anos"
 
 #: indico/web/forms/fields/datetime.py
 msgid "Disabled day selected"
-msgstr ""
+msgstr "Dia das Pessoas com Deficiência selecionado"
 
 #: indico/web/forms/fields/datetime.py
 msgid "Disabled date selected"
-msgstr ""
+msgstr "Data selecionada desativada"
 
 #: indico/web/forms/fields/datetime.py
 msgid "Date must be specified"
@@ -31063,7 +31304,7 @@ msgstr "Menu entrada"
 
 #: indico/web/forms/fields/simple.py
 msgid "Invalid keyword found"
-msgstr ""
+msgstr "Palavra-chave inválida encontrada"
 
 #: indico/web/forms/fields/simple.py
 msgid "URL is required"
@@ -31071,7 +31312,7 @@ msgstr "URL é obrigatória"
 
 #: indico/web/forms/fields/simple.py
 msgid "Only URLs starting with https:// (or http://) are allowed"
-msgstr ""
+msgstr "Somente URLs que comecem com https:// (ou http://) são permitidos"
 
 #: indico/web/forms/fields/simple.py
 msgid "Titles are required when more than one link is specified"
@@ -31113,6 +31354,8 @@ msgid ""
 "This object is <strong>only</strong> accessible by the "
 "<strong>managers</strong> of <strong>parent resources</strong>."
 msgstr ""
+"Este objeto <strong>só</strong> pode ser acessado pelos "
+"<strong>administradores</strong> dos <strong>recursos superiores</strong>."
 
 #: indico/web/templates/_protection_messages.html
 #, python-format
@@ -31299,11 +31542,11 @@ msgstr ""
 
 #: indico/web/templates/breadcrumbs.html
 msgid "Breadcrumb"
-msgstr ""
+msgstr "Navegação por trilha"
 
 #: indico/web/templates/breadcrumbs.html
 msgid "you are here"
-msgstr ""
+msgstr "você está aqui"
 
 #: indico/web/templates/confirmation_dialog.html
 msgid "I understand what this means. Please go ahead."
@@ -31320,7 +31563,7 @@ msgstr "Distribuído por %(indico)s"
 
 #: indico/web/templates/footer.html
 msgid "Site links"
-msgstr ""
+msgstr "Links do site"
 
 #: indico/web/templates/header.html
 msgid "Indico main page"
@@ -31888,7 +32131,7 @@ msgstr[2] "Você realmente quer apagar os {0} registros selecionados?"
 
 #: indico/modules/events/reminders/templates/edit_reminder.html
 msgid "Reminder preview"
-msgstr ""
+msgstr "Pré-visualização do lembrete"
 
 #: indico/modules/events/sessions/client/js/index.js
 msgid "Filter types"
@@ -32180,6 +32423,10 @@ msgstr "Mostrando {0} de {1} resultados."
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "There are no results."
 msgstr "Não há resultados."
+
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
+msgid "Make the search more specific for more accurate results"
+msgstr ""
 
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "Clear search"

@@ -13,9 +13,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Indico 3.3.13-dev\n"
+"Project-Id-Version: Indico 3.3.15-dev\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-17 13:00+0200\n"
+"POT-Creation-Date: 2026-12-18 16:22+0100\n"
 "PO-Revision-Date: 2024-12-12 10:20+0000\n"
 "Last-Translator: Pedro Lourenço <pedroob221@gmail.com>, 2025\n"
 "Language-Team: Mongolian (Mongolia) (https://app.transifex.com/indico/teams/6478/mn_MN/)\n"
@@ -209,7 +209,7 @@ msgstr "Миний Индикогийн профайлыг үүсгээрэй"
 #: indico/modules/auth/templates/accounts.html
 #: indico/modules/auth/templates/link_identity.html
 #: indico/modules/auth/templates/register_verify.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/abstracts/controllers/abstract_list.py
 #: indico/modules/events/abstracts/templates/display/submission.html
@@ -559,17 +559,17 @@ msgstr ""
 msgid "Delete category from favorites."
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 msgid "This action is irreversible"
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #, python-brace-format
 msgid "Are you sure you want to delete {recordName}?"
 msgstr ""
 
 #: indico/modules/categories/templates/management/settings.html
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/layout/templates/layout_conference.html
 #: indico/modules/events/management/templates/_action_menu.html
@@ -2630,6 +2630,11 @@ msgstr "Хяналт өөрчлөх"
 msgid "Submit review"
 msgstr "Хяналт оруулах"
 
+#: indico/modules/events/papers/client/js/components/Paper.jsx
+#, python-brace-format
+msgid "The Peer Review has been limited to {rounds} rounds of evaluation."
+msgstr ""
+
 #: indico/modules/events/papers/__init__.py
 #: indico/modules/events/papers/client/js/components/Paper.jsx
 msgid "Peer Reviewing"
@@ -4030,6 +4035,7 @@ msgstr "Файл"
 msgid "Single Choice"
 msgstr "Дан сонголт"
 
+#: indico/modules/events/contributions/contrib_fields.py
 #: indico/modules/events/registration/client/js/form/fields/registry.js
 msgid "Multiple Choice"
 msgstr ""
@@ -7104,6 +7110,7 @@ msgstr "Тэмдэглэлүүд"
 #: indico/modules/categories/templates/management/content.html
 #: indico/modules/search/client/js/components/SearchApp.jsx
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Categories"
 msgstr "Ангилалууд"
 
@@ -7399,11 +7406,13 @@ msgid "Are you sure you want to delete the affiliation {affiliation}?"
 msgstr ""
 
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Events at hand"
 msgstr "Үйл явдлууд"
 
 #: indico/modules/attachments/controllers/event_package.py
 #: indico/modules/users/client/js/dashboard.jsx
+#: indico/modules/users/controllers.py
 msgid "Everything"
 msgstr "Бүх зүйл"
 
@@ -9658,6 +9667,10 @@ msgstr "API түлхүүрийг блоклох"
 #: indico/modules/api/templates/user_profile.html
 msgid "This is the list of old keys associated with this user."
 msgstr "API түлхүүрийг блокоос гаргах"
+
+#: indico/modules/api/templates/user_profile.html
+msgid "This API key has been blocked.."
+msgstr ""
 
 #: indico/modules/api/templates/user_profile.html
 msgid "never used"
@@ -12165,6 +12178,10 @@ msgid "Support email"
 msgstr "Туслах цахим шуудан"
 
 #: indico/modules/core/templates/admin/settings.html
+msgid "Support URL"
+msgstr ""
+
+#: indico/modules/core/templates/admin/settings.html
 msgid "No-reply email"
 msgstr "Үл хариулах цахим шуудан"
 
@@ -13981,6 +13998,7 @@ msgstr "мөр байхгүй"
 
 #: indico/modules/events/abstracts/notifications.py
 #: indico/modules/events/abstracts/templates/management/_notification_tpl_list.html
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "in"
 msgstr "дотор"
 
@@ -14242,6 +14260,7 @@ msgstr ""
 "хувилбрыг өөрөө байршуулах шаардлагатай."
 
 #: indico/modules/events/abstracts/controllers/boa.py
+#: indico/modules/events/sessions/controllers/display.py
 #: indico/modules/events/timetable/controllers/display.py
 msgid "The contributions of this event have not been published yet"
 msgstr "Харахан хэвлэгдээгүй буй энэ үйл явдлын өгүүллүүд"
@@ -15752,6 +15771,7 @@ msgstr ""
 "болно!"
 
 #: indico/modules/events/agreements/forms.py
+#: indico/modules/events/persons/controllers.py
 #: indico/modules/events/registration/forms.py indico/util/marshmallow.py
 #, python-brace-format
 msgid "Missing placeholders: {}"
@@ -19010,6 +19030,26 @@ msgid "Keep papers hidden from participants even after they've been accepted."
 msgstr ""
 
 #: indico/modules/events/papers/forms.py
+msgid "Limit review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"Restrict the amount of review cycles where the author can be asked to make "
+"changes to their paper."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid "Max. review cycles"
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
+msgid ""
+"The max number of review cycles after which a paper needs to be accepted or "
+"rejected."
+msgstr ""
+
+#: indico/modules/events/papers/forms.py
 msgid ""
 "These users may always submit papers, even outside the regular submission "
 "period."
@@ -20797,8 +20837,8 @@ msgstr ""
 #: indico/modules/events/registration/forms.py
 msgid ""
 "If enabled, modifying a registration resets its approval status back to "
-"pending. Only applies to modifications made by the registrant, not by a "
-"manager."
+"pending, unless it is modified from the management area by a manager who can"
+" moderate registrations."
 msgstr ""
 
 #: indico/modules/events/registration/forms.py
@@ -20851,6 +20891,16 @@ msgstr "Өөрчлөлт хийхийг зөвшөөрөв"
 #: indico/modules/events/registration/forms.py
 msgid "Will users be able to modify their data? When?"
 msgstr "Хэрэглэгчид өгөгдлөө шинэчилж чадах уу? Хэзээ?"
+
+#: indico/modules/events/registration/forms.py
+msgid "Withdrawal allowed"
+msgstr ""
+
+#: indico/modules/events/registration/forms.py
+msgid ""
+"Allow withdrawing a registration outside the configured modification period."
+" Note that paid registrations can never be withdrawn by a participant."
+msgstr ""
 
 #: indico/modules/events/registration/forms.py
 msgid "Publish number of registrations"
@@ -21502,6 +21552,11 @@ msgstr "Таны бүртгэлийг буцаан татлаа"
 msgid "You declined the invitation to register."
 msgstr "Та бүртгүүлэх урилгаа татгалзлаа."
 
+#: indico/modules/events/registration/controllers/management/__init__.py
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "You are not authorized to manage this registration."
+msgstr ""
+
 #: indico/modules/events/registration/controllers/management/fields.py
 msgid "There is already a field in this section with the same title."
 msgstr ""
@@ -21700,6 +21755,10 @@ msgstr[1] "{num} бүртгэл устгагдсан байна."
 #: indico/modules/events/registration/templates/management/regform_list.html
 #: indico/modules/events/registration/templates/management/regform_reglist.html
 msgid "Registration is disabled due to an expired retention period"
+msgstr ""
+
+#: indico/modules/events/registration/controllers/management/reglists.py
+msgid "The registration was created and is awaiting approval."
 msgstr ""
 
 #: indico/modules/events/registration/controllers/management/reglists.py
@@ -22081,6 +22140,12 @@ msgstr "Хаалттай"
 msgid "Closes"
 msgstr "Хаах"
 
+#: indico/modules/events/registration/templates/display/_regform_info.html
+msgid ""
+"If you modify this registration, it needs to be approved again by the event "
+"organizer."
+msgstr ""
+
 #: indico/modules/events/registration/templates/display/_regform_invitation_info.html
 msgid ""
 "You have been invited to register for this event. If you do not wish to "
@@ -22416,8 +22481,13 @@ msgid "Log in to proceed"
 msgstr "Үргэлжлүүлэхийн тулд нэвтэрч орно уу"
 
 #: indico/modules/events/registration/templates/display/regform_display.html
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid "Participation in this event is moderated"
 msgstr "Энэхүү үйл явдлын оролцоог хэвийн болгов"
+
+#: indico/modules/events/registration/templates/display/regform_display.html
+msgid "The organizers will have to approve this registration."
+msgstr ""
 
 #: indico/modules/events/registration/templates/display/regform_display.html
 msgid "The organizers will have to approve your application."
@@ -22449,12 +22519,6 @@ msgstr "Бүртгэлийн хамгийн их тоонд хүрлээ"
 #: indico/modules/events/registration/templates/display/regform_list.html
 msgid "No registration forms available for this event"
 msgstr "Энэхүү үйл явдал дээр ямар ч бүртгэлийн маягт байхгүй байна."
-
-#: indico/modules/events/registration/templates/display/registration_modify.html
-msgid ""
-"If you modify this registration, it needs to be approved again by the event "
-"organizer."
-msgstr ""
 
 #: indico/modules/events/registration/templates/display/registration_modify.html
 msgid "Skip to registration form"
@@ -23652,6 +23716,10 @@ msgstr "%(places)sзай бэлэн байна"
 #: indico/modules/events/registration/templates/management/regform_stats.html
 msgid "Registrants per country"
 msgstr "Улс бүрээр ангилсан бүртгүүлэгчид"
+
+#: indico/modules/events/registration/templates/management/registration_create_multiple.html
+msgid "The organizers will have to approve these registrations."
+msgstr ""
 
 #: indico/modules/events/registration/templates/management/registration_create_multiple.html
 msgid ""
@@ -28240,7 +28308,7 @@ msgstr "Админууд"
 msgid "Affiliations"
 msgstr ""
 
-#: indico/modules/users/__init__.py
+#: indico/modules/users/__init__.py indico/modules/users/controllers.py
 #: indico/modules/users/templates/dashboard.html
 msgid "Dashboard"
 msgstr "Хянах самбар"
@@ -31236,6 +31304,10 @@ msgstr "{1} үр дүнгүүдээс {0}-г харуулж байна."
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "There are no results."
 msgstr "Үр дүн олдсонгүй."
+
+#: indico/web/client/js/jquery/widgets/categorynavigator.js
+msgid "Make the search more specific for more accurate results"
+msgstr ""
 
 #: indico/web/client/js/jquery/widgets/categorynavigator.js
 msgid "Clear search"
