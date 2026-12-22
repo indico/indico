@@ -29,6 +29,8 @@ Improvements
   protection settings" enabled (:pr:`7992`)
 - Log newly sent agreement signature requests in the event log (:pr:`7990`)
 - Add option to make event images restricted (:pr:`8008`)
+- Allow adding images to registration invitation and reminder emails
+  (:pr:`7864`, thanks :user:`moliholy, unconventionaldotdev`)
 
 Bugfixes
 ^^^^^^^^
