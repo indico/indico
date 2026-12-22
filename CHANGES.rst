@@ -95,6 +95,8 @@ Internal Changes
 - Normalize all query params to lowercase in the legacy API (:pr:`7985`)
 - Disallow same-origin JSONP requests and restrict callback names in legacy API (:pr:`7986`)
 - Be more strict in what data to acept from an openreferee editing service (:pr:`7987`)
+- Use the latest TeXLive container image (``TL2026-2026-12-20-full``) for LaTeX-based
+  PDF builds (:pr:`8018`)
 
 
 Version 3.3.14
