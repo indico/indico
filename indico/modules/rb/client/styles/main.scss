@@ -177,19 +177,43 @@ a {
 .announcement-bar:not([hidden]) {
   @include banner-bar();
 
+  &:has(> .content) {
+    height: auto;
+    min-height: 50px;
+    padding-block: 0.5em;
+  }
+
   &.highlight {
     background-color: $light-blue;
-    color: $dark-blue;
+    color: $dark-black;
   }
 
   &.warning {
     background-color: lighten($light-yellow, 5%);
-    color: $dark-yellow;
+    color: $dark-black;
   }
 
   &.error {
-    background-color: $red;
+    background-color: $dark-red;
     color: $light-red;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  .content .icon,
+  .content + .close-button {
+    flex-shrink: 0;
+  }
+
+  .message {
+    overflow-wrap: anywhere;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
   }
 
   .close-button {
@@ -208,6 +232,7 @@ a {
     font: inherit;
   }
 
+  .announcement-label,
   .close-button-label {
     @extend %visually-hidden;
   }
