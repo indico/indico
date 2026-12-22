@@ -271,11 +271,17 @@ mermaid_version = '10.2.3'
 mermaid_verbose = True
 
 redirects = {
-    'installation/production/centos': '../rpm',
-    'installation/production/debian': '../deb',
-    'installation/production/centos/apache': '../../rpm/apache',
-    'installation/production/centos/nginx': '../../rpm/nginx',
-    'installation/production/debian/apache': '../../deb/apache',
-    'installation/production/debian/nginx': '../../deb/nginx',
+    'installation/production/centos': '../',
+    'installation/production/centos/apache': '../../apache/',
+    'installation/production/centos/nginx': '../../nginx/',
+    'installation/production/rpm': '../',
+    'installation/production/rpm/apache': '../../apache/',
+    'installation/production/rpm/nginx': '../../nginx/',
+    'installation/production/debian': '../',
+    'installation/production/debian/apache': '../../apache/',
+    'installation/production/debian/nginx': '../../nginx/',
+    'installation/production/deb': '../',
+    'installation/production/deb/apache': '../../apache/',
+    'installation/production/deb/nginx': '../../nginx/',
     'installation/latex': '../pdf_generation',
 }
