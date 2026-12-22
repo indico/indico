@@ -13,6 +13,8 @@ import {FinalField, unsortedArraysEqual} from 'indico/react/forms';
 
 import {getWeekdaysMapping} from '../util';
 
+import './WeekdayRecurrencePicker.module.scss';
+
 export function WeekdayRecurrencePicker({onChange, value, disabled, requireOneSelected}) {
   const handleDayClick = day => {
     const selected = value.includes(day);
@@ -32,20 +34,20 @@ export function WeekdayRecurrencePicker({onChange, value, disabled, requireOneSe
   const weekdays = getWeekdaysMapping();
 
   return (
-    <div>
-      <Button.Group>
+    <div styleName="picker">
+      <Button.Group styleName="days">
         {weekdays.map(weekday => (
-          <Button
+          <button
             type="button"
             key={weekday.value}
             value={weekday.value}
-            compact
             disabled={disabled}
-            primary={value.includes(weekday.value)}
+            className={`ui compact button${value.includes(weekday.value) ? ' primary' : ''}`}
+            aria-pressed={value.includes(weekday.value)}
             onClick={() => handleDayClick(weekday.value)}
           >
             {weekday.text}
-          </Button>
+          </button>
         ))}
       </Button.Group>
     </div>

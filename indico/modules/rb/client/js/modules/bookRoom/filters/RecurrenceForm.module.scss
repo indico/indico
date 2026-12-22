@@ -5,7 +5,7 @@
 // modify it under the terms of the MIT License; see the
 // LICENSE file for more details.
 
-@import 'rb:styles/palette';
+@use 'rb:styles/responsive' as *;
 
 .recurrence-every:global(.fields.inline) {
   :global .ui.selection.dropdown {
@@ -20,4 +20,17 @@
 .weekday-recurrence-section {
   display: flex;
   align-items: center;
+}
+
+@media (max-width: $tablet-width) {
+  :global(.ui.form) .recurrence-every:global(.fields.inline) {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.5em;
+  }
+
+  .weekday-recurrence-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
