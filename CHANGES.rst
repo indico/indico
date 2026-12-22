@@ -7,6 +7,48 @@ Version 3.3.15
 
 *Unreleased*
 
+.. note::
+
+    This release contains a large amount of security fixes and bug fixes that are on the edge
+    between bug and security fix. **It also enables the Content-Security-Policy by default to
+    strengthen the overall security posture against XSS vulnerabilities** (can be opted out by
+    setting the :data:`CSP_ENABLED` setting to ``False``, but pleaase don't).
+    Thanks to all the reporters, in particular the organization that included Indico in their
+    private bug bounty program.
+
+Security fixes
+^^^^^^^^^^^^^^
+
+- Fix multiple XSS vulnerabilities related to custom links, custom fields, LaTeX rendering and
+  event descriptions (:ghsa:`jxhq-f33p-3cch`, :ghsa:`q2hv-q3qh-vhfp`, :ghsa:`9h9m-5v33-x459`,
+  :ghsa:`4x6v-6382-g75v`)
+- Fix multiple bugs that resulted in metadata of otherwise restricted contributions and materials
+  being accessible (:ghsa:`8jh8-wxx6-pwj8`, :ghsa:`v5x7-hvg6-2h4x`, :ghsa:`r4fm-rqp6-frx5`,
+  :ghsa:`mvrm-9j7m-p3fx`, :ghsa:`pxcg-f3f8-jmh3`)
+- Fix a bug that allowed event managers to manage abstract review questions of unrelated events
+  (:ghsa:`vg34-hgc4-gj9h`)
+- Fix a bug that allowed access to paper contents before the review process had been fully
+  completed (:ghsa:`8jf6-2275-3wcm`)
+- Fix a bug in the legacy HTTP API that allowed circumventing the ``onlypublic`` argument in
+  pre-signed API links without invalidating the signature (:ghsa:`g388-9g53-73q5`)
+- Fix multiple vulnerabilities that could result in excessive CPU or memory consumption
+  (:ghsa:`q6pf-83mq-fx85`, :ghsa:`387j-5phg-8mqv`, :ghsa:`c5rp-2r66-phhw`)
+- Fix another way to circumvent the SSRF check (:ghsa:`fg2v-69fx-x88h`)
+- Fix an issue that allowed re-linking an event person role to a different Indico user during
+  abstract submission (:ghsa:`8jcp-7vx7-947p`)
+- Fix issues in the LaTeX sanitization logic that allowed injecting arbitrary LaTeX commands
+  (:ghsa:`g3j6-p33m-m226`)
+- Fix a bug in the Stripe payment plugin (``payment_stripe``) that allowed marking your
+  registration as paid even though the payment transaction did not fully succeed
+  (:ghsa:`2f35-p64x-4w6w`)
+
+.. note::
+
+    Many of these vulnerabilities require certain privileges on Indico, such as being able
+    to upload materials or manage events. Because of this we strongly recommend Indico admins
+    to limit event creation (and management) to trusted individuals. Regardless of required
+    privileges and available workarounds, updating as soon as possible is strongly recommended.
+
 Improvements
 ^^^^^^^^^^^^
 
