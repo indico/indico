@@ -245,7 +245,7 @@ class RHEditContribution(RHManageContributionBase):
         form = contrib_form_class(obj=FormDefaults(self.contrib, start_date=self.contrib.start_dt,
                                                    **custom_field_values),
                                   event=self.event, contrib=self.contrib, session_block=parent_session_block,
-                                  submitter_edit=(not can_manage))
+                                  submitter_edit=(not can_manage), disallow_event_person_update=(not can_manage))
         if form.validate_on_submit():
             with (
                 track_time_changes(),
@@ -404,7 +404,7 @@ class RHEditSubContribution(RHManageSubContributionBase):
     def _process(self):
         can_manage = self.subcontrib.can_manage(session.user)
         form = SubContributionForm(obj=FormDefaults(self.subcontrib), event=self.event, subcontrib=self.subcontrib,
-                                   submitter_edit=(not can_manage))
+                                   submitter_edit=(not can_manage), disallow_event_person_update=(not can_manage))
         if form.validate_on_submit():
             update_subcontribution(self.subcontrib, form.data)
             flash(_("Subcontribution '{}' updated successfully").format(self.subcontrib.title), 'success')

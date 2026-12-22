@@ -60,11 +60,12 @@ class ContributionForm(IndicoForm):
     def render_mode(self):
         return RenderMode.markdown
 
-    def __init__(self, *args, submitter_edit=False, **kwargs):
+    def __init__(self, *args, submitter_edit=False, disallow_event_person_update=False, **kwargs):
         self.event = kwargs.pop('event')
         self.contrib = kwargs.pop('contrib', None)
         self.session_block = kwargs.get('session_block')
         self.timezone = self.event.timezone
+        self.disallow_event_person_update = disallow_event_person_update
         to_schedule = kwargs.pop('to_schedule', False)
         super().__init__(*args, **kwargs)
         self.type.query = self.event.contribution_types
@@ -145,9 +146,10 @@ class SubContributionForm(IndicoForm):
     def render_mode(self):
         return RenderMode.markdown
 
-    def __init__(self, *args, submitter_edit=False, **kwargs):
+    def __init__(self, *args, submitter_edit=False, disallow_event_person_update=False, **kwargs):
         self.event = kwargs.pop('event')
         self.subcontrib = kwargs.pop('subcontrib', None)
+        self.disallow_event_person_update = disallow_event_person_update
         super().__init__(*args, **kwargs)
         if submitter_edit:
             for field in list(self):
