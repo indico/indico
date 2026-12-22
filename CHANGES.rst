@@ -70,11 +70,6 @@ Bugfixes
 - Do not allow submitters to download files from retracted editing revisions (:pr:`8010`)
 - Hide unpublished conference content in more places (:pr:`8004`, :pr:`8007`, :pr:`8015`)
 
-Accessibility
-^^^^^^^^^^^^^
-
-- Nothing so far
-
 Internal Changes
 ^^^^^^^^^^^^^^^^
 
