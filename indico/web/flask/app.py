@@ -33,12 +33,13 @@ from indico.core.celery import celery
 from indico.core.config import IndicoConfig, config, load_config
 from indico.core.db.sqlalchemy import db
 from indico.core.db.sqlalchemy.logging import apply_db_loggers
-from indico.core.db.sqlalchemy.util.models import import_all_models
+from indico.core.db.sqlalchemy.util.models import get_all_models, import_all_models
 from indico.core.limiter import limiter
 from indico.core.logger import Logger
 from indico.core.marshmallow import mm
 from indico.core.oauth.oauth2 import setup_oauth_provider
 from indico.core.plugins import plugin_engine, url_for_plugin
+from indico.core.plugins.util import check_plugin_models
 from indico.core.sentry import init_sentry
 from indico.core.webpack import IndicoManifestLoader, webpack
 from indico.modules.auth.providers import IndicoAuthProvider, IndicoIdentityProvider
@@ -497,8 +498,10 @@ def make_app(testing=False, config_override=None):
         setup_request_stats(app)
         add_blueprints(app)
         plugin_engine.init_app(app, Logger.get('plugins'))
+        core_models = get_all_models()
         if not plugin_engine.load_plugins(app):
             raise Exception('Could not load some plugins: {}'.format(', '.join(plugin_engine.get_failed_plugins(app))))
+        check_plugin_models(core_models, debug=config.DEBUG)
         setup_jinja_customization(app)
         # Below this points plugins are available, i.e. sending signals makes sense
         add_plugin_blueprints(app)

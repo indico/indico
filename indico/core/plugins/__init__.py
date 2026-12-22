@@ -16,7 +16,7 @@ from flask_pluginengine import (Plugin, PluginBlueprintMixin, PluginBlueprintSet
 from werkzeug.utils import cached_property
 
 from indico.core import signals
-from indico.core.db.sqlalchemy.util.models import get_all_models, import_all_models
+from indico.core.db.sqlalchemy.util.models import import_all_models
 from indico.core.logger import Logger
 from indico.core.settings import SettingsProxy
 from indico.core.webpack import IndicoManifestLoader
@@ -116,21 +116,7 @@ class IndicoPlugin(Plugin):
         self._import_models()
 
     def _import_models(self):
-        old_models = get_all_models()
         import_all_models(self.package_name)
-        added_models = get_all_models() - old_models
-        # Ensure that only plugin schemas have been touched. It would be nice if we could actually
-        # restrict a plugin to plugin_PLUGNNAME but since we load all models from the plugin's package
-        # which could contain more than one plugin this is not easily possible.
-        for model in added_models:
-            schema = model.__table__.schema
-            # Allow models with non-plugin schema if they specify `polymorphic_identity` without a dedicated table
-            if ('polymorphic_identity' in getattr(model, '__mapper_args__', ())
-                    and '__tablename__' not in model.__dict__):
-                continue
-            if not schema.startswith('plugin_'):
-                raise Exception(f"Plugin '{self.name}' added a model which is not in a plugin schema "
-                                f"('{model.__name__}' in '{schema}')")
 
     def connect(self, signal, receiver, **connect_kwargs):
         connect_kwargs['weak'] = False

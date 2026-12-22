@@ -25,7 +25,7 @@ Accessibility
 Internal Changes
 ^^^^^^^^^^^^^^^^
 
-- Nothing so far
+- Fix the check for plugins registering models outside their DB schema (:pr:`8024`)
 
 
 Version 3.3.15
