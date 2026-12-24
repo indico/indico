@@ -2,12 +2,6 @@
 
 {% block page_class %}{{ super() }} ultra-wide{% endblock %}
 
-{% macro render_template_row(tpl) %}
-    <td>
-       {{ tpl.title }}
-    </td>
-{% endmacro %}
-
 {% block title %}
     {% trans %}Document Templates{% endtrans %}
 {% endblock %}

@@ -250,6 +250,7 @@ class RHLinkAccount(RH):
     def _send_confirmation(self, email):
         session['login_identity_info']['verification_email_sent'] = True
         session['login_identity_info']['data']['email'] = email  # throw away other emails
+        logger.info('Sending email verification link to %s (account linking)', email)
         return _send_confirmation(email, 'link-identity-email', '.link_account',
                                   'auth/emails/link_identity_verify_email.txt', {'user': self.user},
                                   url_args={'provider': self.identity_info['provider']}, ttl=3600)
@@ -345,6 +346,7 @@ class RHRegister(RH):
 
     def _send_confirmation(self, email):
         session['register_verification_email_sent'] = True
+        logger.info('Sending email verification link to %s (signup)', email)
         return _send_confirmation(email, 'register-email', '.register', 'auth/emails/register_verify_email.txt',
                                   url_args={'provider': self.provider_name}, sensitive=False)
 

@@ -11,7 +11,7 @@ import {connect} from 'react-redux';
 
 import {actions as userActions, selectors as userSelectors} from '../common/user';
 
-export function AdminOverrideShortcut({isAdmin, toggleAdminOverride}) {
+function AdminOverrideShortcut({isAdmin, toggleAdminOverride}) {
   const handleAdminKeypress = useCallback(
     event => {
       if (event.ctrlKey && event.shiftKey && event.key === 'A') {

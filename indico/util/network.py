@@ -10,13 +10,14 @@ import socket
 from urllib.parse import urlsplit
 
 from flask import g, has_app_context
-from requests import Response
+from requests import PreparedRequest, Response
 from requests.exceptions import RequestException
+from urllib3.util import parse_url
 
 
 def _is_private_ip(ip):
     ip_data = ipaddress.ip_address(ip)
-    return ip_data.is_private or ip_data.is_loopback or ip_data.is_reserved or ip_data.is_link_local
+    return not ip_data.is_global
 
 
 def is_private_url(url):
@@ -42,6 +43,29 @@ class InsecureRequestError(RequestException):
     pass
 
 
+def _check_url_consistency(url: str):
+    try:
+        u3_data = parse_url(url)
+        std_data = urlsplit(url)
+    except ValueError:
+        return False
+    if u3_data.scheme != (std_data.scheme or None):
+        return False
+    if u3_data.hostname != std_data.hostname:
+        return False
+    if u3_data.authority != std_data.netloc.lower():  # urllib3 lowercases this
+        return False
+    # we don't compare the path, because e.g. spaces are not consistently handled between
+    # urllib3 and stdlib, and for SSRF protection the path segment is not relevant anyway.
+
+    # also check for hostname encoding inconsistencies when requests prepares a URL
+    req = PreparedRequest()
+    req.prepare_url(url, None)
+    if parse_url(req.url).hostname != std_data.hostname:
+        return False
+    return True
+
+
 def validate_request_url(url: str):
     """Check that a user-provided URL is safe to be requested.
 
@@ -53,6 +77,9 @@ def validate_request_url(url: str):
     """
     # Enable getaddrinfo interception to spot DNS rebinding attacks
     g.setdefault('gai_cache', {})
+    # Reject any URL where parsers disagree (urllib3 is more lenient)
+    if not _check_url_consistency(url):
+        raise InsecureRequestError('Cannot make request to ambiguously parsed URL')
     # This could also allow for configurable whitelisting of specific hosts, but until
     # someone needs this let's keep it simple and just blacklist private ranges.
     if is_private_url(url):
@@ -96,7 +123,8 @@ def patch_socket_getaddrinfo():
         rv = orig_gai(host, port, family, type, proto, flags)
         if not has_app_context() or 'gai_cache' not in g:
             return rv
-        cached_addrs = g.gai_cache.get(host)
+        cache_key = host.lower()
+        cached_addrs = g.gai_cache.get(cache_key)
         addrs = {x[4][0] for x in rv}
         if (
             cached_addrs is not None
@@ -104,7 +132,7 @@ def patch_socket_getaddrinfo():
             and (offender := next((x for x in new_addrs if _is_private_ip(x)), None))
         ):
             raise InsecureRequestError(f'Possible DNS rebinding attack for {host} -> {offender}')
-        g.gai_cache[host] = addrs
+        g.gai_cache[cache_key] = addrs
         return rv
 
     socket.getaddrinfo = safe_getaddrinfo

@@ -8,10 +8,11 @@
 from unittest.mock import MagicMock
 
 import pytest
-from werkzeug.exceptions import Forbidden, NotFound
+from werkzeug.exceptions import Forbidden
 
 from indico.core.db.sqlalchemy.protection import ProtectionMode
 from indico.modules.events.contributions import contribution_settings
+from indico.modules.events.models.events import EventType
 from indico.modules.events.sessions.controllers.display import RHDisplaySessionBase
 
 
@@ -35,12 +36,13 @@ def test_session_details_access(dummy_event, dummy_user, allowed, event_allowed)
 
 
 @pytest.mark.usefixtures('request_context')
-def test_session_details_unpublished(dummy_event):
+def test_session_details_unpublished(dummy_event, dummy_session, dummy_user):
     rh = RHDisplaySessionBase()
     rh.event = dummy_event
-    rh.session = MagicMock()
-    rh.session.can_access.return_value = True
+    rh.session = dummy_session
     rh._check_access()
     contribution_settings.set(dummy_event, 'published', False)
-    with pytest.raises(NotFound):
+    rh._check_access()
+    dummy_event.type_ = EventType.conference
+    with pytest.raises(Forbidden):
         rh._check_access()

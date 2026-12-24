@@ -8,7 +8,7 @@
 import re
 from operator import attrgetter
 
-from flask import render_template
+from flask import g, render_template
 from markupsafe import Markup, escape
 
 from indico.core import signals
@@ -29,6 +29,10 @@ class Placeholder:
     name = None
     #: Whether the placeholder must be used at least once.
     required = False
+    #: Whether the placeholder is sensitive and must not be shown in the mail log.
+    #: When using this, you also need to implement `render_preview` to avoid including
+    #: whatever makes it sensitive in the preview.
+    sensitive = False
     #: A short description of the placeholder.
     description = None
     #: Whether the placeholder should not be shown by default
@@ -44,11 +48,12 @@ class Placeholder:
         return re.compile(r'\{%s}' % re.escape(cls.name))  # noqa: UP031
 
     @classmethod
-    def replace(cls, text, escape_html=True, **kwargs):
+    def replace(cls, text, escape_html=True, for_preview=False, **kwargs):
         """Replace all occurrences of the placeholder in a string.
 
         :param text: The text to replace placeholders in
         :param escape_html: whether HTML escaping should be done
+        :param for_preview: whether the replacement is for a preview
         :param kwargs: arguments specific to the placeholder's context
         """
         rendered = []
@@ -56,9 +61,13 @@ class Placeholder:
         def _replace(m):
             if rendered:
                 return rendered[0]
-            rendered.append(cls.render(**kwargs))
+            rendered.append(cls.render_preview(**kwargs) if for_preview else cls.render(**kwargs))
+            if cls.sensitive:
+                g.setdefault('sensitive_placeholder_values', set()).add(rendered[0])
             if escape_html:
                 rendered[0] = escape(rendered[0])
+                if cls.sensitive:
+                    g.setdefault('sensitive_placeholder_values', set()).add(rendered[0])
             return rendered[0]
 
         return cls.get_regex(**kwargs).sub(_replace, text)
@@ -99,6 +108,17 @@ class Placeholder:
         :param kwargs: arguments specific to the placeholder's context
         """
         raise NotImplementedError
+
+    @classmethod
+    def render_preview(cls, **kwargs):
+        """Convert the placeholder to a string during preview.
+
+        Like `render`, but can be used to change the rendering behavior
+        for preview purposes, e.g. to avoid including tokens that should
+        only be revealed to the actual recipient of an email using this
+        placeholder.
+        """
+        return cls.render(**kwargs)
 
     @classmethod
     def serialize(cls, **kwargs):
@@ -154,11 +174,16 @@ class ParametrizedPlaceholder(Placeholder):
         return iter([])
 
     @classmethod
-    def replace(cls, text, escape_html=True, **kwargs):
+    def replace(cls, text, escape_html=True, for_preview=False, **kwargs):
         def _replace(m):
-            rendered_text = cls.render(m.group(1), **kwargs)
+            param = m.group(1)
+            rendered_text = cls.render_preview(param, **kwargs) if for_preview else cls.render(param, **kwargs)
+            if cls.sensitive:
+                g.setdefault('sensitive_placeholder_values', set()).add(rendered_text)
             if escape_html:
                 rendered_text = escape(rendered_text)
+                if cls.sensitive:
+                    g.setdefault('sensitive_placeholder_values', set()).add(rendered_text)
             return rendered_text
 
         return cls.get_regex(**kwargs).sub(_replace, text)
@@ -185,6 +210,10 @@ class ParametrizedPlaceholder(Placeholder):
         raise NotImplementedError
 
     @classmethod
+    def render_preview(cls, param, **kwargs):
+        return cls.render(param, **kwargs)
+
+    @classmethod
     def serialize(cls, **kwargs):
         params = [{'param': param, 'description': description}
                   for param, description in cls.iter_param_info(**kwargs)]
@@ -199,17 +228,26 @@ def get_sorted_placeholders(context, **kwargs):
     return sorted(get_placeholders(context, **kwargs).values(), key=attrgetter('name'))
 
 
-def replace_placeholders(context, text, escape_html=True, **kwargs):
+def replace_placeholders(context, text, escape_html=True, for_preview=False, **kwargs):
     """Replace placeholders in a string.
 
     :param context: the context where the placeholders are used
     :param text: the text to replace placeholders in
     :param escape_html: whether HTML escaping should be done
+    :param for_preview: whether the replacement is for a preview
     :param kwargs: arguments specific to the context
     """
     for placeholder in get_placeholders(context, **kwargs).values():
-        text = placeholder.replace(text, escape_html=escape_html, **kwargs)
+        text = placeholder.replace(text, escape_html=escape_html, for_preview=for_preview, **kwargs)
     return text
+
+
+def get_used_sensitive_placeholders(body: str) -> list[str]:
+    """Get the values of sensitive placeholders used in the message body.
+
+    :param body: the email body for which sensitive placeholders need to be logged
+    """
+    return [x for x in g.get('sensitive_placeholder_values', ()) if x in body]
 
 
 def get_empty_placeholders(context, text, **kwargs):

@@ -7,6 +7,8 @@
 
 # ruff: noqa: E501
 
+import re
+
 import pytest
 from markdown import Markdown
 
@@ -14,6 +16,7 @@ from indico.util.mdx_latex import LaTeXExtension, _resolve_latex_carets, latex_e
 
 
 @pytest.mark.parametrize(('input', 'expected'), (
+    ('$foo$$bar$', r'\protect $foo$\protect $bar$'),
     (r'\naughty', r'\textbackslash{}naughty'),
     (r'^^5cnaughty', r'\^{}\^{}5cnaughty'),
     ('^^\x1cnaughty', '\\^{}\\^{}\x1cnaughty'),
@@ -32,6 +35,7 @@ def test_escape(input, expected):
 @pytest.mark.parametrize(('input', 'expected'), (
     (r'\naughty', r'\protect $\\naughty$'),
     (r'\begin{naughty}', r'\protect $\\begin{naughty}$'),
+    (r'\begin{\naughty}', r'\protect $\\begin{\\naughty}$'),
     (r'\begin{equation}', r'\protect $\begin{equation}$'),
     (r'^^5cnaughty', r'\protect $\\naughty$'),
     ('^^\x1cnaughty', r'\protect $\\naughty$'),
@@ -71,6 +75,11 @@ def test_resolve_carets(input, expected):
     assert _resolve_latex_carets(input) == expected
 
 
+def test_resolve_carets_raises():
+    with pytest.raises(ValueError, match=re.escape("Too many '^^' sequences in latex source")):
+        _resolve_latex_carets('^'*500 + 'a')
+
+
 @pytest.mark.parametrize(('input', 'expected'), (
     ('\nplain text\n', 'plain text'),
     ('plain text with reserved characters &^{}', r'plain text with reserved characters \&\^{}\{\}'),
@@ -85,9 +94,11 @@ def test_resolve_carets(input, expected):
     ('\tCode sample with reserved chars &{}', '\\begin{verbatim}\nCode sample with reserved chars \\&\\{\\}\n\\end{verbatim}'),
     ('## Plain Heading ##', r'\subsection{Plain Heading}'),
     ('## Heading with reserved chars &{} ##', r'\subsection{Heading with reserved chars \&\{\}}'),
+    (r'<div>\naughty</div>', r'<div>\textbackslash{}naughty</div>'),
+    (r'[text](<a" >\naughty<a href="x">)', r'\href{<a" >\textbackslash{}naughty<a href="x">}{text}'),
 ))
 def test_convert_markdown_to_latex(input, expected):
-    md = Markdown(safe_mode='remove')
+    md = Markdown()
     _latex_md = LaTeXExtension(configs={'apply_br': True})
     _latex_md.extendMarkdown(md, md.__dict__)
     assert md.convert(input) == expected

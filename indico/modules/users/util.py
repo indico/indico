@@ -176,7 +176,7 @@ def get_linked_events(user, dt=None, limit=None, load_also=(), extra_options=())
                      Event.id.in_(links))
              .options(joinedload('series'),
                       joinedload('label'),
-                      load_only('id', 'category_id', 'title', 'start_dt', 'end_dt',
+                      load_only('id', 'category_id', 'title', 'start_dt', 'end_dt', 'is_deleted',
                                 'series_id', 'series_pos', 'series_count', 'label_id', 'label_message',
                                 *load_also),
                       *extra_options)
@@ -540,7 +540,7 @@ def get_gravatar_for_user(user, identicon, size=256, lastmod=None):
     try:
         resp = requests.get(gravatar_url, params=params, headers=headers, timeout=5)
     except RequestException:
-        logger.exception(f'Could not retrieve {gravatar_type}')
+        logger.warning(f'Could not retrieve {gravatar_type}')
         raise GravatarError(_('Could not retrieve {gravatar_type}').format(gravatar_type=gravatar_type))
     if resp.status_code == 304:
         return None, resp.headers.get('Last-Modified')

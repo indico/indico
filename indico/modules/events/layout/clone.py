@@ -36,7 +36,11 @@ class ImageCloner(EventCloner):
     def run(self, new_event, cloners, shared_data, event_exists=False):
         from indico.modules.events.layout.models.images import ImageFile
         for old_image in self._find_images(self.old_event):
-            new_image = ImageFile(filename=old_image.filename, content_type=old_image.content_type)
+            new_image = ImageFile(
+                filename=old_image.filename,
+                content_type=old_image.content_type,
+                is_restricted=old_image.is_restricted,
+            )
             new_event.layout_images.append(new_image)
             with old_image.open() as fd:
                 new_image.save(fd)

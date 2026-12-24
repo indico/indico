@@ -41,7 +41,9 @@ from indico.legacy.pdfinterface.base import escape
 from indico.modules.events.abstracts.models.abstracts import AbstractReviewingState, AbstractState
 from indico.modules.events.abstracts.models.reviews import AbstractAction
 from indico.modules.events.abstracts.settings import BOACorrespondingAuthorType, boa_settings
+from indico.modules.events.contributions.models.contributions import Contribution
 from indico.modules.events.contributions.util import sort_contribs
+from indico.modules.events.models.events import Event
 from indico.modules.events.util import create_event_logo_tmp_file
 from indico.util import mdx_latex
 from indico.util.caching import memoize_redis
@@ -95,9 +97,7 @@ class PDFLaTeXBase:
     LATEX_TEMPLATE = None
 
     def __init__(self):
-        # Markdown -> LaTeX renderer
-        # safe_mode - strip out all HTML
-        md = markdown.Markdown(safe_mode='remove')
+        md = markdown.Markdown()
         self.source_dir = tempfile.mkdtemp(prefix='indico-texgen-', dir=config.TEMP_DIR)
         latex_mdx = mdx_latex.LaTeXExtension(configs={'apply_br': True, 'tmpdir': self.source_dir})
         latex_mdx.extendMarkdown(md, markdown.__dict__)
@@ -184,7 +184,7 @@ def _latex_escape(s, ignore_braces=False):
 
 @dataclass(frozen=True)
 class PodmanConfig:
-    image: str = 'registry.gitlab.com/islandoftex/images/texlive:TL2026-2026-08-09-full'
+    image: str = 'registry.gitlab.com/islandoftex/images/texlive:TL2026-2026-12-20-full'
     connection: str = ''
     timeout: int = 0
     allow_pull: bool = True
@@ -590,7 +590,7 @@ class ContributionBook(PDFLaTeXBase):
         super().__init__()
 
         tz = tz or event.timezone
-        contribs = sort_contribs(contribs or event.contributions, sort_by)
+        contribs = sort_contribs(self._filter_contribs(contribs or event.contributions), sort_by)
         affiliation_contribs = {}
         corresp_authors = {}
 
@@ -627,6 +627,9 @@ class ContributionBook(PDFLaTeXBase):
 
         self._args['logo_img'] = create_event_logo_tmp_file(event, self.source_dir) if event.logo else None
 
+    def _filter_contribs(self, contribs: list[Contribution]):
+        return contribs
+
 
 class AbstractBook(ContributionBook):
     LATEX_TEMPLATE = 'book_of_abstracts'
@@ -637,3 +640,20 @@ class AbstractBook(ContributionBook):
         super().__init__(event, None, sort_by=sort_by)
         self._args['show_ids'] = boa_settings.get(event, 'show_abstract_ids')
         self._args['url'] = None
+
+    def _filter_contribs(self, contribs: list[Contribution]):
+        return [
+            contrib
+            for contrib in contribs
+            # skip explicitly protected contributions and
+            if not contrib.is_self_protected
+            # only allow contributions that
+            and (
+                # are public or
+                contrib.is_public
+                # inherit their protection from the event or
+                or isinstance(contrib.protection_parent, Event)
+                # inherit from a public/inheriting session (which in turns inherits from the Event)
+                or not contrib.protection_parent.is_self_protected
+            )
+        ]

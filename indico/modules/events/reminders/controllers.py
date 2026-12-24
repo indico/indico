@@ -106,7 +106,7 @@ class RHEditReminder(RHSpecificReminderBase):
         if form.validate_on_submit():
             if reminder.is_sent:
                 flash(_('This reminder has already been sent and cannot be modified anymore.'), 'error')
-                return redirect(url_for('.edit', reminder))
+                return jsonify_data(flash=False)
             form.populate_obj(reminder, existing_only=True)
             reminder.log(
                 EventLogRealm.management,

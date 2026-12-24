@@ -18,7 +18,7 @@ from babel.dates import format_time as _format_time
 from babel.dates import format_timedelta as _format_timedelta
 from babel.dates import get_timezone, match_skeleton, tokenize_pattern, untokenize_pattern
 from babel.numbers import format_currency as _format_currency
-from babel.numbers import format_number as _format_number
+from babel.numbers import format_decimal as _format_decimal
 from dateutil.relativedelta import relativedelta as _relativedelta
 from dateutil.rrule import DAILY, FR, MO, TH, TU, WE, rrule
 from flask import has_request_context, session
@@ -413,10 +413,10 @@ def format_pretty_datetime(dt, locale=None, tzinfo=None, *, capitalize=True):
         })
 
 
-def format_number(number, locale=None):
+def format_decimal(number, locale=None):
     if not locale:
         locale = get_current_locale()
-    return _format_number(number, locale=locale)
+    return _format_decimal(number, locale=locale)
 
 
 def format_currency(number, currency, locale=None):
@@ -504,15 +504,6 @@ def get_day_end(day, tzinfo=None):
         day = day.date()
     end_dt = datetime.combine(day, dt_time(23, 59))
     return tzinfo.localize(end_dt) if tzinfo else end_dt
-
-
-def strftime_all_years(dt, fmt):
-    """Exactly like datetime.strftime but supports year<1900."""
-    assert '%%Y' not in fmt  # unlikely but just in case
-    if dt.year >= 1900:
-        return dt.strftime(fmt)
-    else:
-        return dt.replace(year=1900).strftime(fmt.replace('%Y', '%%Y')).replace('%Y', str(dt.year))
 
 
 @memoize_request

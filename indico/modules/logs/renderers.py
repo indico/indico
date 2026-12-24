@@ -63,7 +63,8 @@ class EmailRenderer(EventLogRendererBase):
     @classmethod
     def get_data(cls, entry):
         data = dict(entry.data)
-        if data['content_type'] != 'text/html' or not data.get('stored_attachments'):
-            return data
-        data['body'] = replace_cid_links(entry)
+        if data['content_type'] == 'text/html' and data.get('stored_attachments'):
+            data['body'] = replace_cid_links(entry)
+        for val in data.get('sensitive_values', ()):
+            data['body'] = data['body'].replace(val, '&lt;redacted&gt;')
         return data

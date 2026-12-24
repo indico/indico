@@ -74,6 +74,8 @@ def can_manage_attachments(obj, user, allow_admin=True):
     from indico.modules.attachments.settings import attachments_settings
     if not user:
         return False
+    if getattr(obj, 'is_deleted', False):
+        return False
     if obj.can_manage(user, allow_admin=allow_admin):
         return True
     event = getattr(obj, 'event', None)

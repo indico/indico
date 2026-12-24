@@ -55,6 +55,8 @@ class RHPrintEventPoster(RHManageEventBase):
         # Check that template belongs to this event or a category that is a parent
         if self.template.owner == self.event:
             return
+        if not isinstance(self.template.owner, Category):
+            raise Forbidden
         valid_category_ids = self.event.category_chain or [Category.get_root().id]
         if self.template.owner.id not in valid_category_ids:
             raise Forbidden

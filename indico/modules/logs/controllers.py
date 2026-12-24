@@ -8,7 +8,7 @@
 from email.mime.image import MIMEImage
 
 from babel.dates import get_timezone
-from flask import flash, jsonify, request, session
+from flask import flash, g, jsonify, request, session
 from markupsafe import Markup
 from marshmallow import fields
 from werkzeug.exceptions import BadRequest, Forbidden, NotFound
@@ -243,17 +243,24 @@ class RHResendEmail(RHManageEventBase):
         form = ResendEmailPrefaceForm(subject=original_subject, is_html_email=is_html_email)
         if form.validate_on_submit():
             email = self._build_email(form.data, is_html_email)
+            if sensitive_values := self.entry.data.get('sensitive_values'):
+                g.sensitive_placeholder_values = sensitive_values
             send_email(email, obj=self.event, module=self.entry.module, user=self.entry.user,
                        log_metadata=self.entry.meta, log_summary=f'Resent email: {original_subject}')
             flash(_('The email has been re-sent.'), 'success')
             return jsonify_data()
 
+        text_preview_body = self.entry.data['body']
         html_preview_body = None
         if self.entry.data['content_type'] == 'text/html':
             html_preview_body = replace_cid_links(self.entry)
 
+        for val in self.entry.data.get('sensitive_values', ()):
+            html_preview_body = html_preview_body.replace(val, '&lt;redacted&gt;')
+            text_preview_body = text_preview_body.replace(val, '<redacted>')
+
         return jsonify_template('logs/resend_email_dialog.html', form=form, entry=self.entry,
-                                html_preview_body=Markup(html_preview_body))
+                                html_preview_body=Markup(html_preview_body), text_preview_body=text_preview_body)
 
     def _build_email(self, form_data, is_html_email):
         email_data = self.entry.data

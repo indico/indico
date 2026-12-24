@@ -66,7 +66,7 @@ from indico.util.date_time import now_utc
 from indico.util.i18n import _, force_locale
 from indico.util.images import square
 from indico.util.marshmallow import HumanizedDate, ModelField, Principal, validate_with_message
-from indico.util.signals import values_from_signal
+from indico.util.signals import make_interceptable, values_from_signal
 from indico.util.signing import static_secure_serializer
 from indico.util.string import make_unique_token, remove_accents
 from indico.util.user import make_user_search_token, validate_search_token
@@ -107,7 +107,7 @@ def get_events_in_categories(category_ids, user, from_, limit=10):
                       load_only('id', 'category_id', 'start_dt', 'end_dt', 'title', 'access_key',
                                 'protection_mode', 'series_id', 'series_pos', 'series_count',
                                 'label_id', 'label_message', 'description', 'own_room_id', 'own_venue_id',
-                                'own_room_name', 'own_venue_name'))
+                                'own_room_name', 'own_venue_name', 'is_deleted'))
              .order_by(absolute_time_delta, Event.id))
     return get_n_matching(query, limit, lambda x: x.can_access(user))
 
@@ -214,7 +214,16 @@ class RHExportDashboardICS(RHProtected):
         all_events = sorted(all_events, key=lambda e: (abs(now - e.start_dt), e.id))[:limit]
 
         response = {'results': [serialize_event_for_ical(event) for event in all_events]}
-        serializer = Serializer.create('ics')
+        sources = {'linked', 'categories'}.intersection(include)
+        if sources == {'linked'}:
+            name = _('Events at hand')
+        elif sources == {'categories'}:
+            name = _('Categories')
+        elif sources:
+            name = _('Everything')
+        else:
+            name = _('Dashboard')
+        serializer = Serializer.create('ics', calendar_name=f'Indico: {name}')
         return send_file('event.ics', BytesIO(serializer(response)), 'text/calendar')
 
 
@@ -420,7 +429,8 @@ class RHProfilePicturePreview(RHUserBase):
             return send_file('avatar.svg', BytesIO(avatar.encode()), mimetype='image/svg+xml',
                              no_cache=True, inline=True, safe=False)
         elif source == ProfilePictureSource.custom:
-            metadata = self.user.picture_metadata
+            if not (metadata := self.user.picture_metadata):
+                raise NotFound
             return send_file('avatar.png', BytesIO(self.user.picture), mimetype=metadata['content_type'],
                              no_cache=True, inline=True)
         elif not config.DISABLE_GRAVATAR:
@@ -669,8 +679,13 @@ class RHUserEmails(RHUserBase):
                                        user=self.user, email=email, token=token))
             send_email(email_to_send)
 
+    @property
+    @make_interceptable
+    def _allow_skip_validation(self):
+        return session.user.is_admin and session.user != self.user
+
     def _process(self):
-        form = UserEmailsForm(allow_skip_validation=(session.user.is_admin and session.user != self.user))
+        form = UserEmailsForm(allow_skip_validation=self._allow_skip_validation)
         if form.validate_on_submit():
             email = form.email.data
             # Admin flow: skip validation, since the only time an admin needs to add an email to an existing user

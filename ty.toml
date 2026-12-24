@@ -1,0 +1,5 @@
+[environment]
+extra-paths = ['./typeshed']
+
+[analysis]
+return-type-inference = 'always'

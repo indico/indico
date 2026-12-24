@@ -10,12 +10,6 @@
     {% endfor %}
 {%- endmacro %}
 
-{% macro invisible_fields(form, skip) %}
-    {% for field in form if field.short_name not in skip %}
-        {{ invisible_field(field) }}
-    {% endfor %}
-{% endmacro %}
-
 {% block content %}
     <div id="event-import-form-container"
          data-event-details-url="{{ url_for('.import_event_details', event) }}"

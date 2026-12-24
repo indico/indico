@@ -9,7 +9,7 @@ from flask import request, session
 from webargs import fields, validate
 from werkzeug.exceptions import Forbidden
 
-from indico.modules.events.papers.controllers.base import RHPaperBase
+from indico.modules.events.papers.controllers.base import RHPaperBase, RHPaperTimelineBase
 from indico.modules.events.papers.controllers.display import RHSubmitPaperBase
 from indico.modules.events.papers.fields import PaperActionField, PaperFilesField
 from indico.modules.events.papers.file_types import PaperFileType
@@ -28,7 +28,7 @@ from indico.web.args import parser, use_kwargs, use_rh_kwargs
 from indico.web.util import jsonify_data
 
 
-class RHPaperDetails(RHPaperBase):
+class RHPaperDetails(RHPaperTimelineBase):
     def _process(self):
         return PaperSchema(context={'user': session.user}).jsonify(self.paper)
 
@@ -222,14 +222,13 @@ class RHCreateReview(RHPaperBase):
 
     def _check_access(self):
         RHPaperBase._check_access(self)
-
         if not is_type_reviewing_possible(self.event.cfp, self.type.instance):
             raise Forbidden(_('Reviewing is currently not possible'))
 
     def _check_paper_protection(self):
         if self.paper.last_revision.get_reviews(user=session.user, group=self.type.instance):
             return False
-        return self.paper.can_review(session.user, check_state=True)
+        return self.paper.can_review(session.user, check_state=True, review_type=self.type.instance)
 
     def _process_args(self):
         RHPaperBase._process_args(self)
@@ -253,7 +252,6 @@ class RHUpdateReview(RHPaperBase):
 
     def _check_access(self):
         RHPaperBase._check_access(self)
-
         if not is_type_reviewing_possible(self.event.cfp, self.review.type):
             raise Forbidden(_('Reviewing is currently not possible'))
 

@@ -696,6 +696,14 @@ Emails
 
     Default: ``None``
 
+.. data:: PUBLIC_SUPPORT_URL
+
+    The URL of an external support or contact page. If set, the "Contact" link
+    points to this URL and :data:`PUBLIC_SUPPORT_EMAIL` is not shown to users.
+    It must be an absolute ``http://`` or ``https://`` URL.
+
+    Default: ``None``
+
 .. data:: SUPPORT_EMAIL
 
     The email address of the technical manager of the Indico instance.
@@ -876,7 +884,11 @@ Security
     instead (only useful when a :data:`CSP_REPORT_URI` is set or when using your
     browser's dev tools console to look for errors).
 
-    Default: ``False`` (may change in a future release)
+    If the CSP breaks any customizations you did to Indico, you should rather fix
+    that (e.g. by configuring :data:`CSP_SCRIPT_SOURCES`) instead of disabling this
+    setting!
+
+    Default: ``True``
 
 .. data:: CSP_REPORT_URI
 

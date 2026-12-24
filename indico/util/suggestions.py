@@ -7,6 +7,7 @@
 
 from collections import defaultdict
 from datetime import date, timedelta
+from itertools import pairwise
 
 from sqlalchemy.orm import joinedload, load_only
 
@@ -16,7 +17,6 @@ from indico.modules.events.contributions.util import get_events_with_linked_cont
 from indico.modules.events.registration.util import get_events_registered
 from indico.modules.events.surveys.util import get_events_with_submitted_surveys
 from indico.util.date_time import now_utc, utc_to_server
-from indico.util.iterables import window
 
 
 def _get_blocks(events, attended):
@@ -51,7 +51,7 @@ def _get_category_score(user, categ, attended_events, debug=False):
     first_event_date = attended_events[0].start_dt.replace(hour=0, minute=0)
     last_event_date = attended_events[-1].start_dt.replace(hour=0, minute=0) + timedelta(days=1)
     blocks = _get_blocks(_query_categ_events(categ, first_event_date, last_event_date), attended_events)
-    for a, b in window(blocks):
+    for a, b in pairwise(blocks):
         # More than 3 months between blocks? Ignore the old block!
         if b[0].start_dt - a[-1].start_dt > timedelta(weeks=12):
             first_event_date = b[0].start_dt.replace(hour=0, minute=0)

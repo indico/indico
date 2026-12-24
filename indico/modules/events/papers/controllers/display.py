@@ -9,7 +9,7 @@ from flask import request, session
 from werkzeug.exceptions import Forbidden
 
 from indico.core.errors import NoReportError
-from indico.modules.events.papers.controllers.base import RHPaperBase, RHPapersBase
+from indico.modules.events.papers.controllers.base import RHPaperBase, RHPapersBase, RHPaperTimelineBase
 from indico.modules.events.papers.models.files import PaperFile
 from indico.modules.events.papers.util import (get_contributions_with_paper_submitted_by_user,
                                                get_user_contributions_to_review, get_user_reviewed_contributions,
@@ -40,14 +40,7 @@ class RHSubmitPaperBase(RHPaperBase):
                                                      'Please contact the event organizer for further assistance.')))
 
 
-class RHPaperTimeline(RHPaperBase):
-    def _check_paper_protection(self):
-        return (self.contribution.is_user_associated(session.user, check_abstract=True) or
-                self.contribution.can_submit_proceedings(session.user) or
-                self.event.cfp.is_manager(session.user) or
-                self.paper.can_review(session.user) or
-                self.paper.can_judge(session.user))
-
+class RHPaperTimeline(RHPaperTimelineBase):
     def _process(self):
         return WPDisplayCallForPapersReact.render_template('paper.html', self.paper.event, paper=self.paper)
 
@@ -58,12 +51,37 @@ class RHDownloadPaperFile(RHPaperBase):
     normalize_url_spec = {
         'locators': {
             lambda self: self.file
+        },
+        'preserved_args': {'filename'},
+        'skipped_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
+        'locators': {
+            lambda self: self.file
         }
     }
 
     def _process_args(self):
         RHPaperBase._process_args(self)
         self.file = PaperFile.get_or_404(request.view_args['file_id'])
+
+    def _check_paper_protection(self):
+        if not RHPaperBase._check_paper_protection(self):
+            return False
+        # timeline viewers can download all paper files
+        if self.paper.can_access_timeline(session.user):
+            return True
+        # otherwise reject access if it's not the accepted revision
+        if self.file.paper_revision != self.paper.accepted_revision:
+            return False
+        # also reject access if accepted papers remain hidden
+        if self.event.cfp.hide_accepted:
+            return False
+        # when file types are used, it must be marked as publishable
+        if self.file.file_type and not self.file.file_type.publishable:
+            return False
+        return True
 
     def _process(self):
         return self.file.send()
@@ -120,8 +138,16 @@ class RHSelectContribution(RHCallForPapers):
         return jsonify_template('events/papers/display/select_contribution.html', contributions=self.contribs)
 
 
-class RHPapersUploadFile(UploadFileMixin, RHPapersBase):
+class RHPapersUploadFile(UploadFileMixin, RHPaperBase):
     """Upload a file for peer reviewing."""
+
+    PAPER_REQUIRED = False
+
+    def _check_paper_protection(self):
+        if self.paper:
+            return self.paper.can_access_timeline(session.user)
+        else:
+            return self.contribution.can_submit_proceedings(session.user)
 
     def get_file_context(self):
         return 'event', self.event.id, 'papers', 'uploads'

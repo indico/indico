@@ -21,7 +21,7 @@ from indico.core import signals
 from indico.core.config import config
 from indico.core.db import db
 from indico.modules.designer import PageLayout, PageOrientation, PageSize, TemplateType
-from indico.modules.designer.util import get_inherited_templates
+from indico.modules.designer.util import get_all_templates, get_inherited_templates
 from indico.modules.events.features.util import is_feature_enabled
 from indico.modules.events.payment import payment_settings
 from indico.modules.events.registration.models.forms import ModificationMode
@@ -87,9 +87,9 @@ class RegistrationFormEditForm(IndicoForm):
                                                   [HiddenUnless('moderation_enabled')],
                                                   widget=SwitchWidget(),
                                                   description=_('If enabled, modifying a registration resets its '
-                                                                'approval status back to pending. Only applies to '
-                                                                'modifications made by the registrant, not by a '
-                                                                'manager.'))
+                                                                'approval status back to pending, unless it is '
+                                                                'modified from the management area by a manager '
+                                                                'who can moderate registrations.'))
     private = BooleanField(_('Private'), widget=SwitchWidget(),
                            description=_('The registration form will not be publicly displayed on the event page. '
                                          'Only people with the secret link or an invitation will be able to register.'))
@@ -280,7 +280,8 @@ class EmailRegistrantsForm(IndicoForm):
         event = self.regform.event
         super().__init__(*args, **kwargs)
         self.sender_address.choices = list(
-            event.get_allowed_sender_emails(plugin_ctx={'regform': self.regform}).items()
+            event.get_allowed_sender_emails(plugin_ctx={'regform': self.regform,
+                                                        'email_context': 'registration'}).items()
         )
         self.body.description = render_placeholder_info('registration-email', regform=self.regform, registration=None)
 
@@ -482,7 +483,7 @@ class BadgeSettingsForm(IndicoForm):
     submitted = HiddenField()
 
     def __init__(self, event, **kwargs):
-        all_templates = set(event.designer_templates) | get_inherited_templates(event)
+        all_templates = get_all_templates(event)
         badge_templates = [tpl for tpl in all_templates if tpl.type.name == 'badge']
         signals.event.filter_selectable_badges.send(type(self), badge_templates=badge_templates)
         tickets = kwargs.pop('tickets')

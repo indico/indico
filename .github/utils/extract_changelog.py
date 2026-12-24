@@ -69,6 +69,7 @@ def convert_to_markdown(text):
     text = re.sub(r':(?:issue|pr):`([\d, ]+)`', _replace_unsplit('#'), text)  # issue/pr
     text = re.sub(r':user:`([^`]+)`', _replace_unsplit('@'), text)  # user
     text = re.sub(r':cve:`([^`]+)`', _replace_unsplit('CVE-'), text)  # CVE
+    text = re.sub(r':ghsa:`([^`]+)`', r'[GHSA-\1](https://github.com/indico/indico/security/advisories/GHSA-\1)', text)
     # documentation references
     text = re.sub(r':data:`([^`]+)`', r'[`\1`](https://docs.getindico.io/en/stable/config/settings/#\1)', text)
     text = re.sub(r':ref:`([^<]+) <[^>]+>`', r'\1', text)

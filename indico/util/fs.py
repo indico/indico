@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import errno
 import hashlib
 import os
 import re
@@ -25,9 +24,7 @@ def silentremove(filename):
     try:
         os.remove(filename)
         return True
-    except OSError as e:
-        if e.errno != errno.ENOENT:
-            raise
+    except FileNotFoundError:
         return False
 
 

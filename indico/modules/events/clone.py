@@ -179,6 +179,7 @@ class EventProtectionCloner(EventCloner):
         attachment_settings_data = attachments_settings.get_all(self.old_event)
         attachments_settings.set_multi(new_event, {
             'managers_only': attachment_settings_data['managers_only'],
+            'generate_package': attachment_settings_data['generate_package'],
         })
 
     def _clone_acl(self, new_event, event_exists):

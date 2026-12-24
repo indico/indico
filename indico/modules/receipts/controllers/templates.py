@@ -74,6 +74,8 @@ class ReceiptAreaMixin:
 
 
 class ReceiptTemplateMixin(ReceiptAreaMixin):
+    _allow_inherited_templates = True
+
     def _process_args(self):
         self.template = ReceiptTemplate.get_or_404(request.view_args['template_id'], is_deleted=False)
 
@@ -85,10 +87,17 @@ class ReceiptTemplateMixin(ReceiptAreaMixin):
         # If the user can manage the template owner, no need to check further
         if self.template.owner.can_manage(session.user):
             return
+        # Ensure that the template is coming from the ancestry (if allowed)
+        if not self._allow_inherited_templates or isinstance(self.template.owner, Event):
+            raise Forbidden
         category_chain = self.target.chain_ids if isinstance(self.target, Category) else self.target.category_chain
         valid_category_ids = category_chain or [Category.get_root().id]
         if self.template.owner.id not in valid_category_ids:
             raise Forbidden
+
+
+class ManageReceiptTemplateMixin(ReceiptTemplateMixin):
+    _allow_inherited_templates = False
 
 
 class TemplateListMixin(ReceiptAreaMixin):
@@ -137,7 +146,7 @@ class RHAddTemplate(ReceiptAreaMixin, RHReceiptTemplatesManagementBase):
         return ReceiptTemplateDBSchema().jsonify(template)
 
 
-class RHDeleteTemplate(ReceiptTemplateMixin, RHReceiptTemplatesManagementBase):
+class RHDeleteTemplate(ManageReceiptTemplateMixin, RHReceiptTemplatesManagementBase):
     """Delete a template."""
 
     def _process(self):
@@ -146,7 +155,7 @@ class RHDeleteTemplate(ReceiptTemplateMixin, RHReceiptTemplatesManagementBase):
                           f'Document template "{self.template.title}" deleted', user=session.user)
 
 
-class RHEditTemplate(ReceiptTemplateMixin, RHReceiptTemplatesManagementBase):
+class RHEditTemplate(ManageReceiptTemplateMixin, RHReceiptTemplatesManagementBase):
     """Update a template."""
 
     @use_args(ReceiptTemplateAPISchema)

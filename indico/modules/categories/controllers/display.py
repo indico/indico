@@ -42,7 +42,7 @@ from indico.modules.rb.models.locations import Location
 from indico.modules.users import User
 from indico.modules.users.models.favorites import favorite_category_table, favorite_event_table
 from indico.util.colors import generate_contrast_colors
-from indico.util.date_time import format_date, format_number, now_utc
+from indico.util.date_time import format_date, format_decimal, now_utc
 from indico.util.decorators import classproperty
 from indico.util.fs import secure_filename
 from indico.util.i18n import _
@@ -116,7 +116,7 @@ class RHCategoryInfo(RHDisplayCategoryBase):
     @classmethod
     def _category_query_options(cls):
         children_strategy = subqueryload('children')
-        children_strategy.load_only('id', 'parent_id', 'title', 'protection_mode', 'event_creation_mode')
+        children_strategy.load_only('id', 'parent_id', 'title', 'protection_mode', 'event_creation_mode', 'is_deleted')
         children_strategy.subqueryload('acl_entries')
         children_strategy.undefer('deep_children_count')
         children_strategy.undefer('deep_events_count')
@@ -232,7 +232,7 @@ class RHSubcatInfo(RHDisplayCategoryBase):
         return children_strategy, load_only('id', 'parent_id', 'protection_mode')
 
     def _process(self):
-        event_counts = {c.id: {'value': c.deep_events_count, 'pretty': format_number(c.deep_events_count)}
+        event_counts = {c.id: {'value': c.deep_events_count, 'pretty': format_decimal(c.deep_events_count)}
                         for c in self.category.children}
         return jsonify_data(flash=False, event_counts=event_counts)
 
@@ -351,7 +351,8 @@ class RHExportCategoryICAL(RHDisplayCategoryBase):
     def _process(self):
         filename = f'{secure_filename(self.category.title, str(self.category.id))}-category.ics'
         buf = serialize_categories_ical([self.category.id], session.user,
-                                        Event.end_dt >= (now_utc() - timedelta(weeks=4)))
+                                        Event.end_dt >= (now_utc() - timedelta(weeks=4)),
+                                        calendar_name=f'Indico: {self.category.title}')
         return send_file(filename, buf, 'text/calendar')
 
 

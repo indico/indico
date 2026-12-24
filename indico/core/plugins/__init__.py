@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import errno
 import json
 import os
 from pathlib import Path
@@ -131,7 +130,7 @@ class IndicoPlugin(Plugin):
                 continue
             if not schema.startswith('plugin_'):
                 raise Exception(f"Plugin '{self.name}' added a model which is not in a plugin schema "
-                                "('{model.__name__}' in '{schema}')")
+                                f"('{model.__name__}' in '{schema}')")
 
     def connect(self, signal, receiver, **connect_kwargs):
         connect_kwargs['weak'] = False
@@ -179,9 +178,7 @@ class IndicoPlugin(Plugin):
         try:
             loader = IndicoManifestLoader(custom=False)
             return loader.load(os.path.join(self.root_path, 'static', 'dist', 'manifest.json'))
-        except OSError as exc:
-            if exc.errno != errno.ENOENT:
-                raise
+        except FileNotFoundError:
             return None
 
     @property

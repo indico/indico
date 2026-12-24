@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-Version 3.3.15
+Version 3.3.16
 --------------
 
 *Unreleased*
@@ -10,19 +10,13 @@ Version 3.3.15
 Improvements
 ^^^^^^^^^^^^
 
-- Only allow logged-in users to generate contribution PDFs (:pr:`7836`)
+- Nothing so far :(
 
 Bugfixes
 ^^^^^^^^
 
 - Fix the legacy room export API rejecting location names that contain a hyphen
   (:issue:`6527`, :pr:`7806`, thanks :user:`Thanatos9404`)
-- Keep date pickers and other fixed-position popups beside their fields in modal dialogs
-  (:pr:`7845`, thanks :user:`foxbunny`)
-- Enable CSRF check on oauth authorization endpoint (:pr:`7818`)
-- Add missing checks for timetable draft mode (:pr:`7821`)
-- Take the user from the API token into account when serializing attachments
-  in the timetable export API (:pr:`7822`)
 
 Accessibility
 ^^^^^^^^^^^^^
@@ -33,6 +27,140 @@ Internal Changes
 ^^^^^^^^^^^^^^^^
 
 - Nothing so far
+
+
+Version 3.3.15
+--------------
+
+*Released on December 22, 2026*
+
+.. note::
+
+    This release contains a large amount of security fixes and bug fixes that are on the edge
+    between bug and security fix. **It also enables the Content-Security-Policy by default to
+    strengthen the overall security posture against XSS vulnerabilities** (can be opted out by
+    setting the :data:`CSP_ENABLED` setting to ``False``, but pleaase don't).
+    Thanks to all the reporters, in particular the organization that included Indico in their
+    private bug bounty program.
+
+Security fixes
+^^^^^^^^^^^^^^
+
+- Fix multiple XSS vulnerabilities related to custom links, custom fields, LaTeX rendering and
+  event descriptions (:ghsa:`jxhq-f33p-3cch`, :ghsa:`q2hv-q3qh-vhfp`, :ghsa:`9h9m-5v33-x459`,
+  :ghsa:`4x6v-6382-g75v`)
+- Fix multiple bugs that resulted in metadata of otherwise restricted contributions and materials
+  being accessible (:ghsa:`8jh8-wxx6-pwj8`, :ghsa:`v5x7-hvg6-2h4x`, :ghsa:`r4fm-rqp6-frx5`,
+  :ghsa:`mvrm-9j7m-p3fx`, :ghsa:`pxcg-f3f8-jmh3`)
+- Fix a bug that allowed event managers to manage abstract review questions of unrelated events
+  (:ghsa:`vg34-hgc4-gj9h`)
+- Fix a bug that allowed access to paper contents before the review process had been fully
+  completed (:ghsa:`8jf6-2275-3wcm`)
+- Fix a bug in the legacy HTTP API that allowed circumventing the ``onlypublic`` argument in
+  pre-signed API links without invalidating the signature (:ghsa:`g388-9g53-73q5`)
+- Fix multiple vulnerabilities that could result in excessive CPU or memory consumption
+  (:ghsa:`q6pf-83mq-fx85`, :ghsa:`387j-5phg-8mqv`, :ghsa:`c5rp-2r66-phhw`)
+- Fix another way to circumvent the SSRF check (:ghsa:`fg2v-69fx-x88h`)
+- Fix an issue that allowed re-linking an event person role to a different Indico user during
+  abstract submission (:ghsa:`8jcp-7vx7-947p`)
+- Fix issues in the LaTeX sanitization logic that allowed injecting arbitrary LaTeX commands
+  (:ghsa:`g3j6-p33m-m226`)
+- Fix a bug in the Stripe payment plugin (``payment_stripe``) that allowed marking your
+  registration as paid even though the payment transaction did not fully succeed
+  (:ghsa:`2f35-p64x-4w6w`)
+
+.. note::
+
+    Many of these vulnerabilities require certain privileges on Indico, such as being able
+    to upload materials or manage events. Because of this we strongly recommend Indico admins
+    to limit event creation (and management) to trusted individuals. Regardless of required
+    privileges and available workarounds, updating as soon as possible is strongly recommended.
+
+Improvements
+^^^^^^^^^^^^
+
+- Only allow logged-in users to generate contribution PDFs (:pr:`7836`)
+- Include the event's category path in iCalendar exports (:issue:`7711`, :pr:`7885`,
+  thanks :user:`titcsl`)
+- Show long options in the editing and affiliation list filters in full instead of
+  truncating them (:pr:`7925`, thanks :user:`mindouro, unconventionaldotdev`)
+- Allow referencing registration fields by internal name in document templates (:pr:`7907`,
+  thanks :user:`duartegalvao, unconventionaldotdev`)
+- Provide a friendly calendar name in dashboard and category ical files (:pr:`7888`,
+  thanks :user:`titcsl`)
+- Ignore punctuation, whitespace and accents when searching in editing lists and the affiliation
+  dashboard (:pr:`7803`, thanks :user:`duartegalvao, unconventionaldotdev`)
+- Enable the Content-Security-Policy by default (can be opted out by setting the
+  :data:`CSP_ENABLED` setting to ``False``) (:pr:`7979`)
+- Add new :data:`PUBLIC_SUPPORT_URL` setting to point the "Contact" link to an external URL
+  instead of showing an email address (:pr:`7930`, thanks :user:`moliholy, unconventionaldotdev`)
+- Clone the material package download permission when cloning an event with "ACLs and
+  protection settings" enabled (:pr:`7992`)
+- Log newly sent agreement signature requests in the event log (:pr:`7990`)
+- Add option to make event images restricted (:pr:`8008`)
+
+Bugfixes
+^^^^^^^^
+
+- Keep date pickers and other fixed-position popups beside their fields in modal dialogs
+  (:pr:`7845`, thanks :user:`foxbunny`)
+- Enable CSRF check on oauth authorization endpoint (:pr:`7818`)
+- Add missing checks for timetable draft mode (:pr:`7821`)
+- Take the user from the API token into account when serializing attachments
+  in the timetable export API (:pr:`7822`)
+- Fix cache inconsistencies in Book of Abstracts (:pr:`7870`)
+- Disable legacy API keys of blocked users (:pr:`7881`)
+- Fix generating PDFs for abstracts containing multi-choice field values (:pr:`7927`)
+- Disallow invalid number of extra slots in registration form choice fields (:pr:`7936`)
+- Require backside templates to belong to the same ancestry (:pr:`7896`, thanks :user:`p-w`)
+- Require cloned templates to belong to the same ancestry (:pr:`7896`, :pr:`7988`)
+- Fix pasting content in the receipt template editor with CTRL+V in Chrome (:pr:`7954`)
+- Take the "Invisible" visibility setting into account in the export API (:pr:`7964`)
+- Restrict access to soft-deleted attachments in legacy API (:pr:`7966`)
+- Do not skip moderation when a registration is created or edited from the management
+  area by someone without registration moderation permissions
+  (:pr:`7900`, thanks :user:`moliholy, unconventionaldotdev`)
+- Fix rich-text editors losing the latest change when moving to another field or submitting
+  the form right after making it (:pr:`7942`, thanks :user:`moliholy, unconventionaldotdev`)
+- Do not allow managing receipt templates inherited from parent categories (:pr:`7982`)
+- Do not allow deleting blocked legacy API keys (:pr:`7989`)
+- Fix rendering markdown content containing weird unicode chars (:pr:`7991`)
+- Fix the button to send signup invitations to users not invited yet (:pr:`7990`)
+- Do not allow sending signup invitations without the signup link placeholder (:pr:`7990`)
+- Only normalize URLs with filename slugs after a successful access check (:pr:`7994`)
+- Reject regform field conditions with empty value lists (:pr:`8006`)
+- Prevent session managers from creating top-level timetable entries (:pr:`8011`)
+- Do not offer access-restricted materials in PDF document generation managers who can
+  only manage registrations (:pr:`8008`)
+- Do not allow abstract reviewers to submit/edit reviews in tracks where they do not
+  have the reviewer role (:pr:`8010`)
+- Do not allow paper reviewers to submit/edit reviews of a type for which they are not
+  the assigned reviewer (:pr:`8010`)
+- Do not allow submitters to download files from retracted editing revisions (:pr:`8010`)
+- Hide unpublished conference content in more places (:pr:`8004`, :pr:`8007`, :pr:`8015`)
+
+Internal Changes
+^^^^^^^^^^^^^^^^
+
+- Require all IPs used in outgoing connections to be public IPs (ie disallow RFC 6598 IPs
+  in addition to private ranges, loopback, etc.) (:pr:`7877`)
+- Tighten external URL check in document generation (:pr:`7886`)
+- Update the list of supported browsers so people using highly outdated browsers where
+  certain features are likely broken get a warning about having to update their browser
+  (:pr:`7928`)
+- Allow adding custom entries to the formats menu of the rich-text editor using the
+  ``extraStyleFormats`` config option (:pr:`7946`, thanks :user:`moliholy, unconventionaldotdev`)
+- Add ``conference-header-before-subtitle`` template hook (:pr:`7973`, thanks
+  :user:`mindouro, unconventionaldotdev`)
+- Allow custom registration form field types that store no data to skip retention period
+  checks between conditional fields by setting ``has_retention_period = False`` (:pr:`7945`,
+  thanks :user:`moliholy, unconventionaldotdev`)
+- Update fonts to the latest versions and bundle only relevant formats (WOFF+WOFF2) (:pr:`7934`)
+- Normalize all query params to lowercase in the legacy API (:pr:`7985`)
+- Disallow same-origin JSONP requests and restrict callback names in legacy API (:pr:`7986`)
+- Be more strict in what data to acept from an openreferee editing service (:pr:`7987`)
+- Use the latest TeXLive container image (``TL2026-2026-12-20-full``) for LaTeX-based
+  PDF builds (:pr:`8018`)
 
 
 Version 3.3.14

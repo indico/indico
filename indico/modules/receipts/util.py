@@ -11,10 +11,10 @@ from datetime import datetime
 from io import BytesIO
 from operator import attrgetter
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 
 import yaml
-from flask import current_app, g
+from flask import current_app, g, session
 from jinja2 import TemplateRuntimeError, Undefined
 from jinja2.exceptions import SecurityError, TemplateSyntaxError
 from jinja2.sandbox import SandboxedEnvironment
@@ -45,6 +45,7 @@ from indico.modules.receipts.settings import receipts_settings
 from indico.util.date_time import format_currency, format_date, format_datetime, format_interval, format_time, now_utc
 from indico.util.i18n import _
 from indico.util.iterables import materialize_iterable
+from indico.util.network import validate_request_url
 
 
 logger = Logger.get('receipts')
@@ -230,9 +231,10 @@ class IndicoURLFetcher(URLFetcher):
                 logger.warning('Attempted to use local file URL %s in a document template', url)
             raise ValueError('Invalid URL scheme')
 
-        if not self.allow_external_urls and not url.startswith(config.BASE_URL):
+        if not self.allow_external_urls and urlsplit(config.BASE_URL).netloc != urlsplit(url).netloc:
             raise ValueError('External URLs not allowed')
 
+        validate_request_url(url)
         return super().fetch(url, headers)
 
 
@@ -330,6 +332,13 @@ def _render_placeholder_value(value):
 def _get_preview_placeholders(value: t.Any, _name: str = ''):
     if isinstance(value, dict):
         for k, v in value.items():
+            if _name in ('registration.field_data_by_name', 'registration.custom_data'):
+                key = f'.{k}' if k.isidentifier() and not hasattr(value, k) else f'[{k!r}]'
+                if _name == 'registration.field_data_by_name':
+                    yield f'{_name}{key}.friendly_value', _render_placeholder_value(v['friendly_value'])
+                else:
+                    yield from _get_preview_placeholders(v, f'{_name}{key}')
+                continue
             prefix = f'{_name}.' if _name else ''
             if prefix.startswith('registration.field_data[') and k in ('config', 'raw_value'):
                 # don't descend into config and raw value of a field
@@ -353,7 +362,7 @@ def get_preview_placeholders(value):
     placeholders.sort(key=lambda x: (
         not x[0].startswith('custom_fields.'),
         not x[0].startswith('event.'),
-        x[0].startswith('registration.field_data['),
+        x[0].startswith(('registration.field_data[', 'registration.field_data_by_name')),
     ))
     return placeholders
 
@@ -364,4 +373,8 @@ def get_event_attachment_images(event: Event) -> dict[str, Attachment]:
     all_attachments = attached_items.get('files', []).copy()
     for folder in attached_items.get('folders', []):
         all_attachments.extend(folder.attachments)
-    return {att.id: att for att in all_attachments if att.type == AttachmentType.file and att.file.is_image}
+    return {
+        att.id: att
+        for att in all_attachments
+        if att.type == AttachmentType.file and att.file.is_image and att.can_access(session.user)
+    }

@@ -9,7 +9,7 @@ from io import BytesIO
 
 from feedgen.feed import FeedGenerator
 from flask import session
-from sqlalchemy.orm import joinedload, load_only, subqueryload, undefer
+from sqlalchemy.orm import joinedload, load_only, selectinload, subqueryload, undefer
 
 from indico.modules.categories import Category
 from indico.modules.events import Event
@@ -18,7 +18,8 @@ from indico.modules.events.settings import event_contact_settings
 from indico.util.string import sanitize_html
 
 
-def serialize_categories_ical(category_ids, user, event_filter=True, event_filter_fn=None, update_query=None):
+def serialize_categories_ical(category_ids, user, event_filter=True, event_filter_fn=None, update_query=None,
+                              *, calendar_name=None):
     """Export the events in a category to iCal.
 
     :param category_ids: Category IDs to export
@@ -29,11 +30,12 @@ def serialize_categories_ical(category_ids, user, event_filter=True, event_filte
     :param event_filter_fn: A callable that determines which events to include (after querying)
     :param update_query: A callable that can update the query used to retrieve the events.
                          Must return the updated query object.
+    :param calendar_name: Display name for the calendar subscription
     """
     own_room_strategy = joinedload('own_room')
     own_room_strategy.load_only('location_id', 'site', 'building', 'floor', 'number', 'verbose_name')
     own_room_strategy.lazyload('owner')
-    own_venue_strategy = joinedload('own_venue').load_only('name')
+    own_venue_strategy = joinedload('own_venue').load_only('name', 'room_name_format')
     query = (Event.query
              .filter(Event.category_chain_overlaps(category_ids),
                      ~Event.is_deleted,
@@ -44,6 +46,7 @@ def serialize_categories_ical(category_ids, user, event_filter=True, event_filte
                       subqueryload('acl_entries'),
                       subqueryload('vc_room_associations'),
                       joinedload('person_links'),
+                      selectinload('category').load_only('id', 'chain_titles'),
                       own_room_strategy,
                       own_venue_strategy)
              .order_by(Event.start_dt))
@@ -62,7 +65,7 @@ def serialize_categories_ical(category_ids, user, event_filter=True, event_filte
                                joinedload('acl_entries'))
                       .all())
 
-    return BytesIO(events_to_ical(events, user))
+    return BytesIO(events_to_ical(events, user, calendar_name=calendar_name))
 
 
 def serialize_category_atom(category, url, user, event_filter):

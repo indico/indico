@@ -62,6 +62,21 @@ def normalizeQuery(path, query, remove=('signature',), separate=False):
         return path
 
 
+def normalize_query_params(params_list: list[tuple[str, list[str]]]) -> dict[str, str]:
+    """
+    Take a list of query parameters and all their values and return a dictionary
+    with all keys lowercased, keeping only the first non-empty value for each key.
+    """
+    normalized_params = {}
+    for key, values in params_list:
+        key = key.lower()
+        if key in normalized_params:
+            continue
+        if nonempty_value := next((value for value in values if value), None):
+            normalized_params[key] = nonempty_value
+    return normalized_params
+
+
 def validateSignature(ak, signature, timestamp, path, query):
     ttl = api_settings.get('signature_ttl')
     if not timestamp and not (ak.is_persistent_allowed and api_settings.get('allow_persistent')):
@@ -88,6 +103,8 @@ def checkAK(apiKey, signature, timestamp, path, query):
         raise HTTPAPIError('Invalid API key', 403)
     if ak.is_blocked:
         raise HTTPAPIError('API key is blocked', 403)
+    if ak.user.is_blocked:
+        raise HTTPAPIError('API key user is blocked', 403)
     # Signature validation
     onlyPublic = False
     if signature:
@@ -105,18 +122,18 @@ def handler(prefix, path):
     logger = Logger.get('httpapi')
     if request.method == 'POST':
         # Convert POST data to a query string
-        queryParams = list(request.form.lists())
-        query = urlencode(queryParams, doseq=1)
-        # we only need/keep multiple values so we can properly validate the signature.
-        # the legacy code below expects a dict with just the first value.
-        # if you write a new api endpoint that needs multiple values get them from
-        # ``request.values.getlist()`` directly
-        queryParams = {key: values[0] for key, values in queryParams}
+        queryParamsList = list(request.form.lists())
+        query = urlencode(queryParamsList, doseq=1)
     else:
         # Parse the actual query string
-        queryParams = dict(request.args.items())
+        queryParamsList = list(request.args.lists())
         query = request.query_string.decode()
 
+    # we only need/keep multiple values so we can properly validate the signature.
+    # the legacy code below expects a dict with just the first value.
+    # if you write a new api endpoint that needs multiple values get them from
+    # ``request.values.getlist()`` directly
+    queryParams = normalize_query_params(queryParamsList)
     apiKey = get_query_parameter(queryParams, ['ak', 'apikey'], None)
     cookieAuth = get_query_parameter(queryParams, ['ca', 'cookieauth'], 'no') == 'yes'
     signature = get_query_parameter(queryParams, ['signature'])

@@ -18,13 +18,20 @@ class SpecificAttachmentMixin:
     normalize_url_spec = {
         'args': {
             'folder_id': lambda self: self.attachment.folder_id,
-            'filename': lambda self: (self.attachment.file.filename if self.attachment.type == AttachmentType.file
-                                      else 'go')
         },
         'locators': {
             lambda self: self.attachment.folder.object
         },
-        'preserved_args': {'attachment_id'}
+        'preserved_args': {'attachment_id', 'filename'}
+    }
+
+    normalize_url_spec_late = {
+        **normalize_url_spec,
+        'args': {
+            **normalize_url_spec['args'],
+            'filename': lambda self: (self.attachment.file.filename if self.attachment.type == AttachmentType.file
+                                      else 'go')
+        }
     }
 
     def _process_args(self):

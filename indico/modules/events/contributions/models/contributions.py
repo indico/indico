@@ -434,7 +434,7 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
             return self.event
 
     @property
-    def protection_parent(self):
+    def protection_parent(self) -> Session | Event:
         return self.session if self.session_id is not None else self.event
 
     @property
@@ -549,13 +549,12 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
     def slug(self):
         return slugify(self.friendly_id, self.title, maxlen=30)
 
-    def is_paper_reviewer(self, user):
-        return user in self.paper_content_reviewers or user in self.paper_layout_reviewers
-
     def __repr__(self):
         return format_repr(self, 'id', is_deleted=False, _text=self.title)
 
     def can_manage(self, user, permission=None, allow_admin=True, check_parent=True, explicit_permission=False):
+        if self.is_deleted:
+            return False
         if super().can_manage(user, permission, allow_admin=allow_admin, check_parent=check_parent,
                               explicit_permission=explicit_permission):
             return True
@@ -576,7 +575,21 @@ class Contribution(SearchableTitleMixin, SearchableDescriptionMixin, ProtectionM
     def external_url(self):
         return url_for('contributions.display_contribution', self, _external=True)
 
+    def can_access(self, user, allow_admin=True, allow_unpublished=False):
+        if self.is_deleted:
+            return False
+        if (
+            not allow_unpublished and
+            not self.event.can_see_timetable_content(user)
+            and not self.is_user_associated(user)
+            and not self.can_manage(user, allow_admin=allow_admin)
+        ):
+            return False
+        return super().can_access(user, allow_admin=allow_admin)
+
     def can_edit(self, user):
+        if self.is_deleted:
+            return False
         # Submitters can edit their own contributions if configured
         from indico.modules.events.contributions import contribution_settings
         submitters_can_edit = contribution_settings.get(self.event, 'submitters_can_edit')

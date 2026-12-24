@@ -140,5 +140,7 @@ def interceptable_sender(func, key=None):
     :param key: An optional key in case using just the function
                 name would be too generic (e.g. most utils)
     """
+    if isinstance(func, property):
+        func = func.fget
     name = f'{func.__module__}.{func.__qualname__}'
     return f'{name}::{key}' if key else name

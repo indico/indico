@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import errno
 import itertools
 import os
 import shutil
@@ -350,9 +349,8 @@ def clear_boa_cache(event):
     if path:
         try:
             os.remove(os.path.join(config.CACHE_DIR, path))
-        except OSError as e:
-            if e.errno != errno.ENOENT:
-                raise
+        except FileNotFoundError:
+            pass
         boa_settings.delete(event, 'cache_path')
 
 

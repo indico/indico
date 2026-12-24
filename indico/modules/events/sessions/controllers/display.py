@@ -9,15 +9,13 @@ from io import BytesIO
 
 from flask import request, session
 from sqlalchemy.orm import joinedload, subqueryload
-from werkzeug.exceptions import Forbidden, NotFound
+from werkzeug.exceptions import Forbidden
 
-from indico.modules.events.contributions import contribution_settings
 from indico.modules.events.controllers.base import RHDisplayEventBase
 from indico.modules.events.sessions.ical import session_to_ical
 from indico.modules.events.sessions.models.sessions import Session
 from indico.modules.events.sessions.util import generate_session_pdf_timetable, get_sessions_for_user
 from indico.modules.events.sessions.views import WPDisplayMySessionsConference, WPDisplaySession
-from indico.util.i18n import _
 from indico.web.flask.util import send_file
 from indico.web.rh import allow_signed_url
 
@@ -41,10 +39,9 @@ class RHDisplaySessionBase(RHDisplayEventBase):
     }
 
     def _check_access(self):
-        published = contribution_settings.get(self.event, 'published')
-        if not published and not self.event.can_manage(session.user):
-            raise NotFound(_('The contributions of this event have not been published yet'))
         if not self.session.can_access(session.user):
+            # perform event access check since it may send the user to the access key or registration page
+            RHDisplayEventBase._check_access(self)
             raise Forbidden
 
     def _process_args(self):
@@ -71,8 +68,9 @@ class RHDisplaySession(RHDisplaySessionBase):
                 .filter_by(id=self.session.id)
                 .options(contributions_strategy, blocks_strategy)
                 .one())
+        contributions = [c for c in sess.contributions if c.can_access(session.user)]
         return self.view_class.render_template('display/session_display.html', self.event,
-                                               sess=sess, page_title=sess.title)
+                                               sess=sess, contributions=contributions, page_title=sess.title)
 
 
 @allow_signed_url

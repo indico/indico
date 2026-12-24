@@ -75,6 +75,7 @@ import os
 import re
 import textwrap
 import uuid
+from collections import deque
 from io import BytesIO
 from mimetypes import guess_extension
 from tempfile import NamedTemporaryFile
@@ -83,7 +84,7 @@ from xml.etree import ElementTree as etree  # noqa: N813
 
 import markdown
 import requests
-from lxml.html import html5parser
+from markdown.util import HtmlStash
 from PIL import Image
 from requests.exceptions import ConnectionError, InvalidURL
 
@@ -160,6 +161,9 @@ def unescape_html_entities(text):
     return out.replace('&quot;', '"')
 
 
+MAX_CARET_REPLACEMENTS = 100
+
+
 def _resolve_latex_carets(text):
     """Resolve LaTeX double-caret escape sequences.
 
@@ -167,9 +171,10 @@ def _resolve_latex_carets(text):
     https://tex.stackexchange.com/a/64848/1651
     """
     done = False
+    budget = MAX_CARET_REPLACEMENTS
     while not done:
         done = True
-        while m := re.search(r'(\^{2,})(?=[a-f0-9])', text):
+        while budget > 0 and (m := re.search(r'(\^{2,})(?=[a-f0-9])', text)):
             num = len(m.group(1))
             start = m.start(1)
             end = m.end(1)
@@ -178,6 +183,7 @@ def _resolve_latex_carets(text):
             ccode = int(text[end : end + num], 16)
             char = chr(ccode) if ccode and ccode <= 0x10ffff else ''  # avoid NULs and invalid charchodes
             text = text[:start] + char + text[end + num :]
+            budget -= 1
             done = False
         if m := re.search(r'(\^\^)([\x00-\xbf])', text):
             start = m.start(1)
@@ -190,7 +196,10 @@ def _resolve_latex_carets(text):
             # the rest remains as-is.
             char = chr(ccode + 64) if ccode < 64 else ''
             text = text[:start] + char + text[end:]
+            budget -= 1
             done = False
+        if budget <= 0:
+            raise ValueError("Too many '^^' sequences in latex source")
     return text
 
 
@@ -216,7 +225,7 @@ def latex_escape(text, ignore_math=True, ignore_braces=False):
             '{': r'\{',
             '}': r'\}'})
 
-    math_segments = []
+    math_segments = deque()
 
     def substitute(x):
         return chars[x.group()]
@@ -236,8 +245,8 @@ def latex_escape(text, ignore_math=True, ignore_braces=False):
 
     if ignore_math:
         # Sanitize math-mode segments and put them back in place
-        math_segments = list(map(sanitize_mathmode, math_segments))
-        text = re.sub(re.escape(math_placeholder), lambda _: '\\protect ' + math_segments.pop(0), text)
+        math_segments = deque(map(sanitize_mathmode, math_segments))
+        text = re.sub(re.escape(math_placeholder), lambda _: '\\protect ' + math_segments.popleft(), text)
 
     return text
 
@@ -257,8 +266,8 @@ def sanitize_mathmode(text):
         \\
         (?P<fullcmd>
             (?:
-                (?P<cmd1>begin)        # command name if it's one where we care about the arg
-                \s*\{(?P<arg>[^}]+)\}  # {arg}
+                (?P<cmd1>begin)          # command name if it's one where we care about the arg
+                \s*\{(?P<arg>[^\\}]+)\}  # {arg}
             )
             |
             (?P<cmd2>[a-zA-Z]+|\\)     # command name if it's anything else or a backslash
@@ -370,6 +379,14 @@ def makeExtension(configs=None):  # noqa: N802
     return LaTeXExtension(configs=configs)
 
 
+class LaTeXHtmlStash(HtmlStash):
+    def store(self, html: str | etree.Element) -> str:
+        if isinstance(html, etree.Element):
+            # not sure if this code is ever reached, but just in case...
+            html = etree.tostring(html, encoding='utf-8', method='html')
+        return super().store(escape_latex_entities(html))
+
+
 class LaTeXExtension(markdown.Extension):
     def __init__(self, configs=None):
         self.configs = configs
@@ -377,6 +394,7 @@ class LaTeXExtension(markdown.Extension):
 
     def extendMarkdown(self, md, md_globals):  # noqa: N802
         self.md = md
+        self.md.htmlStash = LaTeXHtmlStash()
 
         # remove escape pattern -- \\(.*) -- as this messes up any embedded
         # math and we don't need to escape stuff any more for html
@@ -384,13 +402,11 @@ class LaTeXExtension(markdown.Extension):
 
         latex_tp = LaTeXTreeProcessor(self.configs)
         math_pp = MathTextPostProcessor()
-        link_pp = LinkTextPostProcessor()
         unescape_html_pp = UnescapeHtmlTextPostProcessor()
 
         md.treeprocessors.register(latex_tp, 'latex', md.treeprocessors._priority[-1].priority - 1)
         md.postprocessors.register(unescape_html_pp, 'unescape_html', md.postprocessors._priority[-1].priority - 1)
         md.postprocessors.register(math_pp, 'math', md.postprocessors._priority[-1].priority - 1)
-        md.postprocessors.register(link_pp, 'link', md.postprocessors._priority[-1].priority - 1)
 
         # Needed for LaTeX postprocessors not to choke on URL-encoded urls
         md.inlinePatterns.register(NonEncodedAutoMailPattern(markdown.inlinepatterns.AUTOMAIL_RE, md), 'automail', 110)
@@ -490,8 +506,7 @@ class LaTeXTreeProcessor(markdown.treeprocessors.Treeprocessor):
         elif ournode.tag == 'img':
             buffer += latex_render_image(ournode.get('src'), ournode.get('alt'), tmpdir=self.configs.get('tmpdir'))[0]
         elif ournode.tag == 'a':
-            # this one gets escaped in convert_link_to_latex
-            buffer += '<a href="{}">{}</a>'.format(ournode.get('href'), subcontent)
+            buffer += '\\href{%s}{%s}' % (latex_escape(ournode.get('href'), ignore_math=False), subcontent)
         else:
             buffer = subcontent
 
@@ -542,17 +557,3 @@ class MathTextPostProcessor(markdown.postprocessors.Postprocessor):
         # out = out.replace('\\lt', '<')
         # out = out.replace(' * ', ' \\cdot ')
         # out = out.replace('\\del', '\\partial')
-
-
-# ========================== LINKS =================================
-
-class LinkTextPostProcessor(markdown.postprocessors.Postprocessor):
-    def run(self, instr):
-        new_blocks = [re.sub(r'<a[^>]*>([^<]+)</a>', lambda m: convert_link_to_latex(m.group(0)).strip(), block)
-                      for block in instr.split('\n\n')]
-        return '\n\n'.join(new_blocks)
-
-
-def convert_link_to_latex(instr):
-    dom = html5parser.fragment_fromstring(instr)
-    return '\\href{%s}{%s}' % (latex_escape(dom.get('href'), ignore_math=True), dom.text)

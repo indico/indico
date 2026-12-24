@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-08-26 13:00+0200\n"
+"POT-Creation-Date: 2026-12-26 16:22+0100\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "MIME-Version: 1.0\n"
@@ -143,7 +143,7 @@ msgid "Create my Indico profile"
 msgstr ""
 
 #: indico/modules/auth/client/js/signup.jsx
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/editing/client/js/editing/EditableSubmissionButton.jsx
 #: indico/modules/events/editing/client/js/editing/timeline/CommentForm.jsx
@@ -374,15 +374,15 @@ msgstr ""
 msgid "Delete category from favorites."
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 msgid "This action is irreversible"
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 msgid "Are you sure you want to delete {recordName}?"
 msgstr ""
 
-#: indico/modules/core/client/js/DeletionDialog.jsx
+#: indico/modules/core/client/js/DeleteDialog.jsx
 #: indico/modules/events/abstracts/client/js/boa.jsx
 #: indico/modules/events/registration/client/js/form_setup/DisabledSectionsModal.jsx
 #: indico/modules/rb/client/js/common/bookings/BookingDetails.jsx
@@ -2030,6 +2030,10 @@ msgstr ""
 
 #: indico/modules/events/papers/client/js/components/GroupReviewForm.jsx
 msgid "Submit review"
+msgstr ""
+
+#: indico/modules/events/papers/client/js/components/Paper.jsx
+msgid "The Peer Review has been limited to {rounds} rounds of evaluation."
 msgstr ""
 
 #: indico/modules/events/papers/client/js/components/Paper.jsx

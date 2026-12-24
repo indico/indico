@@ -11,7 +11,8 @@ from indico.core.config import config
 from indico.core.db import db
 from indico.core.storage import StoredFileMixin
 from indico.util.fs import secure_filename
-from indico.util.string import strict_str
+from indico.util.locators import locator_property
+from indico.util.string import format_repr, strict_str
 
 
 class ImageFile(StoredFileMixin, db.Model):
@@ -26,13 +27,18 @@ class ImageFile(StoredFileMixin, db.Model):
         db.Integer,
         primary_key=True
     )
-
     #: The event the image belongs to
     event_id = db.Column(
         db.Integer,
         db.ForeignKey('events.events.id'),
         nullable=False,
         index=True
+    )
+    #: Whether access to the image is restricted
+    is_restricted = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False,
     )
 
     event = db.relationship(
@@ -47,9 +53,13 @@ class ImageFile(StoredFileMixin, db.Model):
     # relationship backrefs:
     # - legacy_mapping (LegacyImageMapping.image)
 
-    @property
+    @locator_property
     def locator(self):
         return dict(self.event.locator, image_id=self.id, filename=self.filename)
+
+    @locator.nofilename
+    def locator(self):
+        return dict(self.event.locator, image_id=self.id)
 
     def _build_storage_path(self):
         path_segments = ['event', strict_str(self.event.id), 'images']
@@ -59,4 +69,8 @@ class ImageFile(StoredFileMixin, db.Model):
         return config.ATTACHMENT_STORAGE, path
 
     def __repr__(self):
-        return f'<ImageFile({self.id}, {self.event_id}, {self.filename}, {self.content_type})>'
+        return format_repr(self, 'id', 'event_id', is_restricted=False, content_type=None, _text=self.filename)
+
+    def log(self, *args, **kwargs):
+        """Log with prefilled metadata for the image."""
+        return self.event.log(*args, meta={'image_file_id': self.id}, **kwargs)

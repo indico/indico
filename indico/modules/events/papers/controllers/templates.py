@@ -30,6 +30,14 @@ class RHManagePaperTemplateBase(RHManagePapersBase):
     normalize_url_spec = {
         'locators': {
             lambda self: self.template
+        },
+        'preserved_args': {'filename'},
+        'skipped_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
+        'locators': {
+            lambda self: self.template
         }
     }
 
@@ -81,6 +89,14 @@ class RHDownloadPaperTemplate(RHPapersBase):
     """Download a paper template."""
 
     normalize_url_spec = {
+        'locators': {
+            lambda self: self.template
+        },
+        'preserved_args': {'filename'},
+        'skipped_args': {'filename'},
+    }
+
+    normalize_url_spec_late = {
         'locators': {
             lambda self: self.template
         }

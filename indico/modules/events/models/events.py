@@ -40,6 +40,7 @@ from indico.modules.categories import Category
 from indico.modules.categories.models.event_move_request import EventMoveRequest, MoveRequestState
 from indico.modules.events.management.util import get_non_inheriting_objects
 from indico.modules.events.models.persons import EventPerson, PersonLinkMixin
+from indico.modules.events.models.settings import EventSetting
 from indico.modules.events.notifications import notify_event_creation
 from indico.modules.events.persons import persons_settings
 from indico.modules.events.settings import (EventSettingProperty, event_contact_settings, event_core_settings,
@@ -751,6 +752,24 @@ class Event(SearchableTitleMixin, DescriptionMixin, LocationMixin, ProtectionMan
         """Check whether the user can display the event in the category."""
         return self.visibility != 0 or self.can_manage(user, allow_admin=allow_admin)
 
+    def can_see_timetable_content(self, user, *, allow_admin=True):
+        """Check whether the user can see timetable content in the event.
+
+        Users can see this content if they can manage the event, the contributions are not
+        in draft mode or the event is not a conference.
+        """
+        from indico.modules.events.contributions import contribution_settings
+
+        # XXX we do not skip this check for non-conference events in other places, but other event
+        # types do not support draft mode so the only way to get this in such an event is when it
+        # was a conference before. for performance reasons (e.g. in category overviews) we short-circuit
+        # the check for non-conferences here
+        return (
+            self.type_ != EventType.conference
+            or contribution_settings.get(self, 'published')
+            or self.can_manage(user, permission='contributions', allow_admin=allow_admin)
+        )
+
     def can_generate_attachment_package(self, user):
         """Check whether the user can generate an attachment package."""
         from indico.modules.attachments.util import can_generate_attachment_package
@@ -1249,6 +1268,16 @@ def _mappers_configured():
              .correlate_except(Contribution)
              .scalar_subquery())
     Event.contributions_count = db.column_property(query, deferred=True)
+
+    # Event.timetable_content_hidden -- whether the event is a conference with timetable content in draft mode
+    query = db.exists().where(
+        EventSetting.event_id == Event.id,
+        EventSetting.module == 'contributions',
+        EventSetting.name == 'published',
+        EventSetting.value == 'false',
+        Event.type_ == EventType.conference,
+    )
+    Event.timetable_content_hidden = db.column_property(query, deferred=True)
 
 
 @listens_for(Event.start_dt, 'set')

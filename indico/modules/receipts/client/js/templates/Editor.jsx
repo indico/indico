@@ -10,7 +10,7 @@ import templateListURL from 'indico-url:receipts.template_list';
 import MonacoEditor, {loader} from '@monaco-editor/react';
 import _ from 'lodash';
 // weird import needed because of https://github.com/microsoft/monaco-editor/issues/2874
-import * as monacoEditor from 'monaco-editor/esm/vs/editor/editor.api';
+import * as monacoEditor from 'monaco-editor/editor/editor.api';
 import PropTypes from 'prop-types';
 import React, {useEffect, useRef, useState} from 'react';
 import {Form as FinalForm, FormSpy} from 'react-final-form';

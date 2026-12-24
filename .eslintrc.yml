@@ -37,6 +37,7 @@ settings:
         - ['axios/unsafe', './node_modules/axios/lib']
       extensions: [.js, .jsx, .json, .ts, .tsx]
   import/internal-regex: ^indico/
+  import/extensions: [.js, .jsx, .ts, .tsx]
   react:
     version: detect
 

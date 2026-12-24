@@ -20,7 +20,7 @@ from indico.modules.events.editing.operations import create_revision_comment, pu
 from indico.modules.events.editing.schemas import (EditableBasicSchema, EditingRevisionSignedSchema,
                                                    ServiceActionResultSchema, ServiceActionSchema,
                                                    ServiceCreateEditableResultSchema, ServiceInfoSchema,
-                                                   ServiceReviewEditableSchema, ServiceUserSchema)
+                                                   ServiceReviewEditableSchema, ServiceStatusSchema, ServiceUserSchema)
 from indico.modules.events.editing.settings import editing_settings
 from indico.modules.users import User
 from indico.util.caching import memoize_redis
@@ -109,7 +109,7 @@ def service_handle_enabled(event):
     }
     try:
         resp = requests.put(_build_url(event, f'/event/{_get_event_identifier(event)}'),
-                            headers=_get_headers(event, include_token=False), json=data)
+                            headers=_get_headers(event, include_token=False), json=data, allow_redirects=False)
         resp.raise_for_status()
     except requests.RequestException as exc:
         _log_service_error(exc, 'Registering event with service failed')
@@ -119,7 +119,7 @@ def service_handle_enabled(event):
 def service_handle_disconnected(event):
     try:
         resp = requests.delete(_build_url(event, f'/event/{_get_event_identifier(event)}'),
-                               headers=_get_headers(event))
+                               headers=_get_headers(event), allow_redirects=False)
         resp.raise_for_status()
     except requests.RequestException as exc:
         _log_service_error(exc, 'Disconnecting event from service failed')
@@ -129,13 +129,20 @@ def service_handle_disconnected(event):
 def service_get_status(event):
     try:
         resp = requests.get(_build_url(event, f'/event/{_get_event_identifier(event)}'),
-                            headers=_get_headers(event))
+                            headers=_get_headers(event), allow_redirects=False)
         resp.raise_for_status()
+        if resp.is_redirect:
+            raise requests.HTTPError(f'Unexpected status code: {resp.status_code}', response=resp)
+        status = resp.json()
     except requests.ConnectionError:
         return {'status': None, 'error': _('Connection failed')}
     except requests.RequestException as exc:
         return {'status': None, 'error': str(ServiceRequestFailed(exc))}
-    return {'status': resp.json(), 'error': None}
+    try:
+        status = ServiceStatusSchema().load(status)
+    except ValidationError:
+        return {'status': None, 'error': _('Invalid response')}
+    return {'status': status, 'error': None}
 
 
 def service_handle_new_editable(editable, user):
@@ -149,7 +156,8 @@ def service_handle_new_editable(editable, user):
     identifier = _get_event_identifier(editable.event)
     path = f'/event/{identifier}/editable/{editable.type.name}/{editable.contribution_id}'
     try:
-        resp = requests.put(_build_url(editable.event, path), headers=_get_headers(editable.event), json=data)
+        resp = requests.put(_build_url(editable.event, path), headers=_get_headers(editable.event), json=data,
+                            allow_redirects=False)
         resp.raise_for_status()
         resp = ServiceCreateEditableResultSchema().load(resp.json()) if resp.text else {}
         if resp.get('ready_for_review'):
@@ -171,7 +179,7 @@ def service_handle_review_editable(editable, user, action, parent_revision, new_
     path = f'/event/{identifier}/editable/{editable.type.name}/{editable.contribution_id}/{new_revision.id}'
     try:
         resp = requests.post(_build_url(editable.event, path), headers=_get_headers(editable.event),
-                             json=data)
+                             json=data, allow_redirects=False)
         resp.raise_for_status()
         resp = ServiceReviewEditableSchema().load(resp.json())
 
@@ -193,7 +201,8 @@ def service_handle_review_editable(editable, user, action, parent_revision, new_
 def service_handle_delete_editable(editable):
     path = f'/event/{_get_event_identifier(editable.event)}/editable/{editable.type.name}/{editable.contribution_id}'
     try:
-        resp = requests.delete(_build_url(editable.event, path), headers=_get_headers(editable.event))
+        resp = requests.delete(_build_url(editable.event, path), headers=_get_headers(editable.event),
+                               allow_redirects=False)
         resp.raise_for_status()
     except requests.RequestException as exc:
         _log_service_error(exc, 'Calling listener for delete editable failed')
@@ -208,7 +217,8 @@ def service_get_custom_actions(editable, revision, user):
     identifier = _get_event_identifier(editable.event)
     path = f'/event/{identifier}/editable/{editable.type.name}/{editable.contribution_id}/{revision.id}/actions'
     try:
-        resp = requests.post(_build_url(editable.event, path), headers=_get_headers(editable.event), json=data)
+        resp = requests.post(_build_url(editable.event, path), headers=_get_headers(editable.event), json=data,
+                             allow_redirects=False)
         resp.raise_for_status()
         return ServiceActionSchema(many=True).load(resp.json())
     except (requests.RequestException, ValidationError) as exc:
@@ -226,7 +236,8 @@ def service_handle_custom_action(editable, revision, user, action):
     identifier = _get_event_identifier(editable.event)
     path = f'/event/{identifier}/editable/{editable.type.name}/{editable.contribution_id}/{revision.id}/action'
     try:
-        resp = requests.post(_build_url(editable.event, path), headers=_get_headers(editable.event), json=data)
+        resp = requests.post(_build_url(editable.event, path), headers=_get_headers(editable.event), json=data,
+                             allow_redirects=False)
         resp.raise_for_status()
         resp = ServiceActionResultSchema().load(resp.json())
     except (requests.RequestException, ValidationError) as exc:

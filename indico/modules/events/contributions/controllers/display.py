@@ -5,6 +5,7 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
+import functools
 from io import BytesIO
 
 from flask import jsonify, redirect, request, session
@@ -46,6 +47,16 @@ def _get_persons(event, condition):
             .order_by(db.func.lower(EventPerson.last_name)))
 
 
+def _filter_person(person, rendering):
+    if rendering == 'speakers':
+        contribution_links = [x for x in person.contribution_links if x.is_speaker]
+    else:
+        contribution_links = [x for x in person.contribution_links if x.is_author]
+    return any(
+        not link.contribution.is_deleted and link.contribution.can_access(session.user) for link in contribution_links
+    )
+
+
 def _author_page_active(event):
     return is_menu_entry_enabled('author_index', event) or is_menu_entry_enabled('contributions', event)
 
@@ -64,17 +75,14 @@ class RHContributionDisplayBase(RHDisplayEventBase):
     }
 
     def _can_view_unpublished(self):
-        return (self.event.can_manage(session.user, permission='contributions') or
-                self.contrib.is_user_associated(session.user))
+        """Override to skip the published access check."""
+        return False
 
     def _check_access(self):
-        if not self.contrib.can_access(session.user):
+        if not self.contrib.can_access(session.user, allow_unpublished=self._can_view_unpublished()):
             # perform event access check since it may send the user to the access key or registration page
             RHDisplayEventBase._check_access(self)
             raise Forbidden
-        published = contribution_settings.get(self.event, 'published')
-        if not published and not self._can_view_unpublished():
-            raise NotFound(_('The contributions of this event have not been published yet.'))
 
     def _process_args(self):
         RHDisplayEventBase._process_args(self)
@@ -198,7 +206,8 @@ class RHAuthorList(RHDisplayProtectionBase):
 
     def _process(self):
         authors = _get_persons(self.event, ContributionPersonLink.author_type != AuthorType.none)
-        return self.view_class.render_template('display/author_list.html', self.event, authors=authors)
+        return self.view_class.render_template('display/author_list.html', self.event, authors=authors,
+                                               person_filter=functools.partial(_filter_person, rendering='authors'))
 
 
 class RHSpeakerList(RHDisplayProtectionBase):
@@ -207,7 +216,8 @@ class RHSpeakerList(RHDisplayProtectionBase):
 
     def _process(self):
         speakers = _get_persons(self.event, ContributionPersonLink.is_speaker)
-        return self.view_class.render_template('display/speaker_list.html', self.event, speakers=speakers)
+        return self.view_class.render_template('display/speaker_list.html', self.event, speakers=speakers,
+                                               person_filter=functools.partial(_filter_person, rendering='speakers'))
 
 
 class RHContributionAuthor(RHContributionDisplayBase):
@@ -241,6 +251,7 @@ class RHContributionAuthor(RHContributionDisplayBase):
                            .filter(ContributionPersonLink.person_id == self.author.person_id,
                                    ContributionPersonLink.author_type != AuthorType.none)
                            .all())
+        author_contribs = [x for x in author_contribs if x.can_access(session.user)]
         return WPContributions.render_template('display/contribution_author.html', self.event,
                                                author=self.author, contribs=author_contribs)
 
@@ -327,10 +338,6 @@ class RHSubcontributionDisplay(RHDisplayEventBase):
             # perform event access check since it may send the user to the access key or registration page
             RHDisplayEventBase._check_access(self)
             raise Forbidden
-        published = contribution_settings.get(self.event, 'published')
-        if (not published and not self.event.can_manage(session.user, permission='contributions')
-                and not self.subcontrib.is_user_associated(session.user)):
-            raise NotFound(_('The contributions of this event have not been published yet.'))
 
     def _process_args(self):
         RHDisplayEventBase._process_args(self)

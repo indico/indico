@@ -248,7 +248,8 @@ def test_html_to_plaintext(input, output):
     ('Escaping works just fine! $ *a* $', '<p>Escaping works just fine! $ *a* $</p>'),
     ('![Just a cat](http://myserver.example.com/cat.png)', '<p><img alt="Just a cat" '
      'src="http://myserver.example.com/cat.png"></p>'),
-    ('<https://getindico.io>', '<p><a href="https://getindico.io">https://getindico.io</a></p>')
+    ('<https://getindico.io>', '<p><a href="https://getindico.io">https://getindico.io</a></p>'),
+    ('hello\uE000 world', '<p>hello world</p>'),
 ))
 def test_markdown(input, output):
     assert render_markdown(input, extensions=('tables',)) == output
@@ -379,6 +380,15 @@ def test_html_linker(input, output):
 ))
 def test_markdown_linker(input, output):
     assert render_markdown(input, extensions=('nl2br', AutoLinkExtension(LINKER_RULES))) == output
+
+
+@pytest.mark.parametrize(('input', 'output'), (
+    ('![x](x/$"$)', '<p><img alt="x" src="x/$&quot;$"></p>'),
+    ('![$"$](x)', '<p><img alt="$&quot;$" src="x"></p>'),
+    ("![x](x/$'$)", '<p><img alt="x" src="x/$&#39;$"></p>'),
+))
+def test_markdown_math_escape(input, output):
+    assert render_markdown(input, escape_latex_math=True) == output
 
 
 @pytest.mark.parametrize(('input', 'output'), (

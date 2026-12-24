@@ -62,12 +62,12 @@ class _InternalSearchArgs(mm.Schema):
 
 
 def _apply_event_access_strategy(rel):
-    rel.load_only('id', 'category_id', 'access_key', 'protection_mode')
+    rel.load_only('id', 'category_id', 'access_key', 'protection_mode', 'visibility', 'type_', 'is_deleted')
     return rel
 
 
 def _apply_contrib_access_strategy(rel):
-    rel.load_only('id', 'session_id', 'event_id', 'protection_mode', 'title')
+    rel.load_only('id', 'session_id', 'event_id', 'protection_mode', 'title', 'is_deleted')
     return rel
 
 
@@ -127,7 +127,7 @@ class InternalSearch(IndicoSearchProvider):
         query = (
             Category.query
             .filter(Category.id.in_(category_ids))
-            .options(load_only('id', 'parent_id', 'protection_mode'))
+            .options(load_only('id', 'parent_id', 'protection_mode', 'is_deleted'))
         )
         Category.preload_relationships(query, 'acl_entries',
                                        strategy=lambda rel: _apply_acl_entry_strategy(subqueryload(rel),
@@ -219,6 +219,7 @@ class InternalSearch(IndicoSearchProvider):
     def search_events(self, q, user, page, category_id, admin_override_enabled):
         filters = [
             Event.title_matches(q),
+            db.func.coalesce(Event.visibility, -1) != 0,
             ~Event.is_deleted,
             ~Event.is_unlisted
         ]
@@ -230,7 +231,7 @@ class InternalSearch(IndicoSearchProvider):
             Event.query
             .filter(*filters)
             .options(
-                load_only('id', 'category_id', 'access_key', 'protection_mode'),
+                load_only('id', 'category_id', 'access_key', 'protection_mode', 'visibility', 'is_deleted'),
                 undefer(Event.effective_protection_mode),
                 _apply_acl_entry_strategy(selectinload(Event.acl_entries), EventPrincipal)
             )
@@ -260,8 +261,11 @@ class InternalSearch(IndicoSearchProvider):
         contrib_filters = [
             Contribution.title_matches(q) | Contribution.description_matches(q),
             ~Contribution.is_deleted,
+            Contribution.is_scheduled,
+            db.func.coalesce(Event.visibility, -1) != 0,
             ~Event.is_deleted,
-            ~Event.is_unlisted
+            ~Event.is_unlisted,
+            ~Event.timetable_content_hidden,
         ]
 
         if category_id is not None:
@@ -274,7 +278,7 @@ class InternalSearch(IndicoSearchProvider):
             .filter(*contrib_filters)
             .join(Contribution.event)
             .options(
-                load_only('id', 'session_id', 'event_id', 'protection_mode'),
+                load_only('id', 'session_id', 'event_id', 'protection_mode', 'is_deleted'),
                 undefer(Contribution.effective_protection_mode),
                 _apply_acl_entry_strategy(selectinload(Contribution.acl_entries), ContributionPrincipal),
                 joinedload(Contribution.session).options(
@@ -336,7 +340,7 @@ class InternalSearch(IndicoSearchProvider):
         attachment_strategy = _apply_acl_entry_strategy(selectinload(Attachment.acl_entries), AttachmentPrincipal)
         folder_strategy = contains_eager(Attachment.folder)
         folder_strategy.load_only('id', 'protection_mode', 'link_type', 'category_id', 'event_id', 'linked_event_id',
-                                  'contribution_id', 'subcontribution_id', 'session_id')
+                                  'contribution_id', 'subcontribution_id', 'session_id', 'is_deleted')
         _apply_acl_entry_strategy(folder_strategy.selectinload(AttachmentFolder.acl_entries), AttachmentFolderPrincipal)
         # event
         event_strategy = folder_strategy.contains_eager(AttachmentFolder.linked_event)
@@ -350,11 +354,11 @@ class InternalSearch(IndicoSearchProvider):
         _apply_event_access_strategy(contrib_event_strategy)
         _apply_acl_entry_strategy(contrib_event_strategy.selectinload(contrib_event.acl_entries), EventPrincipal)
         contrib_session_strategy = contrib_strategy.contains_eager(Contribution.session.of_type(contrib_session))
-        contrib_session_strategy.load_only('id', 'event_id', 'protection_mode')
+        contrib_session_strategy.load_only('id', 'event_id', 'protection_mode', 'is_deleted')
         _apply_acl_entry_strategy(contrib_session_strategy.selectinload(contrib_session.acl_entries), SessionPrincipal)
         # subcontribution
         subcontrib_strategy = folder_strategy.contains_eager(AttachmentFolder.subcontribution)
-        subcontrib_strategy.load_only('id', 'contribution_id', 'title')
+        subcontrib_strategy.load_only('id', 'contribution_id', 'title', 'is_deleted')
         subcontrib_contrib_strategy = subcontrib_strategy.contains_eager(
             SubContribution.contribution.of_type(subcontrib_contrib)
         )
@@ -369,12 +373,12 @@ class InternalSearch(IndicoSearchProvider):
         subcontrib_session_strategy = subcontrib_contrib_strategy.contains_eager(
             subcontrib_contrib.session.of_type(subcontrib_session)
         )
-        subcontrib_session_strategy.load_only('id', 'event_id', 'protection_mode')
+        subcontrib_session_strategy.load_only('id', 'event_id', 'protection_mode', 'is_deleted')
         _apply_acl_entry_strategy(subcontrib_session_strategy.selectinload(subcontrib_session.acl_entries),
                                   SessionPrincipal)
         # session
         session_strategy = folder_strategy.contains_eager(AttachmentFolder.session)
-        session_strategy.load_only('id', 'event_id', 'protection_mode')
+        session_strategy.load_only('id', 'event_id', 'protection_mode', 'is_deleted')
         session_event_strategy = session_strategy.contains_eager(Session.event.of_type(session_event))
         _apply_event_access_strategy(session_event_strategy)
         session_event_strategy.selectinload(session_event.acl_entries)
@@ -387,11 +391,16 @@ class InternalSearch(IndicoSearchProvider):
             AttachmentFolder.link_type != LinkType.category,
             db.or_(
                 AttachmentFolder.link_type != LinkType.event,
-                (~Event.is_deleted & ~Event.is_unlisted),
+                ((db.func.coalesce(Event.visibility, -1) != 0) & ~Event.is_deleted & ~Event.is_unlisted),
             ),
             db.or_(
                 AttachmentFolder.link_type != LinkType.contribution,
-                ~Contribution.is_deleted & ~contrib_event.is_deleted & ~contrib_event.is_unlisted
+                db.and_(
+                    ~Contribution.is_deleted,
+                    ~contrib_event.is_deleted,
+                    ~contrib_event.is_unlisted,
+                    ~contrib_event.timetable_content_hidden,
+                ),
             ),
             db.or_(
                 AttachmentFolder.link_type != LinkType.subcontribution,
@@ -400,12 +409,18 @@ class InternalSearch(IndicoSearchProvider):
                     ~subcontrib_contrib.is_deleted,
                     ~subcontrib_event.is_deleted,
                     ~subcontrib_event.is_unlisted,
-                )
+                    ~subcontrib_event.timetable_content_hidden,
+                ),
             ),
             db.or_(
                 AttachmentFolder.link_type != LinkType.session,
-                ~Session.is_deleted & ~session_event.is_deleted & ~session_event.is_unlisted
-            )
+                db.and_(
+                    ~Session.is_deleted,
+                    ~session_event.is_deleted,
+                    ~session_event.is_unlisted,
+                    ~session_event.timetable_content_hidden,
+                ),
+            ),
         ]
 
         if category_id is not None:
@@ -473,7 +488,7 @@ class InternalSearch(IndicoSearchProvider):
         _apply_event_access_strategy(contrib_event_strategy)
         _apply_acl_entry_strategy(contrib_event_strategy.selectinload(contrib_event.acl_entries), EventPrincipal)
         contrib_session_strategy = contrib_strategy.contains_eager(Contribution.session.of_type(contrib_session))
-        contrib_session_strategy.load_only('id', 'event_id', 'protection_mode')
+        contrib_session_strategy.load_only('id', 'event_id', 'protection_mode', 'is_deleted')
         _apply_acl_entry_strategy(contrib_session_strategy.selectinload(contrib_session.acl_entries), SessionPrincipal)
         # subcontribution
         subcontrib_strategy = note_strategy.contains_eager(EventNote.subcontribution)
@@ -491,12 +506,12 @@ class InternalSearch(IndicoSearchProvider):
         subcontrib_session_strategy = subcontrib_contrib_strategy.contains_eager(
             subcontrib_contrib.session.of_type(subcontrib_session)
         )
-        subcontrib_session_strategy.load_only('id', 'event_id', 'protection_mode')
+        subcontrib_session_strategy.load_only('id', 'event_id', 'protection_mode', 'is_deleted')
         _apply_acl_entry_strategy(subcontrib_session_strategy.selectinload(subcontrib_session.acl_entries),
                                   SessionPrincipal)
         # session
         session_strategy = note_strategy.contains_eager(EventNote.session)
-        session_strategy.load_only('id', 'event_id', 'protection_mode')
+        session_strategy.load_only('id', 'event_id', 'protection_mode', 'is_deleted')
         session_event_strategy = session_strategy.contains_eager(Session.event.of_type(session_event))
         _apply_event_access_strategy(session_event_strategy)
         session_event_strategy.selectinload(session_event.acl_entries)
@@ -507,11 +522,16 @@ class InternalSearch(IndicoSearchProvider):
             ~EventNote.is_deleted,
             db.or_(
                 EventNote.link_type != LinkType.event,
-                (~Event.is_deleted & ~Event.is_unlisted)
+                ((db.func.coalesce(Event.visibility, -1) != 0) & ~Event.is_deleted & ~Event.is_unlisted),
             ),
             db.or_(
                 EventNote.link_type != LinkType.contribution,
-                ~Contribution.is_deleted & ~contrib_event.is_deleted & ~contrib_event.is_unlisted
+                db.and_(
+                    ~Contribution.is_deleted,
+                    ~contrib_event.is_deleted,
+                    ~contrib_event.is_unlisted,
+                    ~contrib_event.timetable_content_hidden,
+                ),
             ),
             db.or_(
                 EventNote.link_type != LinkType.subcontribution,
@@ -520,12 +540,18 @@ class InternalSearch(IndicoSearchProvider):
                     ~subcontrib_contrib.is_deleted,
                     ~subcontrib_event.is_deleted,
                     ~subcontrib_event.is_unlisted,
-                )
+                    ~subcontrib_event.timetable_content_hidden,
+                ),
             ),
             db.or_(
                 EventNote.link_type != LinkType.session,
-                ~Session.is_deleted & ~session_event.is_deleted & ~session_event.is_unlisted
-            )
+                db.and_(
+                    ~Session.is_deleted,
+                    ~session_event.is_deleted,
+                    ~session_event.is_unlisted,
+                    ~session_event.timetable_content_hidden,
+                ),
+            ),
         ]
 
         if category_id is not None:

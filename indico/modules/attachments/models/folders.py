@@ -151,6 +151,8 @@ class AttachmentFolder(LinkMixin, ProtectionMixin, db.Model):
         This is the case if the user has access the folder or if the
         user can manage attachments for the linked object.
         """
+        if self.is_deleted:
+            return False
         return (super().can_access(user, *args, **kwargs) or
                 can_manage_attachments(self.object, user, allow_admin=kwargs.get('allow_admin', True)))
 

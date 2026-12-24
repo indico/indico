@@ -22,7 +22,6 @@ from indico.modules.events.registration.fields.base import (BillableFieldDataSch
 from indico.modules.events.registration.util import process_registration_picture
 from indico.modules.files.models.files import File
 from indico.util.countries import get_countries, get_country
-from indico.util.date_time import strftime_all_years
 from indico.util.i18n import L_, _
 from indico.util.marshmallow import LowercaseString, UUIDString
 from indico.util.signals import make_interceptable
@@ -272,7 +271,7 @@ class DateField(RegistrationFormFieldBase):
         elif for_search:
             return date_string  # already in isoformat
         dt = datetime.strptime(date_string, '%Y-%m-%dT%H:%M:%S')
-        return strftime_all_years(dt, self.form_item.data['date_format'])
+        return dt.strftime(self.form_item.data['date_format'])
 
     @property
     def view_data(self):

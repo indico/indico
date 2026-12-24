@@ -7,7 +7,7 @@
 
 from wtforms.fields import BooleanField, SelectField, TextAreaField, URLField
 from wtforms.fields.simple import StringField
-from wtforms.validators import URL, DataRequired, Optional, ValidationError
+from wtforms.validators import DataRequired, Optional, ValidationError
 
 from indico.core.config import config
 from indico.core.db.sqlalchemy.protection import ProtectionMode
@@ -19,7 +19,7 @@ from indico.util.i18n import _, orig_string, pgettext
 from indico.web.forms.base import IndicoForm
 from indico.web.forms.fields import EditableFileField, FileField, IndicoEnumSelectField, IndicoProtectionField
 from indico.web.forms.fields.principals import PrincipalListField
-from indico.web.forms.validators import HiddenUnless, UsedIf
+from indico.web.forms.validators import URL, HiddenUnless, UsedIf
 from indico.web.forms.widgets import ColorPickerWidget, SwitchWidget, TinyMCEWidget
 
 
@@ -213,7 +213,13 @@ class MenuPageForm(MenuUserEntryFormBase):
 
 
 class AddImagesForm(IndicoForm):
-    image = FileField('Image', multiple_files=True, accepted_file_types='image/jpeg,image/jpg,image/png,image/gif')
+    image = FileField('Image', [DataRequired()], multiple_files=True,
+                      accepted_file_types='image/jpeg,image/jpg,image/png,image/gif')
+    is_restricted = BooleanField(_('Restricted'), widget=SwitchWidget(),
+                                 description=_('Images used as logos, backgrounds, etc. must be public so anyone with '
+                                               'access to the event can access them. When images are used for other '
+                                               'purposes such as PDF document generation they should be restricted so '
+                                               'regular users cannot access them by guessing their URL.'))
 
 
 class CSSSelectionForm(IndicoForm):
