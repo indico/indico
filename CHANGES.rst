@@ -20,7 +20,8 @@ Bugfixes
 Accessibility
 ^^^^^^^^^^^^^
 
-- Nothing so far
+- Improve contrast in room booking details and make status explanations accessible by keyboard and touch
+  (:pr:`8032`, thanks :user:`foxbunny`)
 
 Internal Changes
 ^^^^^^^^^^^^^^^^
