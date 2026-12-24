@@ -182,13 +182,13 @@ export default class RoomBasicDetails extends React.PureComponent {
                   <PluralTranslate count={capacity}>
                     <Singular>
                       1{' '}
-                      <Param name="label" wrapper={<label />}>
+                      <Param name="label" wrapper={<span />}>
                         seat
                       </Param>
                     </Singular>
                     <Plural>
                       <Param name="count" value={capacity} />{' '}
-                      <Param name="label" wrapper={<label />}>
+                      <Param name="label" wrapper={<span />}>
                         seats
                       </Param>
                     </Plural>
