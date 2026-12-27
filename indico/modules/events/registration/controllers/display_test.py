@@ -10,12 +10,13 @@ from flask import request, session
 from marshmallow import fields
 from werkzeug.exceptions import Forbidden, UnprocessableEntity
 
+from indico.core.db.sqlalchemy.protection import ProtectionMode
 from indico.modules.events.registration.controllers.display import (RHRegistrationDisplayEdit, RHRegistrationForm,
                                                                     RHRegistrationWithdraw)
 from indico.modules.events.registration.controllers.management.fields import _fill_form_field_with_data
 from indico.modules.events.registration.models.form_fields import RegistrationFormField
 from indico.modules.events.registration.models.forms import ModificationMode
-from indico.modules.events.registration.models.invitations import RegistrationInvitation
+from indico.modules.events.registration.models.invitations import InvitationState, RegistrationInvitation
 from indico.modules.events.registration.models.items import RegistrationFormSection
 from indico.modules.events.registration.models.registrations import RegistrationState
 from indico.modules.events.registration.util import create_registration
@@ -55,6 +56,32 @@ def test_RHRegistrationForm_can_register(db, dummy_regform, dummy_reg, dummy_use
     dummy_reg.state = RegistrationState.complete
     db.session.expire(dummy_regform)
     assert not rh._can_register()  # exceeding limit
+
+
+@pytest.mark.usefixtures('request_context')
+@pytest.mark.parametrize('skip_access_check', (True, False))
+def test_registration_after_invitation_access(db, dummy_event, dummy_regform, dummy_reg, dummy_user,
+                                              skip_access_check):
+    dummy_event.protection_mode = ProtectionMode.protected
+    RegistrationInvitation(registration_form=dummy_regform, email=dummy_reg.email, first_name='Guinea',
+                           last_name='Pig', affiliation='', skip_access_check=skip_access_check,
+                           state=InvitationState.accepted, registration=dummy_reg)
+    db.session.flush()
+    session.set_session_user(dummy_user)
+    assert not dummy_event.can_access(dummy_user)
+
+    # follow the link the user is redirected to after registering
+    locator = dummy_reg.locator.registrant
+    request.view_args = {'reg_form_id': dummy_regform.id, 'event_id': dummy_regform.event_id}
+    request.args = {'token': locator['token']} if 'token' in locator else {}
+    rh = RHRegistrationForm()
+    rh._process_args()
+    assert rh.registration == dummy_reg
+    if skip_access_check:
+        rh._check_access()
+    else:
+        with pytest.raises(Forbidden):
+            rh._check_access()
 
 
 @pytest.mark.usefixtures('request_context')
