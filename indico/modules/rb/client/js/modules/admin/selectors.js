@@ -19,7 +19,7 @@ export const getAllLocations = createSelector(
   _getAllLocations,
   _getAllRooms,
   (locations, rooms) => {
-    return locations.sort(makeSorter('name')).map(loc => ({
+    return locations.toSorted(makeSorter('name')).map(loc => ({
       ...loc,
       numRooms: rooms.filter(room => room.locationId === loc.id).length,
     }));
