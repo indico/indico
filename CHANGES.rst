@@ -10,7 +10,8 @@ Version 3.3.16
 Improvements
 ^^^^^^^^^^^^
 
-- Nothing so far :(
+- Add ``{event_venue}`` and ``{event_room}`` placeholders to custom event reminders
+  (:issue:`7483`)
 
 Bugfixes
 ^^^^^^^^

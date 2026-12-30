@@ -60,8 +60,9 @@ def _get_reminder_cloner(sender, **kwargs):
 
 @signals.core.get_placeholders.connect_via('event-reminder-email')
 def _get_event_reminder_placeholders(sender, recipient=None, event=None, **kwargs):
-    from indico.modules.events.placeholders import (EventLinkPlaceholder, EventStartDatePlaceholder,
-                                                    EventStartTimePlaceholder, EventTitlePlaceholder)
+    from indico.modules.events.placeholders import (EventLinkPlaceholder, EventRoomPlaceholder,
+                                                    EventStartDatePlaceholder, EventStartTimePlaceholder,
+                                                    EventTitlePlaceholder, EventVenuePlaceholder)
     from indico.modules.events.reminders.placeholders import RecipientFirstNamePlaceholder, RecipientLastNamePlaceholder
     yield RecipientFirstNamePlaceholder
     yield RecipientLastNamePlaceholder
@@ -69,6 +70,8 @@ def _get_event_reminder_placeholders(sender, recipient=None, event=None, **kwarg
     yield EventLinkPlaceholder
     yield EventStartDatePlaceholder
     yield EventStartTimePlaceholder
+    yield EventVenuePlaceholder
+    yield EventRoomPlaceholder
 
 
 class ReminderCloner(EventCloner):
