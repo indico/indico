@@ -12,6 +12,7 @@ from werkzeug.exceptions import Forbidden, NotFound
 
 from indico.core.db.sqlalchemy.protection import ProtectionMode
 from indico.modules.events.contributions import contribution_settings
+from indico.modules.events.models.events import EventType
 from indico.modules.events.timetable.controllers.display import RHTimetableEntryInfo
 
 
@@ -35,12 +36,14 @@ def test_timetable_entry_info_access(dummy_event, dummy_user, allowed, event_all
 
 
 @pytest.mark.usefixtures('request_context')
-def test_timetable_entry_info_unpublished(dummy_event):
+def test_timetable_entry_info_unpublished(create_event):
+    # draft mode only applies to conferences, so use a conference event here
+    event = create_event(0, type_=EventType.conference)
     rh = RHTimetableEntryInfo()
-    rh.event = dummy_event
+    rh.event = event
     rh.entry = MagicMock()
     rh.entry.can_view.return_value = True
     rh._check_access()
-    contribution_settings.set(dummy_event, 'published', False)
+    contribution_settings.set(event, 'published', False)
     with pytest.raises(NotFound):
         rh._check_access()

@@ -130,9 +130,8 @@ def _extend_event_menu(sender, **kwargs):
         return user_has_favorite_contributions(event, session.user)
 
     def _visible_list_of_contributions(event):
-        published = contribution_settings.get(event, 'published')
-        can_manage = event.can_manage(session.user, permission='contributions')
-        return (published or can_manage) and Contribution.query.filter(Contribution.event == event).has_rows()
+        return (event.can_see_timetable_content(session.user)
+                and Contribution.query.filter(Contribution.event == event).has_rows())
 
     yield MenuEntryData(title=_('My Contributions'), name='my_contributions', visible=_visible_my_contributions,
                         endpoint='contributions.my_contributions', position=2, parent='my_conference')

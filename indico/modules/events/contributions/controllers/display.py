@@ -105,9 +105,8 @@ class RHAuthenticatedContributionDisplayBase(RHContributionDisplayBase):
 class RHDisplayProtectionBase(RHDisplayEventBase):
     def _check_access(self):
         RHDisplayEventBase._check_access(self)
-        published = contribution_settings.get(self.event, 'published')
-        can_manage = self.event.can_manage(session.user, permission='contributions')
-        if not published and not can_manage and not has_contributions_with_user_as_submitter(self.event, session.user):
+        if (not self.event.can_see_timetable_content(session.user)
+                and not has_contributions_with_user_as_submitter(self.event, session.user)):
             raise NotFound(_('The contributions of this event have not been published yet.'))
 
         if not is_menu_entry_enabled(self.MENU_ENTRY_NAME, self.event):

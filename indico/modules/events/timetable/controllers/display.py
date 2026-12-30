@@ -28,8 +28,7 @@ from indico.web.util import jsonify_data, jsonify_template
 class RHTimetableProtectionBase(RHDisplayEventBase):
     def _check_access(self):
         RHDisplayEventBase._check_access(self)
-        published = contribution_settings.get(self.event, 'published')
-        if not published and not self.event.can_manage(session.user, 'contributions'):
+        if not self.event.can_see_timetable_content(session.user):
             raise NotFound(_('The contributions of this event have not been published yet'))
 
 
@@ -64,8 +63,7 @@ class RHTimetableEntryInfo(RHTimetableProtectionBase):
         self.entry = self.event.timetable_entries.filter_by(id=request.view_args['entry_id']).first_or_404()
 
     def _check_access(self):
-        published = contribution_settings.get(self.event, 'published')
-        if not published and not self.event.can_manage(session.user, 'contributions'):
+        if not self.event.can_see_timetable_content(session.user):
             raise NotFound(_('The contributions of this event have not been published yet'))
         if not self.entry.can_view(session.user):
             raise Forbidden
