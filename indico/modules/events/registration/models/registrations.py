@@ -436,11 +436,14 @@ class Registration(db.Model):
 
         It includes the UUID of the registration unless the current
         request doesn't contain the uuid and the registration is tied
-        to the currently logged-in user.
+        to the currently logged-in user. If the user was invited with
+        the event access check skipped, the UUID is always included
+        since they may not have access to the event without it.
         """
         loc = self.registration_form.locator
         if (not self.user or not has_request_context() or self.user != session.user or
-                request.args.get('token') == self.uuid):
+                request.args.get('token') == self.uuid or
+                (self.invitation and self.invitation.skip_access_check)):
             loc['token'] = self.uuid
         return loc
 

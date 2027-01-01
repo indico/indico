@@ -15,7 +15,8 @@ Improvements
 Bugfixes
 ^^^^^^^^
 
-- Nothing so far :)
+- Fix "Access denied" error after registering while logged in using an invitation that skips
+  the event access check (:issue:`7185`)
 
 Accessibility
 ^^^^^^^^^^^^^
