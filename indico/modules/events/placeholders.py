@@ -39,6 +39,24 @@ class EventStartTimePlaceholder(Placeholder):
         return format_time(event.start_dt, timezone=event.timezone)
 
 
+class EventVenuePlaceholder(Placeholder):
+    name = 'event_venue'
+    description = _('Event venue')
+
+    @classmethod
+    def render(cls, event, **kwargs):
+        return event.venue_name
+
+
+class EventRoomPlaceholder(Placeholder):
+    name = 'event_room'
+    description = _('Event room')
+
+    @classmethod
+    def render(cls, event, **kwargs):
+        return event.room_name
+
+
 class EventLinkPlaceholder(ParametrizedPlaceholder):
     name = 'event_link'
     param_friendly_name = 'link title'
