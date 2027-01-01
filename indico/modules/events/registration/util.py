@@ -736,7 +736,13 @@ def generate_pdf_data_from_registrations(event, registrations, regform_items, st
         ),
         'tags_present': (
             _('Tags'),
-            lambda x: [t.title for t in x.tags] if x.tags else '',
+            lambda x: [
+                {
+                    'title': t.title,
+                    'color': t.color,
+                }
+                for t in x.tags
+            ],
         ),
     }
     field_names.extend(unique_col(item.title, item.id) for item in regform_items)
