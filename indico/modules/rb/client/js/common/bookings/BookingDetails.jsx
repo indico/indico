@@ -21,7 +21,6 @@ import {
   Grid,
   Header,
   Icon,
-  Label,
   List,
   Message,
   Modal,
@@ -52,7 +51,6 @@ import LazyBookingLinks from './LazyBookingLinks';
 import * as bookingsSelectors from './selectors';
 
 import './BookingDetails.module.scss';
-import '../../components/WeekdayInformation.module.scss';
 
 class BookingDetails extends React.Component {
   static propTypes = {
@@ -85,6 +83,18 @@ class BookingDetails extends React.Component {
       concurrentBookings: [],
       acceptanceData: null,
     },
+  };
+
+  statusRef = React.createRef();
+
+  handleClose = event => {
+    const {onClose} = this.props;
+    const status = this.statusRef.current;
+    if (event?.key === 'Escape' && status?.open) {
+      status.open = false;
+      return;
+    }
+    onClose();
   };
 
   showAcceptanceForm = () => {
@@ -272,7 +282,7 @@ class BookingDetails extends React.Component {
   };
 
   renderReason = reason => (
-    <Message info icon styleName="message-icon">
+    <Message info icon styleName="message-icon booking-reason">
       <Icon name="info" />
       <Message.Content>
         <Message.Header>
@@ -313,7 +323,8 @@ class BookingDetails extends React.Component {
       },
       label: (
         <>
-          <span styleName="weekday">{moment(day).format('ddd')}</span> {moment(day).format('L')}
+          <span styleName="occurrence-weekday">{moment(day).format('ddd')}</span>{' '}
+          {moment(day).format('L')}
         </>
       ),
       key: day,
@@ -458,16 +469,16 @@ class BookingDetails extends React.Component {
     const {
       booking: {isPending, isAccepted, isCancelled, isRejected, rejectionReason},
     } = this.props;
-    let color, status, icon, message;
+    let variant, status, icon, message;
 
     if (isPending) {
       icon = <Icon name="wait" />;
-      color = 'yellow';
+      variant = 'pending';
       status = Translate.string('Pending Confirmation');
       message = Translate.string('This booking is subject to acceptance by the room owner');
     } else if (isCancelled) {
       icon = <Icon name="cancel" />;
-      color = 'grey';
+      variant = 'cancelled';
       status = Translate.string('Cancelled');
       message = (
         <>
@@ -485,7 +496,7 @@ class BookingDetails extends React.Component {
       );
     } else if (isRejected) {
       icon = <Icon name="calendar minus" />;
-      color = 'red';
+      variant = 'rejected';
       status = Translate.string('Rejected', 'Booking');
       message = (
         <>
@@ -503,19 +514,22 @@ class BookingDetails extends React.Component {
       );
     } else if (isAccepted) {
       icon = <Icon name="checkmark" />;
-      color = 'green';
+      variant = 'accepted';
       status = Translate.string('Accepted', 'Booking');
       message = Translate.string('The booking was accepted');
+    } else {
+      return null;
     }
 
-    const label = (
-      <Label color={color}>
-        {icon}
-        {status}
-      </Label>
+    return (
+      <details key={variant} ref={this.statusRef} styleName="booking-status">
+        <summary styleName={`status-trigger ${variant}`}>
+          {icon}
+          {status}
+        </summary>
+        <div styleName="status-explanation">{message}</div>
+      </details>
     );
-
-    return <Popup trigger={label} content={message} position="bottom center" />;
   };
 
   renderDeleteButton = () => {
@@ -835,7 +849,7 @@ class BookingDetails extends React.Component {
 
   render() {
     const {error, occurrencesVisible} = this.state;
-    const {onClose, editButton, bookingStateChangeInProgress, booking} = this.props;
+    const {editButton, bookingStateChangeInProgress, booking} = this.props;
     const {
       id,
       startDt,
@@ -879,12 +893,12 @@ class BookingDetails extends React.Component {
 
     return (
       <>
-        <Modal onClose={() => onClose()} size="large" closeIcon open>
+        <Modal onClose={this.handleClose} size="large" closeIcon open>
           <Modal.Header styleName="booking-modal-header">
             <span styleName="header-text">
               <Translate>Booking Details</Translate>
             </span>
-            <span styleName="booking-status">{this.renderBookingStatus()}</span>
+            {this.renderBookingStatus()}
             <ClipboardButton
               text={externalDetailsURL}
               successText={Translate.string('Booking link copied')}

@@ -7,9 +7,19 @@
 
 @use 'rb:styles/palette' as *;
 @use 'rb:styles/responsive' as *;
+@use 'design_system/button';
 
 :global(.ui.icon.message).message-icon :global(.icon) {
   font-size: 2em;
+}
+
+.booking-reason:global(.ui.info.message),
+.booking-reason:global(.ui.info.message) :global(.header) {
+  color: $darker-blue !important;
+}
+
+.occurrence-weekday {
+  color: $black;
 }
 
 .popup-center {
@@ -43,13 +53,50 @@
   }
 
   .booking-status {
-    display: flex;
     flex: 4;
+    min-width: 0;
 
     @media (max-width: $tablet-width) {
       flex: 2;
     }
   }
+}
+
+.status-trigger {
+  @extend %button;
+  --button-surface-hover-color: var(--button-surface-color);
+
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  font-size: var(--text-size-abs-s);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  list-style: revert;
+
+  &.accepted {
+    --button-surface-color: #{$light-green};
+  }
+
+  &.pending {
+    --button-surface-color: #{$light-yellow};
+  }
+
+  &.cancelled {
+    --button-surface-color: #{$pastel-gray};
+  }
+
+  &.rejected {
+    --button-surface-color: #{$light-red};
+  }
+}
+
+.status-explanation {
+  margin-top: 0.5em;
+  font-size: var(--text-size-abs-s);
+  font-weight: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .rejection-form {

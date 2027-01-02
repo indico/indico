@@ -16,3 +16,8 @@
   justify-content: space-between;
   align-items: center;
 }
+
+.timeline-button:global(.ui.button):focus-visible {
+  outline: revert;
+  outline-offset: revert;
+}
